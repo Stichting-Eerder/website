@@ -1,0 +1,44 @@
+# CLAUDE.md
+
+Vaste context voor Claude Code bij de website van Stichting EERDER. Lees dit bij elke sessie.
+
+## Wat dit is
+
+De website van Stichting EERDER, die geld inzamelt voor wetenschappelijk onderzoek naar het eerder ontdekken van eierstokkanker. Slogan: "Sommige dingen wil je EERDER weten."
+
+- Repo: `Stichting-Eerder/website` op GitHub, eigendom van de organisatie van de stichting.
+- Ontwikkelaar: Mare. Inhoudbeheer: Nijn, via Pages CMS. Begeleiding: Marcel.
+- Taal van de site en van alle uitleg: Nederlands. Mare heeft geen technische achtergrond: leg in gewone woorden uit wat je doet.
+
+## Eindbeeld
+
+| Onderdeel | Keuze |
+|---|---|
+| Code en inhoud | GitHub, organisatie Stichting-Eerder |
+| Sitebouwer | Astro, statische site |
+| Inhoud | Markdown en YAML in `src/content`, met een schema per soort |
+| Beheer door Nijn | Pages CMS, ingesteld met `.pages.yml` |
+| Hosting | Netlify, publiceert automatisch vanaf `main` (bouwen: `npm run build`, map `dist`) |
+| Contactformulier | Netlify Forms, met een verborgen veld tegen spam |
+| Donaties | Mollie, geparkeerd. Tot die tijd het IBAN op de donatiepagina |
+
+## Pagina's (voorlopig, zie docs/beoordeling-fase-3.md)
+
+De eerste versie uit AI Studio heeft: Home, Waarom EERDER?, Onderzoek, Kom in actie (met acties: bedrijfseierjacht, eigen actie, kunstactie, eitje tik, zakelijk), Over ons, Nieuws, Doneer (met bedankpagina), Contact, Privacy en Cookies. Het plan noemde daarnaast Evenementen en een aparte ANBI-pagina. Het definitieve lijstje staat in de beoordeling zodra het besluit is genomen.
+
+## Vaste regels
+
+1. **Via het CMS is alleen inhoud bewerkbaar**: teksten, afbeeldingen, nieuwsberichten en evenementen. Layout, kleuren en navigatie blijven buiten `.pages.yml`.
+2. **`main` is live.** Werk op een eigen branch per stap en voeg samen via een pull request.
+3. **Haal eerst de laatste stand op.** Nijn schrijft via Pages CMS ook naar `main`.
+4. **Geen geheimen in de repo.** Sleutels (zoals later die van Mollie) horen in de omgevingsvariabelen van Netlify.
+5. **Geen Gemini-koppeling of servergedeelte.** De site heeft die niet nodig.
+6. **De oorspronkelijke export** staat op de branch `ai-studio-export`. Pas die nooit aan.
+7. Neem het ontwerp van de eerste versie over: kleuren (bordeaux `#5B0117`, donker `#3E0110`, achtergrond `#FAF8F7`) en lettertypen (Fraunces, Plus Jakarta Sans, IBM Plex Mono). Zet ze als variabelen op één plek.
+8. Werk in kleine stappen en controleer na elke stap dat `npm run build` slaagt.
+
+## Huidige stand (13-12-2026)
+
+- Fase 1 en 2 klaar: de export staat op GitHub, zonder geheimen.
+- Fase 3: beoordeling in `docs/beoordeling-fase-3.md`. Besluit over Astro staat nog open.
+- `npm install` van de oude code werkt alleen met `--legacy-peer-deps` (botsende versie van esbuild). Dat speelt niet meer zodra we op Astro zitten.
