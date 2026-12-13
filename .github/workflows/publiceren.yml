@@ -1,0 +1,55 @@
+# Bouwt de site in GitHub en zet hem op Netlify.
+# Nodig omdat Netlify (gratis) zelf geen privé-repo van een organisatie kan bouwen.
+#
+# - Elke wijziging op main (ook via Pages CMS) gaat live.
+# - Bij een pull request komt er een voorbeeldversie; de link staat in het logboek van de stap "Publiceren".
+#
+# Eenmalig nodig in GitHub (Settings → Secrets and variables → Actions):
+#   NETLIFY_AUTH_TOKEN  een persoonlijke sleutel uit Netlify (User settings → Applications → Personal access tokens)
+#   NETLIFY_SITE_ID     het "Project ID" uit Netlify (Project configuration → General → Project details)
+
+name: Publiceren op Netlify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: publiceren-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  publiceren:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Onderdelen installeren
+        run: npm ci
+
+      - name: Site bouwen
+        run: npm run build
+
+      - name: Publiceren
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "::error::De sleutels NETLIFY_AUTH_TOKEN en NETLIFY_SITE_ID ontbreken in GitHub (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            npx --yes netlify-cli@27 deploy --dir=dist --no-build --alias="pr-${{ github.event.number }}" --message="PR #${{ github.event.number }}"
+          else
+            npx --yes netlify-cli@27 deploy --dir=dist --no-build --prod --message="${{ github.sha }}"
+          fi
