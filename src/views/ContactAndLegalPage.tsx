@@ -168,11 +168,10 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
             </h2>
             {sent ? (
               <div className="rounded-xl bg-[#F5E9EC] border border-[#8E1432]/25 p-6 text-sm text-[#3E0110]">
-                <p className="font-semibold mb-1">Bericht geregistreerd (voorbereidingsmodus)</p>
+                <p className="font-semibold mb-1">Bericht verstuurd</p>
                 <p className="text-[#4A2A33] mb-4">
-                  Bedankt {name}. Uw bericht onder het onderwerp “{topic}” is klaargezet. Zodra de
-                  e-mailkoppeling van Stichting EERDER geactiveerd is, wordt uw bericht direct
-                  verzonden.
+                  Bedankt {name}. We hebben uw bericht over “{topic}” ontvangen en nemen zo snel
+                  mogelijk contact met u op.
                 </p>
                 <button
                   type="button"
