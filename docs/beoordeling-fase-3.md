@@ -64,3 +64,7 @@ Niet nodig. De site roept Gemini nergens aan en heeft geen eigen server. Bij het
 1. **Akkoord met overzetten naar Astro?** (Mare, in overleg met Marcel.)
 2. **Welke pagina's?** De eerste versie wijkt af van het lijstje in het plan. Voorstel: de indeling van de eerste versie aanhouden (die is al op EERDER toegesneden), plus een aparte pagina **ANBI** (wettelijk verplicht zodra de status er is) en evenementen als eigen pagina of als deel van "Kom in actie".
 3. **Welke onderdelen mag Nijn aanpassen?** Voorstel: nieuws, evenementen, acties, team, partners, veelgestelde vragen, de gegevens van de stichting (KvK, RSIN, adres, IBAN) en de teksten per pagina.
+
+## Besluit
+
+13-12-2026, Mare: **overzetten naar Astro, met de pagina-indeling van de eerste versie**, plus een aparte pagina ANBI. Evenementen blijven een agenda binnen de site.

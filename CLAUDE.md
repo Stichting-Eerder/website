@@ -22,9 +22,9 @@ De website van Stichting EERDER, die geld inzamelt voor wetenschappelijk onderzo
 | Contactformulier | Netlify Forms, met een verborgen veld tegen spam |
 | Donaties | Mollie, geparkeerd. Tot die tijd het IBAN op de donatiepagina |
 
-## Pagina's (voorlopig, zie docs/beoordeling-fase-3.md)
+## Pagina's (besluit 13-12-2026)
 
-De eerste versie uit AI Studio heeft: Home, Waarom EERDER?, Onderzoek, Kom in actie (met acties: bedrijfseierjacht, eigen actie, kunstactie, eitje tik, zakelijk), Over ons, Nieuws, Doneer (met bedankpagina), Contact, Privacy en Cookies. Het plan noemde daarnaast Evenementen en een aparte ANBI-pagina. Het definitieve lijstje staat in de beoordeling zodra het besluit is genomen.
+We houden de indeling van de eerste versie aan: Home, Waarom EERDER?, Onderzoek, Kom in actie (met acties: bedrijfseierjacht, eigen actie, kunstactie, eitje tik, zakelijk), Over ons, Nieuws (overzicht en een pagina per bericht), Doneer (met bedankpagina), Contact, Privacy en Cookies. Daarbij komt een aparte pagina ANBI. Evenementen blijven een agenda binnen de site, bewerkbaar via het CMS.
 
 ## Vaste regels
 
@@ -40,5 +40,5 @@ De eerste versie uit AI Studio heeft: Home, Waarom EERDER?, Onderzoek, Kom in ac
 ## Huidige stand (13-12-2026)
 
 - Fase 1 en 2 klaar: de export staat op GitHub, zonder geheimen.
-- Fase 3: beoordeling in `docs/beoordeling-fase-3.md`. Besluit over Astro staat nog open.
+- Fase 3 klaar: beoordeling in `docs/beoordeling-fase-3.md`. Besluit 13-12-2026 (Mare): overzetten naar Astro, met de pagina-indeling van de eerste versie.
 - `npm install` van de oude code werkt alleen met `--legacy-peer-deps` (botsende versie van esbuild). Dat speelt niet meer zodra we op Astro zitten.
