@@ -20,9 +20,13 @@ import Basis from '../layouts/Basis.astro';
           fetchpriority="high"
         />
       </h1>
+      <p class="mt-8 sm:mt-10 max-w-[520px] text-lg sm:text-xl leading-relaxed text-[#4A2A33]">
+        Bij drie van de vier vrouwen wordt eierstokkanker pas ontdekt als de ziekte al is
+        uitgezaaid. Wij financieren onderzoek om dat te veranderen.
+      </p>
       <a
         href="/doneer/"
-        class="mt-10 sm:mt-12 inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-[#5B0117] px-12 py-6 text-xl sm:text-2xl font-semibold tracking-wide text-white shadow-[0_12px_30px_-10px_rgba(91,1,23,0.6)] transition duration-200 hover:bg-[#3E0110] hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-12px_rgba(91,1,23,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B0117]"
+        class="mt-8 sm:mt-10 inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-[#5B0117] px-12 py-6 text-xl sm:text-2xl font-semibold tracking-wide text-white shadow-[0_12px_30px_-10px_rgba(91,1,23,0.6)] transition duration-200 hover:bg-[#3E0110] hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-12px_rgba(91,1,23,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B0117]"
       >
         Doneer nu
       </a>
@@ -38,6 +42,33 @@ import Basis from '../layouts/Basis.astro';
         class="absolute inset-0 h-full w-full object-cover object-[50%_40%]"
         fetchpriority="high"
       />
+    </div>
+  </section>
+
+  <section class="bg-[#F5EEF0] border-t border-[#5B0117]/10 py-20 sm:py-28" aria-labelledby="verhaal-kop">
+    <div class="mx-auto max-w-[820px] px-6 sm:px-8 text-center">
+      <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]">Waarom deze stichting bestaat</p>
+      <h2 id="verhaal-kop" class="sr-only">Het verhaal van de oprichter</h2>
+      <blockquote class="mt-8">
+        <p class="font-serif-display text-2xl sm:text-4xl font-medium leading-snug text-[#3E0110] text-balance">
+          “Ik wil helpen voorkomen dat anderen pas ontdekken wat er aan de hand is als het te laat
+          is. Niet alleen voor mijn vier dochters, maar voor alle dochters, zussen en moeders.”
+        </p>
+        <footer class="mt-8 text-base text-[#5E454C]">
+          <span class="font-semibold text-[#3E0110]">Madelijne Kool</span>, oprichter
+        </footer>
+      </blockquote>
+      <p class="mx-auto mt-10 max-w-[620px] text-base sm:text-lg leading-relaxed text-[#4A2A33]">
+        Begin 2026 ging Madelijne met vage buikklachten naar de huisarts. Er leek niets aan de hand.
+        Drie maanden later kreeg ze de diagnose uitgezaaide eierstokkanker. Zo gaat het bij veel
+        vrouwen, omdat er nog geen goede manier is om deze kanker vroeg te vinden.
+      </p>
+      <a
+        href="/over-ons/"
+        class="mt-10 inline-block rounded-full border-2 border-[#5B0117] px-8 py-3.5 text-base font-semibold text-[#5B0117] transition hover:bg-[#5B0117] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B0117]"
+      >
+        Lees haar verhaal
+      </a>
     </div>
   </section>
 </Basis>

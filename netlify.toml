@@ -5,3 +5,14 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# De pagina Onderzoek is samengevoegd met Waarom EERDER? (14-12-2026).
+[[redirects]]
+  from = "/onderzoek/*"
+  to = "/waarom-eerder/#onderzoek"
+  status = 301
+
+[[redirects]]
+  from = "/onderzoek"
+  to = "/waarom-eerder/#onderzoek"
+  status = 301

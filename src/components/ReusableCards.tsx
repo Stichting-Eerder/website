@@ -412,7 +412,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
       <div className="rounded-xl border border-[#8E1432]/30 bg-[#F5E9EC] p-5 text-sm text-[#3E0110]">
         <p className="font-semibold mb-1">Aanmelding ontvangen</p>
         <p className="text-[#4A2A33] leading-relaxed">
-          Bedankt{name ? `, ${name}` : ''}. We hebben uw aanmelding voor de nieuwsbrief ({email})
+          Bedankt{name ? `, ${name}` : ''}. We hebben je aanmelding voor de nieuwsbrief ({email})
           ontvangen. {SITE_META.foundationName} stuurt alleen berichten als er echt iets te delen valt.
         </p>
         <button
@@ -475,7 +475,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Uw e-mailadres"
+            placeholder="Je e-mailadres"
             className="flex-1 rounded-xl border border-[#5B0117]/20 bg-white px-3.5 py-2.5 text-sm text-[#3E0110] min-h-[44px]"
             required
           />

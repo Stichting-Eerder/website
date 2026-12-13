@@ -24,7 +24,7 @@ De website van Stichting EERDER, die geld inzamelt voor wetenschappelijk onderzo
 
 ## Pagina's (besluit 13-12-2026)
 
-We houden de indeling van de eerste versie aan: Home, Waarom EERDER?, Onderzoek, Kom in actie (met acties: bedrijfseierjacht, eigen actie, kunstactie, eitje tik, zakelijk), Over ons, Nieuws (overzicht en een pagina per bericht), Doneer (met bedankpagina), Contact, Privacy en Cookies. Daarbij komt een aparte pagina ANBI. Evenementen blijven een agenda binnen de site, bewerkbaar via het CMS.
+We houden de indeling van de eerste versie aan: Home, Waarom EERDER?, Onderzoek, Kom in actie (met acties: bedrijfseierjacht, eigen actie, kunstactie, eitje tik, zakelijk), Over ons, Nieuws (overzicht en een pagina per bericht), Doneer (met bedankpagina), Contact, Privacy en Cookies. Daarbij komt een aparte pagina ANBI. Besluit 14-12-2026 (Mare): Onderzoek is samengevoegd met Waarom EERDER? (onderaan, `#onderzoek`; `/onderzoek/` stuurt door). De voorpagina toont alleen logo, foto, één zin, de doneerknop en daaronder het verhaal van Madelijne. De site spreekt bezoekers aan met "je", niet met "u". Evenementen blijven een agenda binnen de site, bewerkbaar via het CMS.
 
 ## Vaste regels
 

@@ -122,7 +122,7 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
               <p className="text-base leading-relaxed text-[#4A2A33] mb-4">
                 Houden bovenstaande klachten — of een combinatie daarvan —{' '}
                 <strong>langer dan 2 tot 3 weken</strong> aan en gaan ze niet vanzelf over? Neem
-                dan contact op met uw huisarts. Bij onverwacht vaginaal bloedverlies (na de
+                dan contact op met je huisarts. Bij onverwacht vaginaal bloedverlies (na de
                 overgang of tussentijds) wordt geadviseerd direct contact op te nemen.
               </p>
               <div className="border-t border-[#5B0117]/10 pt-3.5 space-y-2 text-xs leading-relaxed text-[#5E454C]">

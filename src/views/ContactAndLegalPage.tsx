@@ -24,7 +24,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
-      setError('Vul alstublieft uw naam in.');
+      setError('Vul je naam in.');
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -32,7 +32,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
       return;
     }
     if (!message.trim()) {
-      setError('Vul alstublieft een kort bericht in.');
+      setError('Vul een kort bericht in.');
       return;
     }
     setError('');
@@ -70,8 +70,8 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
               Welke gegevens verwerken wij?
             </h2>
             <p>
-              Alleen gegevens die u zelf invult via een contact-, actie- of donatieformulier of
-              waarvoor u expliciet toestemming geeft (zoals bij inschrijving voor de nieuwsbrief).
+              Alleen gegevens die je zelf invult via een contact-, actie- of donatieformulier of
+              waarvoor je expliciet toestemming geeft (zoals bij inschrijving voor de nieuwsbrief).
             </p>
             <h2 className="font-serif-display text-xl font-medium text-[#3E0110]">
               Contactgegevens functionaris gegevensbescherming / bestuur
@@ -84,7 +84,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
               onClick={() => onNavigate('contact')}
               className="text-sm font-semibold text-[#5B0117] underline underline-offset-4"
             >
-              Vragen over uw privacy? Neem contact op
+              Vragen over je privacy? Neem contact op
             </button>
           </div>
         </div>
@@ -170,8 +170,8 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
               <div className="rounded-xl bg-[#F5E9EC] border border-[#8E1432]/25 p-6 text-sm text-[#3E0110]">
                 <p className="font-semibold mb-1">Bericht verstuurd</p>
                 <p className="text-[#4A2A33] mb-4">
-                  Bedankt {name}. We hebben uw bericht over “{topic}” ontvangen en nemen zo snel
-                  mogelijk contact met u op.
+                  Bedankt {name}. We hebben je bericht over “{topic}” ontvangen en nemen zo snel
+                  mogelijk contact met je op.
                 </p>
                 <button
                   type="button"
@@ -233,7 +233,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Uw naam"
+                      placeholder="Je naam"
                       className="w-full rounded-xl border border-[#5B0117]/20 px-3.5 py-2.5 text-sm min-h-[44px]"
                     />
                   </div>

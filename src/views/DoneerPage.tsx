@@ -43,7 +43,7 @@ export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navig
       return;
     }
     if (!donorName.trim()) {
-      setError('Vul alstublieft uw naam in.');
+      setError('Vul je naam in.');
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(donorEmail.trim())) {
@@ -257,7 +257,7 @@ export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navig
                       type="text"
                       value={companyName}
                       onChange={(e) => setCompanyName(e.target.value)}
-                      placeholder="Naam van uw organisatie"
+                      placeholder="Naam van je organisatie"
                       className="w-full rounded-xl border border-[#5B0117]/20 px-3.5 py-2.5 text-sm min-h-[44px]"
                     />
                   </div>
@@ -319,7 +319,7 @@ export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navig
                       Betaalintegratie wordt nog gekoppeld — geen betaling uitgevoerd
                     </p>
                     <p className="text-xs leading-relaxed text-[#4A2A33] mt-1">
-                      {SITE_META.paymentIntegrationNote} Uw geselecteerde voorkeur (
+                      {SITE_META.paymentIntegrationNote} Je gekozen voorkeur (
                       {frequency}, € {amount}
                       {companyName ? `, namens ${companyName}` : ''}) is niet verwerkt en er
                       is geen geslaagde betaling gesimuleerd.
