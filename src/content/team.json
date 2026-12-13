@@ -7,7 +7,8 @@
       "role": "Voorzitter",
       "bio": "",
       "photoUrl": null,
-      "isPlaceholder": false
+      "isPlaceholder": false,
+      "officieleNaam": "Dorothea Jacobijne Anna Plantenga"
     },
     {
       "id": "team-2",
@@ -16,7 +17,8 @@
       "role": "Secretaris",
       "bio": "",
       "photoUrl": null,
-      "isPlaceholder": false
+      "isPlaceholder": false,
+      "officieleNaam": "Linda Maryke Brouwer"
     },
     {
       "id": "team-3",
@@ -25,7 +27,8 @@
       "role": "Penningmeester",
       "bio": "",
       "photoUrl": null,
-      "isPlaceholder": false
+      "isPlaceholder": false,
+      "officieleNaam": "Bart Merkus"
     }
   ]
 }

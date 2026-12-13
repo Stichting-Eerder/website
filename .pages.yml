@@ -105,12 +105,14 @@ content:
     path: src/content/stichting.json
     format: json
     fields:
-      - { name: naam, label: Naam van de stichting, type: string }
+      - { name: naam, label: Naam van de stichting (zoals op de site), type: string }
+      - { name: statutaireNaam, label: Statutaire naam, type: string }
       - { name: korteNaam, label: Korte naam, type: string }
       - { name: slogan, label: Slogan, type: string }
       - { name: email, label: E-mailadres, type: string }
       - { name: telefoon, label: Telefoonnummer, type: string }
-      - { name: adres, label: Adres, type: string }
+      - { name: adres, label: Correspondentieadres, type: string }
+      - { name: zetel, label: Statutaire zetel, type: string }
       - { name: kvk, label: KvK-nummer, type: string }
       - { name: rsin, label: RSIN / ANBI-status, type: string }
       - { name: iban, label: IBAN (voor giften), type: string }
@@ -146,7 +148,8 @@ content:
             type: select
             options:
               values: [Bestuur, Projectteam, Adviseurs, Ambassadeurs]
-          - { name: name, label: Naam, type: string }
+          - { name: name, label: Naam (zoals op de site), type: string }
+          - { name: officieleNaam, label: Volledige naam (ANBI-pagina), type: string }
           - { name: role, label: Functie, type: string }
           - { name: bio, label: Korte beschrijving, type: text }
           - { name: photoUrl, label: Foto, type: image }
