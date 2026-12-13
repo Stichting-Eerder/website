@@ -1,0 +1,351 @@
+# Instellingen voor Pages CMS (app.pagescms.org).
+# Hier staat welke inhoud Nijn kan aanpassen. Layout, kleuren en navigatie staan hier bewust niet in.
+
+media:
+  input: public/images
+  output: /images
+
+content:
+  # ---------- Nieuws ----------
+  - name: nieuws
+    label: Nieuwsberichten
+    type: collection
+    path: src/content/nieuws
+    format: yaml-frontmatter
+    filename: '{primary}.md'
+    view:
+      primary: titel
+      fields: [titel, categorie, datum]
+      default:
+        sort: volgorde
+        order: asc
+    fields:
+      - name: titel
+        label: Titel
+        type: string
+        required: true
+      - name: categorie
+        label: Categorie
+        type: select
+        required: true
+        options:
+          values:
+            - Nieuws over Stichting EERDER
+            - Nieuwe acties en evenementen
+            - Onderzoeksontwikkelingen
+            - Samenwerkingen
+            - Resultaten van fondsenwerving
+            - Verhalen van betrokkenen
+      - name: datum
+        label: Datum (zoals het op de site komt)
+        description: Bijvoorbeeld "14 december 2026" of "In voorbereiding".
+        type: string
+        required: true
+      - name: volgorde
+        label: Volgorde
+        description: Lager getal staat eerder in de lijst.
+        type: number
+        default: 1
+      - name: samenvatting
+        label: Korte samenvatting (op de kaart in het overzicht)
+        type: text
+        required: true
+      - name: voorlopig
+        label: Bevat nog tijdelijke tekst
+        type: boolean
+        default: false
+      - name: body
+        label: Bericht
+        type: rich-text
+
+  # ---------- Evenementen ----------
+  - name: evenementen
+    label: Evenementen
+    type: collection
+    path: src/content/evenementen
+    format: yaml-frontmatter
+    filename: '{primary}.md'
+    view:
+      primary: titel
+      fields: [titel, datum, locatie]
+      default:
+        sort: volgorde
+        order: asc
+    fields:
+      - name: titel
+        label: Naam van het evenement
+        type: string
+        required: true
+      - name: datum
+        label: Datum (zoals het op de site komt)
+        type: string
+        required: true
+      - name: volgorde
+        label: Volgorde
+        type: number
+        default: 1
+      - name: locatie
+        label: Locatie
+        type: string
+      - name: status
+        label: Status
+        description: Bijvoorbeeld "Aanmelden geopend" of "Concept in voorbereiding".
+        type: string
+      - name: beschrijving
+        label: Korte beschrijving
+        type: text
+      - name: actie
+        type: string
+        hidden: true
+
+  # ---------- Gegevens van de stichting ----------
+  - name: stichting
+    label: Gegevens van de stichting
+    type: file
+    path: src/content/stichting.json
+    format: json
+    fields:
+      - { name: naam, label: Naam van de stichting, type: string }
+      - { name: korteNaam, label: Korte naam, type: string }
+      - { name: slogan, label: Slogan, type: string }
+      - { name: email, label: E-mailadres, type: string }
+      - { name: telefoon, label: Telefoonnummer, type: string }
+      - { name: adres, label: Adres, type: string }
+      - { name: kvk, label: KvK-nummer, type: string }
+      - { name: rsin, label: RSIN / ANBI-status, type: string }
+      - { name: iban, label: IBAN (voor giften), type: string }
+      - { name: doelstelling, label: Doelstelling (ANBI-pagina), type: text }
+      - { name: beleidsplanSamenvatting, label: Hoofdlijnen beleidsplan (ANBI-pagina), type: text }
+      - { name: beloningsbeleid, label: Beloningsbeleid (ANBI-pagina), type: text }
+      - { name: activiteitenverslag, label: Verslag van de activiteiten (ANBI-pagina), type: text }
+      - { name: financieleVerantwoording, label: Financiële verantwoording (ANBI-pagina), type: text }
+      - { name: statuten, label: Statuten (tekst of link naar document), type: string }
+      - { name: beleidsplan, label: Beleidsplan (tekst of link naar document), type: string }
+      - { name: jaarverslag, label: Jaarverslag (tekst of link naar document), type: string }
+      - { name: betaalkoppelingActief, type: boolean, hidden: true }
+      - { name: betaalkoppelingUitleg, label: Uitleg bij doneren (zolang online betalen nog niet werkt), type: text }
+
+  # ---------- Team ----------
+  - name: team
+    label: Bestuur en team
+    type: file
+    path: src/content/team.json
+    format: json
+    fields:
+      - name: items
+        label: Personen
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name} ({role})'
+        fields:
+          - { name: id, type: uuid, hidden: true }
+          - name: group
+            label: Groep
+            type: select
+            options:
+              values: [Bestuur, Projectteam, Adviseurs, Ambassadeurs]
+          - { name: name, label: Naam, type: string }
+          - { name: role, label: Functie, type: string }
+          - { name: bio, label: Korte beschrijving, type: text }
+          - { name: photoUrl, label: Foto, type: image }
+          - { name: isPlaceholder, label: Nog tijdelijke tekst, type: boolean }
+
+  # ---------- Partners ----------
+  - name: partners
+    label: Partners
+    type: file
+    path: src/content/partners.json
+    format: json
+    fields:
+      - name: items
+        label: Partners
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - { name: id, type: uuid, hidden: true }
+          - name: category
+            label: Soort partner
+            type: select
+            options:
+              values: [Onderzoeksinstellingen, Bedrijven & sponsors, Samenwerkingspartners]
+          - { name: name, label: Naam, type: string }
+          - { name: description, label: Beschrijving, type: text }
+          - { name: isPlaceholder, label: Nog tijdelijke tekst, type: boolean }
+
+  # ---------- Acties ----------
+  - name: acties
+    label: Acties (Kom in actie)
+    type: file
+    path: src/content/acties.json
+    format: json
+    fields:
+      - name: items
+        label: Acties
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{letter}. {title}'
+        fields:
+          - { name: id, type: string, hidden: true }
+          - { name: letter, label: Letter, type: string }
+          - { name: title, label: Naam van de actie, type: string }
+          - { name: statusLabel, label: Status, type: string }
+          - { name: summary, label: Beschrijving, type: text }
+          - { name: ctaLabel, label: Tekst op de knop, type: string }
+          - { name: image, label: Foto, type: image }
+          - { name: imageAlt, label: Omschrijving van de foto (voor slechtzienden), type: string }
+
+  - name: bedrijfspakketten
+    label: Pakketten voor bedrijven
+    type: file
+    path: src/content/bedrijfspakketten.json
+    format: json
+    fields:
+      - name: items
+        label: Pakketten
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - { name: tier, type: string, hidden: true }
+          - { name: title, label: Naam, type: string }
+          - { name: pricePlaceholder, label: Prijs, type: string }
+          - { name: targetGroup, label: Voor wie, type: text }
+          - { name: contents, label: Wat zit erin, type: string, list: true }
+          - { name: termsNote, label: Voorwaarden, type: text }
+
+  - name: kunstenaars
+    label: Kunstenaars (Kunst voor EERDER)
+    type: file
+    path: src/content/kunstenaars.json
+    format: json
+    fields:
+      - name: items
+        label: Kunstenaars
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{slotNumber}. {name}'
+        fields:
+          - { name: slotNumber, label: Nummer, type: number }
+          - { name: name, label: Naam, type: string }
+          - { name: discipline, label: Discipline of techniek, type: string }
+          - { name: workTitle, label: Titel van het kunstwerk, type: string }
+          - { name: backgroundNote, label: Achtergrond, type: text }
+          - { name: isPlaceholder, label: Nog tijdelijke tekst, type: boolean }
+
+  # ---------- Onderzoek ----------
+  - name: onderzoeksthemas
+    label: Onderzoeksthema's
+    type: file
+    path: src/content/onderzoeksthemas.json
+    format: json
+    fields:
+      - name: items
+        label: Thema's
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{number} {title}'
+        fields:
+          - { name: id, type: uuid, hidden: true }
+          - { name: number, label: Nummer (bijv. 01.), type: string }
+          - { name: title, label: Titel, type: string }
+          - { name: description, label: Beschrijving, type: text }
+
+  - name: onderzoeksprojecten
+    label: Onderzoeksprojecten
+    type: file
+    path: src/content/onderzoeksprojecten.json
+    format: json
+    fields:
+      - name: items
+        label: Projecten
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - { name: id, type: uuid, hidden: true }
+          - name: status
+            label: Status
+            type: select
+            options:
+              values:
+                - { value: in-voorbereiding, label: In voorbereiding }
+                - { value: actief, label: Actief }
+                - { value: afgerond, label: Afgerond }
+          - { name: name, label: Naam van het onderzoek, type: string }
+          - { name: researchersAndInstitution, label: Onderzoekers en instelling, type: string }
+          - { name: goal, label: Doel, type: text }
+          - { name: requiredAmount, label: Benodigd bedrag, type: string }
+          - { name: committedFunding, label: Toegezegd bedrag, type: string }
+          - { name: progressAndResults, label: Voortgang en resultaten, type: text }
+
+  # ---------- Home en voorlichting ----------
+  - name: feiten
+    label: Feiten (homepage)
+    type: file
+    path: src/content/feiten.json
+    format: json
+    fields:
+      - name: items
+        label: Feiten
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{headline}'
+        fields:
+          - { name: id, type: uuid, hidden: true }
+          - { name: headline, label: Kop, type: string }
+          - { name: summary, label: Tekst, type: text }
+          - { name: sourceLabel, label: Bron (tekst), type: string }
+          - { name: sourceUrl, label: Bron (link), type: string }
+
+  - name: bronnen
+    label: Betrouwbare bronnen
+    type: file
+    path: src/content/bronnen.json
+    format: json
+    fields:
+      - name: items
+        label: Bronnen
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - { name: name, label: Naam, type: string }
+          - { name: description, label: Beschrijving, type: text }
+          - { name: url, label: Link, type: string }
+
+  - name: veelgestelde-vragen
+    label: Veelgestelde vragen
+    type: file
+    path: src/content/veelgestelde-vragen.json
+    format: json
+    fields:
+      - name: items
+        label: Vragen
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{question}'
+        fields:
+          - { name: id, type: uuid, hidden: true }
+          - { name: question, label: Vraag, type: string }
+          - { name: answer, label: Antwoord, type: text }

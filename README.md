@@ -1,20 +1,20 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Website Stichting EERDER
 
-# Run and deploy your AI Studio app
+De website van Stichting EERDER, gebouwd met [Astro](https://astro.build).
 
-This contains everything you need to run your app locally.
+- Lokaal bekijken: `npm install` en daarna `npm run dev`
+- Bouwen: `npm run build` (de site komt in de map `dist`)
+- Netlify publiceert automatisch alles wat op `main` komt.
 
-View your app in AI Studio: https://ai.studio/apps/2aaf97f3-6f8c-40e4-a52c-a97537228bd8
+Zie `CLAUDE.md` voor de afspraken en `docs/` voor het plan en de beoordeling.
 
-## Run Locally
+## Waar staat wat
 
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+| Map | Wat |
+|---|---|
+| `src/pages` | De pagina's van de site (één bestand per adres) |
+| `src/layouts` | De vaste opbouw van elke pagina: kop, navigatie, voet |
+| `src/views` | De inhoud en opmaak per pagina |
+| `src/components` | Onderdelen die op meerdere pagina's terugkomen |
+| `src/data` | Teksten en gegevens (gaan in een volgende stap naar `src/content`) |
+| `public/images` | Foto's en het logo |

@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "biomarkers",
+      "number": "01.",
+      "title": "Biomarkers in bloed en andere lichaamsvloeistoffen",
+      "description": "Onderzoek naar specifieke biologische signalen in bloed of andere lichaamsvloeistoffen die al in een vroeg stadium kunnen wijzen op eierstokkanker."
+    },
+    {
+      "id": "diagnostiek",
+      "number": "02.",
+      "title": "Nieuwe diagnostische technieken",
+      "description": "Verbetering van beeldvorming, echografie en gecombineerde testen om onderscheid tussen goedaardige en kwaadaardige afwijkingen eerder en nauwkeuriger te maken."
+    },
+    {
+      "id": "celveranderingen",
+      "number": "03.",
+      "title": "Het herkennen van vroege veranderingen in cellen",
+      "description": "Bestuderen van subtiele cellulaire en genetische veranderingen die voorafgaan aan of plaatsvinden bij het ontstaan van de ziekte."
+    },
+    {
+      "id": "oorsprong",
+      "number": "04.",
+      "title": "Onderzoek naar de oorsprong en ontwikkeling van eierstokkanker",
+      "description": "Beter begrijpen waar verschillende vormen van eierstokkanker ontstaan — bijvoorbeeld in de eileiders — en hoe deze zich in de vroege fase ontwikkelen."
+    }
+  ]
+}

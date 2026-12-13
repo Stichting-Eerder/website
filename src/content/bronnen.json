@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "name": "IKNL — Nederlandse Kankerregistratie (NKR)",
+      "description": "Actuele Nederlandse incidentie-, stadium- en overlevingscijfers voor eierstokkanker.",
+      "url": "https://iknl.nl/kankersoorten/eierstokkanker"
+    },
+    {
+      "name": "KWF Kankerbestrijding — Eierstokkanker",
+      "description": "Betrouwbare publieksinformatie over symptomen, onderzoek en behandelingen.",
+      "url": "https://www.kwf.nl/kanker/eierstokkanker"
+    },
+    {
+      "name": "Thuisarts.nl — Ik heb misschien eierstokkanker",
+      "description": "Onafhankelijke huisartsinformatie over klachten en wanneer contact op te nemen.",
+      "url": "https://www.thuisarts.nl/eierstokkanker"
+    },
+    {
+      "name": "Stichting Olijf",
+      "description": "Netwerk voor vrouwen met gynaecologische kanker en hun naasten.",
+      "url": "https://olijf.nl"
+    }
+  ]
+}

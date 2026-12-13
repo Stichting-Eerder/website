@@ -1,0 +1,37 @@
+---
+import Basis from '../layouts/Basis.astro';
+import { KomInActiePage } from '../views/KomInActiePage';
+import { getCollection } from 'astro:content';
+
+const evenementen = (await getCollection('evenementen')).sort(
+  (a, b) => a.data.volgorde - b.data.volgorde,
+);
+---
+
+<Basis page="kom-in-actie" title="Kom in actie">
+  <KomInActiePage client:load />
+
+  {evenementen.length > 0 && (
+    <section id="agenda" class="bg-[#FAF8F7] py-16 sm:py-20 border-t border-[#5B0117]/10">
+      <div class="mx-auto max-w-[1180px] px-4 sm:px-8">
+        <p class="text-sm font-semibold text-[#8E1432] mb-3">Agenda</p>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] mb-8">
+          Evenementen en acties
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {evenementen.map(({ data }) => (
+            <article class="flex flex-col rounded-2xl border border-[#5B0117]/12 bg-white p-6">
+              <p class="text-xs font-medium text-[#8E1432] mb-2">{data.datum}</p>
+              <h3 class="font-serif-display text-xl font-medium text-[#3E0110] mb-2 leading-snug">{data.titel}</h3>
+              <p class="text-sm text-[#5E454C] mb-3">{data.locatie}</p>
+              <p class="text-sm leading-relaxed text-[#4A2A33] mb-4">{data.beschrijving}</p>
+              <p class="mt-auto inline-flex self-start rounded-full bg-[#F5EEF0] px-3 py-1 text-xs font-semibold text-[#5B0117]">
+                {data.status}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</Basis>

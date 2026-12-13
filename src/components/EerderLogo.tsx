@@ -1,5 +1,7 @@
 import React from 'react';
-import { IMAGES } from '../data/eerderData';
+import {
+  IMAGES,
+} from '../data/eerderData';
 
 interface EerderLogoProps {
   variant?: 'dark' | 'light' | 'adaptive';

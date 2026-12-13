@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "id": "partner-1",
+      "category": "Onderzoeksinstellingen",
+      "name": "[Ruimte voor onderzoeksinstellingen]",
+      "description": "Zodra samenwerkingen met academische centra of onderzoeksgroepen zijn vastgelegd, worden deze hier vermeld.",
+      "isPlaceholder": true
+    },
+    {
+      "id": "partner-2",
+      "category": "Bedrijven & sponsors",
+      "name": "[Ruimte voor bedrijven en sponsors]",
+      "description": "Organisaties die Stichting EERDER financieel, materieel of via diensten ondersteunen krijgen hier een plek.",
+      "isPlaceholder": true
+    },
+    {
+      "id": "partner-3",
+      "category": "Samenwerkingspartners",
+      "name": "[Ruimte voor maatschappelijke partners]",
+      "description": "Patiëntenorganisaties, fondsen en partners waarmee wij samen optrekken rond bewustwording.",
+      "isPlaceholder": true
+    }
+  ]
+}

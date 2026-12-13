@@ -41,4 +41,8 @@ We houden de indeling van de eerste versie aan: Home, Waarom EERDER?, Onderzoek,
 
 - Fase 1 en 2 klaar: de export staat op GitHub, zonder geheimen.
 - Fase 3 klaar: beoordeling in `docs/beoordeling-fase-3.md`. Besluit 13-12-2026 (Mare): overzetten naar Astro, met de pagina-indeling van de eerste versie.
-- `npm install` van de oude code werkt alleen met `--legacy-peer-deps` (botsende versie van esbuild). Dat speelt niet meer zodra we op Astro zitten.
+- Fase 4: de site draait op Astro. Elke pagina heeft een eigen adres (`src/pages/*.astro`). De React-onderdelen uit de eerste versie staan in `src/views` en `src/components` en worden in de browser actief gemaakt (`client:load`).
+- Inhoud staat in `src/content`: nieuws en evenementen als losse `.md`-bestanden (schema in `src/content.config.ts`), de rest als `.json`-lijsten met een veld `items`. `src/data/eerderData.ts` leest die bestanden in en legt de vorm vast.
+- `.pages.yml` bepaalt wat Nijn in Pages CMS ziet. Voeg je een veld toe aan de inhoud, zet het dan ook daar in, met een Nederlandse naam.
+- Formulieren (contact, nieuwsbrief) gaan naar Netlify Forms via `src/lib/formulier.ts`, met een verborgen veld `bot-field` tegen spam.
+- Nog te doen: teksten die nog vast in de paginabestanden (`src/views`) staan naar `src/content`, vergelijken met de schermafbeeldingen, Netlify en Pages CMS koppelen (fase 5).

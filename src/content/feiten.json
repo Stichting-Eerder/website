@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "id": "feit-1",
+      "headline": "Ongeveer 1.400 vrouwen per jaar",
+      "summary": "krijgen in Nederland de diagnose eierstokkanker.",
+      "sourceLabel": "Bron: IKNL / Nederlandse Kankerregistratie (controleer actualiteit vóór publicatie)",
+      "sourceUrl": "https://iknl.nl/kankersoorten/eierstokkanker"
+    },
+    {
+      "id": "feit-2",
+      "headline": "Vaak laat ontdekt",
+      "summary": "Eierstokkanker veroorzaakt regelmatig vage klachten. Daardoor wordt de ziekte vaak pas in een vergevorderd stadium ontdekt.",
+      "sourceLabel": "Bron: KWF Kankerbestrijding & IKNL",
+      "sourceUrl": "https://www.kwf.nl/kanker/eierstokkanker"
+    },
+    {
+      "id": "feit-3",
+      "headline": "Eerder ontdekken maakt verschil",
+      "summary": "Een vroegere diagnose kan de behandelmogelijkheden en overlevingskansen verbeteren.",
+      "sourceLabel": "Bron: IKNL & Stichting Olijf",
+      "sourceUrl": "https://olijf.nl"
+    }
+  ]
+}
