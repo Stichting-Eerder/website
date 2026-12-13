@@ -325,6 +325,11 @@ export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navig
                       {companyName ? `, namens ${companyName}` : ''}) is niet verwerkt en er
                       is geen geslaagde betaling gesimuleerd.
                     </p>
+                    <p className="text-sm leading-relaxed text-[#3E0110] mt-3">
+                      <strong>Doneren kan nu al via een overboeking</strong> naar{' '}
+                      <span className="font-mono-tabular">{SITE_META.iban}</span> ten name van{' '}
+                      {SITE_META.foundationName}, onder vermelding van &ldquo;Gift&rdquo;.
+                    </p>
                   </div>
                   <div className="flex flex-wrap gap-3 pt-1">
                     <button

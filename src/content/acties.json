@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "id": "bedrijfseierjacht",
+      "letter": "A",
+      "title": "Bedrijfseierjacht",
+      "statusLabel": "In ontwikkeling richting Pasen 2027",
+      "summary": "Een bijzondere paasactie voor bedrijven, waarbij collega’s samen op zoek gaan naar eieren én bijdragen aan een belangrijk doel. Bedrijven kunnen kiezen uit verschillende deelnamepakketten.",
+      "ctaLabel": "DOE MEE MET JE BEDRIJF",
+      "image": "/images/weide-ochtend.jpg",
+      "imageAlt": "Ochtendlicht over een groen Nederlands landschap — symbool voor de Bedrijfseierjacht"
+    },
+    {
+      "id": "eigen-actie",
+      "letter": "B",
+      "title": "Jouw eigen actie",
+      "statusLabel": "In ontwikkeling · Vooraf aanmelden mogelijk",
+      "summary": "Organiseer met vrienden, familie, collega’s, je jaarclub of sportvereniging een actie voor Stichting EERDER. Van een sponsordiner tot een sportevenement: elk initiatief telt.",
+      "ctaLabel": "START EEN ACTIE",
+      "image": "/images/wandeling-samen.jpg",
+      "imageAlt": "Mensen die samen wandelen in de ochtendmist voor een gezamenlijk doel"
+    },
+    {
+      "id": "kunstactie",
+      "letter": "C",
+      "title": "Kunst voor EERDER",
+      "statusLabel": "In ontwikkeling · Ruimte voor 14 kunstenaars",
+      "summary": "Kunstenaars zetten hun creativiteit in om bij te dragen aan eerdere ontdekking van eierstokkanker. Een bijzondere kunstactie waarbij kunst, bewustwording en fondsenwerving samenkomen.",
+      "ctaLabel": "ONTDEK DE KUNSTACTIE",
+      "image": "/images/kunstatelier.jpg",
+      "imageAlt": "Licht Nederlands kunstenaarsatelier met schilderijen en keramiek in groentinten"
+    },
+    {
+      "id": "eitje-tik",
+      "letter": "D",
+      "title": "Eitje Tik",
+      "statusLabel": "Campagneconcept in ontwikkeling",
+      "summary": "Een speelse campagne waarin een eenvoudige uitdaging mensen verbindt en aandacht vraagt voor een serieus onderwerp.",
+      "ctaLabel": "ONTDEK EITJE TIK",
+      "image": "/images/gesprek.jpg",
+      "imageAlt": "Twee vrouwen aan tafel in een warm en hoopvol gesprek"
+    }
+  ]
+}

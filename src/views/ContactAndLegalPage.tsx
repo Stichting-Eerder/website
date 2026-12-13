@@ -1,4 +1,5 @@
 import { navigate } from '../lib/navigate';
+import { verstuurFormulier } from '../lib/formulier';
 import React, { useState } from 'react';
 import {
   type PageRoute,
@@ -17,8 +18,10 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [botField, setBotField] = useState('');
 
-  const handleContactSubmit = (e: React.FormEvent) => {
+  const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
       setError('Vul alstublieft uw naam in.');
@@ -33,7 +36,20 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
       return;
     }
     setError('');
-    setSent(true);
+    setSending(true);
+    const ok = await verstuurFormulier('contact', {
+      onderwerp: topic,
+      naam: name,
+      email,
+      bericht: message,
+      'bot-field': botField,
+    });
+    setSending(false);
+    if (ok) {
+      setSent(true);
+    } else {
+      setError('Het versturen is niet gelukt. Probeer het later opnieuw of mail ons rechtstreeks.');
+    }
   };
 
   if (mode === 'privacy') {
@@ -172,13 +188,29 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleContactSubmit} noValidate className="space-y-4">
+              <form
+                name="contact"
+                method="POST"
+                data-netlify="true"
+                netlify-honeypot="bot-field"
+                onSubmit={handleContactSubmit}
+                noValidate
+                className="space-y-4"
+              >
+                <input type="hidden" name="form-name" value="contact" />
+                <p hidden>
+                  <label>
+                    Niet invullen:{' '}
+                    <input name="bot-field" value={botField} onChange={(e) => setBotField(e.target.value)} />
+                  </label>
+                </p>
                 <div>
                   <label htmlFor="contact-topic" className="block text-xs font-medium text-[#5E454C] mb-1">
                     Onderwerp
                   </label>
                   <select
                     id="contact-topic"
+                    name="onderwerp"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
                     className="w-full rounded-xl border border-[#5B0117]/20 px-3.5 py-2.5 text-sm bg-white min-h-[44px]"
@@ -198,6 +230,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
                     </label>
                     <input
                       id="contact-name"
+                      name="naam"
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
@@ -211,6 +244,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
                     </label>
                     <input
                       id="contact-email"
+                      name="email"
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -225,6 +259,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
                   </label>
                   <textarea
                     id="contact-msg"
+                    name="bericht"
                     rows={5}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
@@ -235,9 +270,10 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
                 {error && <p role="alert" className="text-xs text-red-700">{error}</p>}
                 <button
                   type="submit"
+                  disabled={sending}
                   className="rounded-full bg-[#5B0117] px-7 py-3.5 text-sm font-semibold text-[#FAF8F7] hover:bg-[#730621] min-h-[46px]"
                 >
-                  Verstuur bericht
+                  {sending ? 'Bezig met versturen…' : 'Verstuur bericht'}
                 </button>
               </form>
             )}

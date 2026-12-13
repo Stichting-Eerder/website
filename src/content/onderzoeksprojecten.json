@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "id": "slot-1",
+      "status": "in-voorbereiding",
+      "name": "[Naam van het onderzoek — wordt aangevuld zodra selectie is afgerond]",
+      "researchersAndInstitution": "[Onderzoekers en onderzoeksinstelling — nog in te vullen]",
+      "goal": "Onderzoeksprojecten in voorbereiding. Stichting EERDER richt momenteel het beoordelingskader in om onafhankelijk getoetst onderzoek naar vroege opsporing te kunnen financieren.",
+      "requiredAmount": "[Benodigd bedrag — volgt]",
+      "committedFunding": "[Toegezegde financiering — € 0 / volgt]",
+      "progressAndResults": "[Voortgang en resultaten worden hier openbaar gepubliceerd zodra een project van start gaat]"
+    }
+  ]
+}

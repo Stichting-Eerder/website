@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "tier": "Small",
+      "title": "Pakket Small",
+      "pricePlaceholder": "[Deelnamebedrag Small — nog vast te stellen]",
+      "targetGroup": "Voor kleinere teams en lokale ondernemers (indicatief tot 25 medewerkers)",
+      "contents": [
+        "[Aantal eieren & spelinstructie voor op kantoor — aanpasbaar]",
+        "[Digitale communicatietoolkit voor medewerkers — aanpasbaar]",
+        "[Vermelding als deelnemend bedrijf indien gewenst]"
+      ],
+      "termsNote": "[Voorwaarden & levering — concept in voorbereiding richting Pasen 2027]"
+    },
+    {
+      "tier": "Medium",
+      "title": "Pakket Medium",
+      "pricePlaceholder": "[Deelnamebedrag Medium — nog vast te stellen]",
+      "targetGroup": "Voor middelgrote organisaties (indicatief 25 tot 100 medewerkers)",
+      "contents": [
+        "[Uitgebreid eierjachtpakket voor meerdere afdelingen — aanpasbaar]",
+        "[Gepersonaliseerde actiepagina voor collega’s — aanpasbaar]",
+        "[Achtergrondmateriaal over het belang van vroege ontdekking]"
+      ],
+      "termsNote": "[Voorwaarden & levering — concept in voorbereiding richting Pasen 2027]"
+    },
+    {
+      "tier": "Large",
+      "title": "Pakket Large",
+      "pricePlaceholder": "[Deelnamebedrag Large — nog vast te stellen]",
+      "targetGroup": "Voor grotere bedrijven en multi-locatie organisaties (100+ medewerkers)",
+      "contents": [
+        "[Maatwerkpakket voor meerdere vestigingen — aanpasbaar]",
+        "[Mogelijkheid voor verdubbelingsactie door werkgever — aanpasbaar]",
+        "[Uitnodiging voor update-bijeenkomst over onderzoeksbesteding]"
+      ],
+      "termsNote": "[Voorwaarden & maatwerkafspraken — concept in voorbereiding richting Pasen 2027]"
+    }
+  ]
+}

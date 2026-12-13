@@ -1,3 +1,4 @@
+import { verstuurFormulier } from '../lib/formulier';
 import React, { useState } from 'react';
 import {
   ArrowRight,
@@ -394,8 +395,9 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [botField, setBotField] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError('Vul een geldig e-mailadres in.');
@@ -406,17 +408,26 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
       return;
     }
     setError('');
-    setSubmitted(true);
+    const ok = await verstuurFormulier('nieuwsbrief', {
+      naam: name,
+      email,
+      toestemming: 'ja',
+      'bot-field': botField,
+    });
+    if (ok) {
+      setSubmitted(true);
+    } else {
+      setError('Het aanmelden is niet gelukt. Probeer het later opnieuw.');
+    }
   };
 
   if (submitted) {
     return (
       <div className="rounded-xl border border-[#8E1432]/30 bg-[#F5E9EC] p-5 text-sm text-[#3E0110]">
-        <p className="font-semibold mb-1">Aanmelding geregistreerd (voorbereidingsmodus)</p>
+        <p className="font-semibold mb-1">Aanmelding ontvangen</p>
         <p className="text-[#4A2A33] leading-relaxed">
-          Bedankt{name ? `, ${name}` : ''}. Uw voorkeur voor de nieuwsbrief ({email}) met expliciete
-          toestemming is genoteerd. Zodra de mailserver van {SITE_META.foundationName} is gekoppeld,
-          ontvangt u een bevestigingsmail (double opt-in).
+          Bedankt{name ? `, ${name}` : ''}. We hebben uw aanmelding voor de nieuwsbrief ({email})
+          ontvangen. {SITE_META.foundationName} stuurt alleen berichten als er echt iets te delen valt.
         </p>
         <button
           type="button"
@@ -435,7 +446,22 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-3">
+    <form
+      name="nieuwsbrief"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      onSubmit={handleSubmit}
+      noValidate
+      className="space-y-3"
+    >
+      <input type="hidden" name="form-name" value="nieuwsbrief" />
+      <p hidden>
+        <label>
+          Niet invullen:{' '}
+          <input name="bot-field" value={botField} onChange={(e) => setBotField(e.target.value)} />
+        </label>
+      </p>
       {!compact && (
         <div>
           <label htmlFor="nl-name" className="block text-xs font-medium text-[#5E454C] mb-1">
@@ -443,6 +469,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
           </label>
           <input
             id="nl-name"
+            name="naam"
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -458,6 +485,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
         <div className="flex flex-col sm:flex-row gap-2">
           <input
             id={compact ? 'nl-email-footer' : 'nl-email'}
+            name="email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -477,6 +505,8 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
       <label className="flex items-start gap-2.5 text-xs leading-relaxed cursor-pointer">
         <input
           type="checkbox"
+          name="toestemming"
+          value="ja"
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
           className="mt-0.5 h-4 w-4 rounded border-[#5B0117]/30 accent-[#8E1432]"

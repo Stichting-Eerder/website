@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import {
   NEWS_CATEGORIES,
-  NEWS_ITEMS,
   type NewsCategory,
   type NewsItem,
   type PageRoute,
@@ -15,17 +14,20 @@ import {
 } from '../components/ReusableCards';
 
 interface NieuwsPageProps {
+  items: NewsItem[];
+  /** Als dit is ingevuld, toont de pagina dit ene bericht. */
+  article?: NewsItem;
   onNavigate?: (page: PageRoute) => void;
 }
 
-export const NieuwsPage: React.FC<NieuwsPageProps> = ({ onNavigate = navigate }) => {
+export const NieuwsPage: React.FC<NieuwsPageProps> = ({ items, article, onNavigate = navigate }) => {
   const [selectedCategory, setSelectedCategory] = useState<NewsCategory>('Alle');
-  const [activeArticle, setActiveArticle] = useState<NewsItem | null>(null);
+  const [activeArticle] = useState<NewsItem | null>(article ?? null);
 
   const filteredItems =
     selectedCategory === 'Alle'
-      ? NEWS_ITEMS
-      : NEWS_ITEMS.filter((item) => item.category === selectedCategory);
+      ? items
+      : items.filter((item) => item.category === selectedCategory);
 
   return (
     <div className="bg-[#FAF8F7]">
@@ -74,7 +76,9 @@ export const NieuwsPage: React.FC<NieuwsPageProps> = ({ onNavigate = navigate })
             <article className="mx-auto max-w-3xl rounded-2xl border border-[#5B0117]/12 bg-white p-8 sm:p-10">
               <button
                 type="button"
-                onClick={() => setActiveArticle(null)}
+                onClick={() => {
+                  window.location.href = '/nieuws/';
+                }}
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#5B0117] hover:text-[#8E1432] mb-6"
               >
                 <ArrowLeft className="h-4 w-4" />
@@ -88,11 +92,10 @@ export const NieuwsPage: React.FC<NieuwsPageProps> = ({ onNavigate = navigate })
               <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] mb-6">
                 {activeArticle.title}
               </h2>
-              <div className="space-y-4 text-base sm:text-lg leading-relaxed text-[#4A2A33]">
-                {activeArticle.body.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                ))}
-              </div>
+              <div
+                className="space-y-4 text-base sm:text-lg leading-relaxed text-[#4A2A33] [&_a]:underline [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_h2]:font-serif-display [&_h2]:text-2xl [&_h3]:font-semibold"
+                dangerouslySetInnerHTML={{ __html: activeArticle.bodyHtml }}
+              />
               <div className="mt-8 pt-6 border-t border-[#5B0117]/10">
                 <p className="text-xs font-medium text-[#5E454C] mb-3">Deel dit bericht</p>
                 <ShareBar title={activeArticle.title} description={activeArticle.excerpt} />
@@ -104,7 +107,9 @@ export const NieuwsPage: React.FC<NieuwsPageProps> = ({ onNavigate = navigate })
                 <NewsArticleCard
                   key={item.id}
                   item={item}
-                  onReadMore={(selected) => setActiveArticle(selected)}
+                  onReadMore={(selected) => {
+                    window.location.href = `/nieuws/${selected.id}/`;
+                  }}
                 />
               ))}
             </div>

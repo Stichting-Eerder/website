@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "id": "team-1",
+      "group": "Bestuur",
+      "name": "Door Plantenga",
+      "role": "Voorzitter",
+      "bio": "",
+      "photoUrl": null,
+      "isPlaceholder": false
+    },
+    {
+      "id": "team-2",
+      "group": "Bestuur",
+      "name": "Linda Brouwer",
+      "role": "Secretaris",
+      "bio": "",
+      "photoUrl": null,
+      "isPlaceholder": false
+    },
+    {
+      "id": "team-3",
+      "group": "Bestuur",
+      "name": "Bart Merkus",
+      "role": "Penningmeester",
+      "bio": "",
+      "photoUrl": null,
+      "isPlaceholder": false
+    }
+  ]
+}
