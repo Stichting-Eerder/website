@@ -44,6 +44,6 @@ We houden de indeling van de eerste versie aan: Home, Waarom EERDER?, Onderzoek,
 - Fase 4: de site draait op Astro. Elke pagina heeft een eigen adres (`src/pages/*.astro`). De React-onderdelen uit de eerste versie staan in `src/views` en `src/components` en worden in de browser actief gemaakt (`client:load`).
 - Inhoud staat in `src/content`: nieuws en evenementen als losse `.md`-bestanden (schema in `src/content.config.ts`), de rest als `.json`-lijsten met een veld `items`. `src/data/eerderData.ts` leest die bestanden in en legt de vorm vast.
 - `.pages.yml` bepaalt wat Nijn in Pages CMS ziet. Voeg je een veld toe aan de inhoud, zet het dan ook daar in, met een Nederlandse naam.
-- Formulieren (contact, nieuwsbrief) gaan naar Netlify Forms via `src/lib/formulier.ts`, met een verborgen veld `bot-field` tegen spam.
+- Formulieren (contact, nieuwsbrief) gaan naar Netlify Forms via `src/lib/formulier.ts`, met een verborgen veld `bot-field` tegen spam. Ze posten naar de vaste kopie `public/__forms.html`; voeg je een veld toe, zet het daar ook in.
 - De repo is openbaar (besluit Mare, 13-12-2026), omdat Netlify gratis geen privé-repo van een organisatie bouwt. Er mogen dus nooit geheimen in.
 - Nog te doen: teksten die nog vast in de paginabestanden (`src/views`) staan naar `src/content`, vergelijken met de schermafbeeldingen, Netlify en Pages CMS koppelen (fase 5).

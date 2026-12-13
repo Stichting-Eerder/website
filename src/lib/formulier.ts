@@ -8,13 +8,16 @@ export async function verstuurFormulier(
   velden: Record<string, string>,
 ): Promise<boolean> {
   try {
-    const res = await fetch('/', {
+    // Naar de vaste kopie in public/__forms.html, zodat Netlify het altijd opvangt.
+    const res = await fetch('/__forms.html', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({ 'form-name': formName, ...velden }).toString(),
     });
+    if (!res.ok) console.error('Formulier niet verstuurd:', res.status, res.statusText);
     return res.ok;
-  } catch {
+  } catch (err) {
+    console.error('Formulier niet verstuurd:', err);
     return false;
   }
 }
