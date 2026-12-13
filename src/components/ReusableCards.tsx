@@ -1,14 +1,6 @@
 import { verstuurFormulier } from '../lib/formulier';
 import React, { useState } from 'react';
-import {
-  ArrowRight,
-  Check,
-  ChevronDown,
-  Copy,
-  ImageIcon,
-  Mail,
-  Share2,
-} from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import {
   type ActionCampaign,
   type FaqItem,
@@ -52,7 +44,6 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
       )}
       {errored && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 text-center text-[#5E454C]">
-          <ImageIcon className="h-7 w-7 opacity-50" />
           <span className="text-sm font-medium">{fallbackLabel || alt}</span>
         </div>
       )}
@@ -92,7 +83,6 @@ export const ActionCampaignCard: React.FC<ActionCampaignCardProps> = ({ campaign
             className="inline-flex w-full items-center justify-between gap-2 rounded-xl border border-[#5B0117]/20 bg-[#F5EEF0] px-4 py-3 text-sm font-semibold text-[#3E0110] transition-colors hover:bg-[#5B0117] hover:text-[#FAF8F7] min-h-[44px]"
           >
             <span className="truncate">{campaign.ctaLabel}</span>
-            <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
         </div>
       </div>
@@ -197,7 +187,6 @@ export const NewsArticleCard: React.FC<NewsArticleCardProps> = ({ item, onReadMo
         className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[#5B0117] hover:text-[#8E1432] self-start py-1"
       >
         <span>Lees bericht</span>
-        <ArrowRight className="h-4 w-4" />
       </button>
     </article>
   );
@@ -342,7 +331,6 @@ export const ShareBar: React.FC<ShareBarProps> = ({
         onClick={handleNativeShare}
         className="inline-flex items-center gap-2 rounded-lg border border-[#5B0117]/15 bg-white px-3.5 py-2 text-xs font-semibold text-[#3E0110] hover:bg-[#F5EEF0] min-h-[40px]"
       >
-        <Share2 className="h-3.5 w-3.5" />
         <span>Deel pagina</span>
       </button>
       <a
@@ -365,7 +353,6 @@ export const ShareBar: React.FC<ShareBarProps> = ({
         href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodedText}%0A%0A${encodedUrl}`}
         className="inline-flex items-center gap-1.5 rounded-lg border border-[#5B0117]/15 bg-white px-3.5 py-2 text-xs font-medium text-[#3E0110] hover:bg-[#F5EEF0] min-h-[40px]"
       >
-        <Mail className="h-3.5 w-3.5" />
         <span>E-mail</span>
       </a>
       <button
@@ -373,7 +360,6 @@ export const ShareBar: React.FC<ShareBarProps> = ({
         onClick={handleCopy}
         className="inline-flex items-center gap-1.5 rounded-lg border border-[#5B0117]/15 bg-white px-3.5 py-2 text-xs font-medium text-[#3E0110] hover:bg-[#F5EEF0] min-h-[40px]"
       >
-        {copied ? <Check className="h-3.5 w-3.5 text-[#8E1432]" /> : <Copy className="h-3.5 w-3.5" />}
         <span>{copied ? 'Link gekopieerd' : 'Kopieer link'}</span>
       </button>
     </div>

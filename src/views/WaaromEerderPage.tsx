@@ -1,6 +1,5 @@
 import { navigate } from '../lib/navigate';
 import React from 'react';
-import { ArrowRight, ExternalLink } from 'lucide-react';
 import {
   IMAGES,
   MEDICAL_SOURCES,
@@ -270,7 +269,6 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#5B0117] hover:text-[#8E1432]"
             >
               <span>Bekijk de onderzoeksthema’s van Stichting EERDER</span>
-              <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -301,7 +299,6 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
                 </div>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#8E1432]">
                   <span>Bezoek website</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
                 </span>
               </a>
             ))}

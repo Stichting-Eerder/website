@@ -1,6 +1,5 @@
 import { navigate } from '../lib/navigate';
 import React, { useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
 import {
   NEWS_CATEGORIES,
   type NewsCategory,
@@ -81,7 +80,6 @@ export const NieuwsPage: React.FC<NieuwsPageProps> = ({ items, article, onNaviga
                 }}
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#5B0117] hover:text-[#8E1432] mb-6"
               >
-                <ArrowLeft className="h-4 w-4" />
                 <span>Terug naar alle updates</span>
               </button>
               <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium text-[#5E454C]">

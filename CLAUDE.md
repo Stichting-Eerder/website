@@ -36,6 +36,7 @@ We houden de indeling van de eerste versie aan: Home, Waarom EERDER?, Onderzoek,
 6. **De oorspronkelijke export** staat op de branch `ai-studio-export`. Pas die nooit aan.
 7. Neem het ontwerp van de eerste versie over: kleuren (bordeaux `#5B0117`, donker `#3E0110`, achtergrond `#FAF8F7`) en lettertypen (Fraunces, Plus Jakarta Sans, IBM Plex Mono). Zet ze als variabelen op één plek.
 8. Werk in kleine stappen en controleer na elke stap dat `npm run build` slaagt.
+9. **Geen pictogrammen of tekens als versiering** (hartjes, pijltjes, emoji). Mare vindt dat onprofessioneel. Alleen het menu-icoon, het kruisje om te sluiten en het uitklappijltje bij vragen blijven.
 
 ## Huidige stand (13-12-2026)
 

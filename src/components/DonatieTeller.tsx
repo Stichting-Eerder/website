@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 
 export interface DonatieTellerProps {
   totalAmount: number;
@@ -143,7 +142,6 @@ export const DonatieTeller: React.FC<DonatieTellerProps> = ({
             className="inline-flex items-center gap-2 rounded-full bg-[#5B0117] px-5 py-2.5 text-sm font-semibold text-[#FAF8F7] hover:bg-[#730621] transition-colors min-h-[44px] whitespace-nowrap"
           >
             <span>Doneer nu</span>
-            <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       </div>

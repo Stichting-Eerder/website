@@ -1,6 +1,5 @@
 import { navigate } from '../lib/navigate';
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 import {
   type ActionSubTab,
   IMAGES,
@@ -110,7 +109,6 @@ export const KomInActiePage: React.FC<KomInActiePageProps> = ({
                 className="inline-flex items-center gap-2.5 rounded-full bg-[#5B0117] px-7 py-3.5 text-sm font-semibold text-[#FAF8F7] hover:bg-[#730621] transition-colors min-h-[46px] shadow-sm"
               >
                 <span>Deel jouw actie-idee via Contact</span>
-                <ArrowRight className="h-4 w-4" />
               </button>
 
               <button
@@ -160,7 +158,6 @@ export const KomInActiePage: React.FC<KomInActiePageProps> = ({
                   className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#F3D5DC] px-6 py-3.5 text-sm font-semibold text-[#3E0110] hover:bg-[#F9E8EC] transition-colors min-h-[46px]"
                 >
                   <span>Ga naar Contact &amp; deel je idee</span>
-                  <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
             </div>

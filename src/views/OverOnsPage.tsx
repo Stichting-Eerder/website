@@ -1,6 +1,5 @@
 import { navigate } from '../lib/navigate';
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 import {
   IMAGES,
   type PageRoute,
@@ -150,7 +149,6 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate = navigate 
                   className="inline-flex items-center gap-2 rounded-full border border-[#5B0117]/25 bg-[#FAF8F7] px-6 py-3 text-sm font-semibold text-[#3E0110] hover:bg-[#F5EEF0] transition-colors min-h-[44px]"
                 >
                   <span>Samenwerken met Stichting EERDER</span>
-                  <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
             </div>

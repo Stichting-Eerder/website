@@ -1,6 +1,5 @@
 import { navigate } from '../lib/navigate';
 import React, { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import {
   type PageRoute,
   SITE_META,
@@ -338,7 +337,6 @@ export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navig
                       className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-[#5B0117]/20 px-3.5 py-2 text-xs font-semibold text-[#3E0110] hover:bg-[#ECE0E3]"
                     >
                       <span>Bekijk voorbeeld van de bedankpagina</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                     <button
                       type="button"
@@ -398,7 +396,6 @@ export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navig
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5B0117] hover:text-[#8E1432]"
               >
                 <span>Deel je idee via Contact</span>
-                <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>
