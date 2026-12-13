@@ -1,8 +1,35 @@
 ---
+// Voorpagina: alleen het logo en de foto, strak en rustig.
 import Basis from '../layouts/Basis.astro';
-import { HomePage } from '../views/HomePage';
 ---
 
 <Basis page="home">
-  <HomePage client:load />
+  <section
+    class="grid grid-cols-1 lg:grid-cols-2 lg:min-h-[calc(100vh-82px)] bg-[#FAF8F7]"
+    aria-label="Stichting EERDER"
+  >
+    <div class="flex items-center justify-center px-8 py-14 sm:px-16 sm:py-20 lg:px-20">
+      <h1 class="w-full max-w-[560px]">
+        <img
+          src="/images/logo-voorpagina.png"
+          alt="Stichting Eerder. Voor eerdere opsporing van eierstokkanker."
+          width="1200"
+          height="483"
+          class="block h-auto w-full"
+          fetchpriority="high"
+        />
+      </h1>
+    </div>
+
+    <div class="relative aspect-[3/4] sm:aspect-[4/3] lg:aspect-auto overflow-hidden">
+      <img
+        src="/images/voorpagina-foto.jpg"
+        alt="Lachende vrouw in een witte eierstoel met rode binnenkant."
+        width="1400"
+        height="1867"
+        class="absolute inset-0 h-full w-full object-cover object-[50%_40%]"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
 </Basis>
