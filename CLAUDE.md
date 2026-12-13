@@ -41,4 +41,5 @@ We houden de indeling van de eerste versie aan: Home, Waarom EERDER?, Onderzoek,
 
 - Fase 1 en 2 klaar: de export staat op GitHub, zonder geheimen.
 - Fase 3 klaar: beoordeling in `docs/beoordeling-fase-3.md`. Besluit 13-12-2026 (Mare): overzetten naar Astro, met de pagina-indeling van de eerste versie.
-- `npm install` van de oude code werkt alleen met `--legacy-peer-deps` (botsende versie van esbuild). Dat speelt niet meer zodra we op Astro zitten.
+- Fase 4, stap 1: de site draait op Astro. Elke pagina heeft een eigen adres (`src/pages/*.astro`). De React-onderdelen uit de eerste versie staan in `src/views` en `src/components` en worden in de browser actief gemaakt (`client:load`). De teksten staan nog in `src/data/eerderData.ts`.
+- Volgende stap: inhoud naar `src/content`, daarna `.pages.yml`, Netlify Forms, ANBI-pagina, nieuwsdetailpagina's.

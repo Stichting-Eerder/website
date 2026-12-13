@@ -9,13 +9,13 @@ import {
   Share2,
 } from 'lucide-react';
 import {
-  ActionCampaign,
-  FaqItem,
-  NewsItem,
-  PageRoute,
-  ResearchProjectSlot,
+  type ActionCampaign,
+  type FaqItem,
+  type NewsItem,
+  type PageRoute,
+  type ResearchProjectSlot,
   SITE_META,
-  TeamMemberSlot,
+  type TeamMemberSlot,
 } from '../data/eerderData';
 
 /* === Resilient Image Container === */

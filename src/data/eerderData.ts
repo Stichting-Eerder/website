@@ -1,9 +1,3 @@
-import heroDawnImg from '../assets/images/eerder_hero_meadow_dawn_1794692315136.jpg';
-import communityWalkImg from '../assets/images/eerder_awareness_community_1794690713098.jpg';
-import researchLabImg from '../assets/images/eerder_research_lab_1794690712523.jpg';
-import supportConversationImg from '../assets/images/eerder_support_conversation_1794690713129.jpg';
-import kunstAtelierImg from '../assets/images/eerder_kunst_atelier_1794692316986.jpg';
-
 export type PageRoute =
   | 'home'
   | 'waarom-eerder'
@@ -166,14 +160,14 @@ export const DONATION_COUNTER_DATA = {
 };
 
 export const IMAGES = {
-  logo: '/assets/aistudio/FF0C97B7-BD0F-42F7-B4B0-8D16959C1ECA_a9eb64b5.png',
-  heroEgg: '/assets/aistudio/IMG_2381_f5f54885.png',
-  founderStory: '/assets/aistudio/IMG_2332_cfe3e6ef.jpeg',
-  heroDawn: heroDawnImg,
-  communityWalk: communityWalkImg,
-  researchLab: researchLabImg,
-  supportConversation: supportConversationImg,
-  kunstAtelier: kunstAtelierImg,
+  logo: '/images/logo.png',
+  heroEgg: '/images/hero-ei.jpg',
+  founderStory: '/images/verhaal-oprichter.jpg',
+  heroDawn: '/images/weide-ochtend.jpg',
+  communityWalk: '/images/wandeling-samen.jpg',
+  researchLab: '/images/onderzoekslab.jpg',
+  supportConversation: '/images/gesprek.jpg',
+  kunstAtelier: '/images/kunstatelier.jpg',
 };
 
 export const NAV_ITEMS: NavItem[] = [

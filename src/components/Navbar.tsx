@@ -1,14 +1,18 @@
+import { navigate } from '../lib/navigate';
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { NAV_ITEMS, PageRoute } from '../data/eerderData';
+import {
+  NAV_ITEMS,
+  type PageRoute,
+} from '../data/eerderData';
 import { EerderLogo } from './EerderLogo';
 
 interface NavbarProps {
   currentPage: PageRoute;
-  onNavigate: (page: PageRoute) => void;
+  onNavigate?: (page: PageRoute) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
+export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate = navigate }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNav = (page: PageRoute) => {

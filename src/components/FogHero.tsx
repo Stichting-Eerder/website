@@ -1,9 +1,13 @@
+import { navigate } from '../lib/navigate';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import { IMAGES, PageRoute } from '../data/eerderData';
+import {
+  IMAGES,
+  type PageRoute,
+} from '../data/eerderData';
 
 interface FogHeroProps {
-  onNavigate: (page: PageRoute) => void;
+  onNavigate?: (page: PageRoute) => void;
   onScrollToFacts: () => void;
 }
 
@@ -17,7 +21,7 @@ const smooth = (a: number, b: number, x: number) => {
   return t * t * (3 - 2 * t);
 };
 
-export const FogHero: React.FC<FogHeroProps> = ({ onNavigate, onScrollToFacts }) => {
+export const FogHero: React.FC<FogHeroProps> = ({ onNavigate = navigate, onScrollToFacts }) => {
   const heroRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [activeMode, setActiveMode] = useState<0 | 1>(0); // 0 = STEUN EERDER (morning dawn), 1 = ONTDEK ONS VERHAAL (forest dusk)
