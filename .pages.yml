@@ -117,6 +117,8 @@ content:
       - { name: rsin, label: RSIN / ANBI-status, type: string }
       - { name: iban, label: IBAN (voor giften), type: string }
       - { name: doelstelling, label: Doelstelling (ANBI-pagina), type: text }
+      - { name: doelen, label: "Onze drie doelen (pagina Waarom EERDER?)", type: text, list: true }
+      - { name: algemeenNut, label: "Algemeen nut (Waarom EERDER? en ANBI-pagina)", type: text }
       - { name: beleidsplanSamenvatting, label: Hoofdlijnen beleidsplan (ANBI-pagina), type: text }
       - { name: beloningsbeleid, label: Beloningsbeleid (ANBI-pagina), type: text }
       - { name: activiteitenverslag, label: Verslag van de activiteiten (ANBI-pagina), type: text }

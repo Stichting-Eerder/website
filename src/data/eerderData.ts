@@ -175,6 +175,10 @@ export const DONATION_COUNTER_DATA = donatieteller as {
   lastUpdatedLabel: string;
 };
 
+/** Doelstelling en algemeen nut (pagina Waarom EERDER? en ANBI). */
+export const DOELEN: string[] = stichting.doelen;
+export const ALGEMEEN_NUT: string = stichting.algemeenNut;
+
 export const IMAGES = {
   logo: '/images/logo.png',
   heroEgg: '/images/hero-ei.jpg',

@@ -1,6 +1,8 @@
 import { navigate } from '../lib/navigate';
 import React from 'react';
 import {
+  ALGEMEEN_NUT,
+  DOELEN,
   IMAGES,
   MEDICAL_SOURCES,
   type PageRoute,
@@ -34,6 +36,25 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
             waarom dat gebeurt, maakt direct duidelijk waarom onderzoek naar vroegere opsporing van
             levensbelang is.
           </p>
+        </div>
+      </section>
+
+      {/* Doelstelling en algemeen nut (ANBI) */}
+      <section className="py-16 sm:py-20 border-b border-[#5B0117]/10" aria-labelledby="doelstelling-kop">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
+          <p className="text-sm font-semibold text-[#8E1432] mb-2">Doelstelling en algemeen nut</p>
+          <h2 id="doelstelling-kop" className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] mb-10 max-w-3xl text-balance">
+            Waar Stichting Eerder voor staat
+          </h2>
+          <ol className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {DOELEN.map((doel, i) => (
+              <li key={i} className="rounded-2xl border border-[#5B0117]/12 bg-white p-7">
+                <p className="font-mono-tabular text-sm font-semibold text-[#8E1432] mb-3">Doel {i + 1}</p>
+                <p className="text-base sm:text-lg leading-relaxed text-[#3E0110]">{doel}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-10 max-w-3xl text-base sm:text-lg leading-relaxed text-[#4A2A33]">{ALGEMEEN_NUT}</p>
         </div>
       </section>
 
