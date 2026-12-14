@@ -1,6 +1,12 @@
 ---
 // Voorpagina: alleen het logo en de foto, strak en rustig.
 import Basis from '../layouts/Basis.astro';
+import { getNieuws } from '../lib/nieuws';
+
+const nieuws = (await getNieuws()).filter((n) => !n.isPlaceholder).slice(0, 3);
+
+const knopLicht =
+  'inline-block rounded-full border-2 border-[#5B0117] px-7 py-3 text-base font-semibold text-[#5B0117] transition hover:bg-[#5B0117] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B0117]';
 ---
 
 <Basis page="home">
@@ -68,6 +74,102 @@ import Basis from '../layouts/Basis.astro';
         class="mt-10 inline-block rounded-full border-2 border-[#5B0117] px-8 py-3.5 text-base font-semibold text-[#5B0117] transition hover:bg-[#5B0117] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B0117]"
       >
         Lees haar verhaal
+      </a>
+    </div>
+  </section>
+  <!-- Waarom EERDER? -->
+  <section class="bg-[#FAF8F7] py-20 sm:py-28" aria-labelledby="waarom-kop">
+    <div class="mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-12 px-6 sm:px-8 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]">Waarom EERDER?</p>
+        <h2 id="waarom-kop" class="mt-5 font-serif-display text-3xl font-medium leading-tight text-[#3E0110] sm:text-4xl text-balance">
+          Eierstokkanker wordt vaak pas laat ontdekt.
+        </h2>
+        <p class="mt-6 text-base leading-relaxed text-[#4A2A33] sm:text-lg">
+          De eerste klachten zijn vaag en lijken op alledaagse buik- of blaasklachten. Er is nog geen
+          betrouwbare manier om de ziekte vroeg op te sporen. Daarom is nieuw wetenschappelijk
+          onderzoek nodig.
+        </p>
+        <a href="/waarom-eerder/" class={`mt-8 ${knopLicht}`}>Lees meer over eierstokkanker</a>
+      </div>
+      <img
+        src="/images/gesprek.jpg"
+        alt="Twee vrouwen in gesprek aan tafel"
+        class="aspect-[4/3] w-full rounded-2xl object-cover"
+        loading="lazy"
+      />
+    </div>
+  </section>
+
+  <!-- Kom in actie -->
+  <section class="bg-[#F5EEF0] py-20 sm:py-28" aria-labelledby="actie-kop">
+    <div class="mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-12 px-6 sm:px-8 lg:grid-cols-2 lg:gap-20">
+      <img
+        src="/images/wandeling-samen.jpg"
+        alt="Een groep mensen wandelt samen door het bos"
+        class="aspect-[4/3] w-full rounded-2xl object-cover lg:order-first order-last"
+        loading="lazy"
+      />
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]">Kom in actie</p>
+        <h2 id="actie-kop" class="mt-5 font-serif-display text-3xl font-medium leading-tight text-[#3E0110] sm:text-4xl text-balance">
+          In 2027 starten we onze eerste campagne.
+        </h2>
+        <p class="mt-6 text-base leading-relaxed text-[#4A2A33] sm:text-lg">
+          We willen een herkenbare stichting worden, een netwerk van ambassadeurs vormen en geld ophalen
+          voor onderzoek. Daar hebben we iedereen bij nodig.
+        </p>
+        <a href="/kom-in-actie/" class={`mt-8 ${knopLicht}`}>Bekijk hoe je kunt helpen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nieuws -->
+  {nieuws.length > 0 && (
+    <section class="bg-[#FAF8F7] py-20 sm:py-28" aria-labelledby="nieuws-kop">
+      <div class="mx-auto max-w-[1180px] px-6 sm:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]">Nieuws</p>
+            <h2 id="nieuws-kop" class="mt-5 font-serif-display text-3xl font-medium text-[#3E0110] sm:text-4xl">
+              Het laatste nieuws
+            </h2>
+          </div>
+          <a href="/nieuws/" class={knopLicht}>Alle berichten</a>
+        </div>
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {nieuws.map((item) => (
+            <a
+              href={`/nieuws/${item.id}/`}
+              class="group flex flex-col rounded-2xl border border-[#5B0117]/12 bg-white p-7 transition hover:border-[#8E1432]"
+            >
+              <p class="text-xs font-semibold text-[#8E1432]">{item.category}</p>
+              <h3 class="mt-3 font-serif-display text-xl font-medium leading-snug text-[#3E0110] group-hover:text-[#5B0117]">
+                {item.title}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-[#5E454C]">{item.excerpt}</p>
+              <span class="mt-auto pt-6 text-sm font-semibold text-[#5B0117] underline underline-offset-4">Lees bericht</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Afsluiting: doneren -->
+  <section class="bg-[#5B0117] py-20 sm:py-24 text-center" aria-labelledby="steun-kop">
+    <div class="mx-auto max-w-[760px] px-6 sm:px-8">
+      <h2 id="steun-kop" class="font-serif-display text-3xl font-medium leading-tight text-white sm:text-5xl text-balance">
+        Sommige dingen wil je EERDER weten.
+      </h2>
+      <p class="mx-auto mt-6 max-w-[560px] text-base leading-relaxed text-white/85 sm:text-lg">
+        Met jouw gift help je onderzoek mogelijk te maken dat eierstokkanker eerder kan opsporen.
+      </p>
+      <a
+        href="/doneer/"
+        class="mt-10 inline-block rounded-full bg-white px-10 py-5 text-lg font-semibold text-[#5B0117] transition hover:bg-[#F5EEF0] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+      >
+        Doneer nu
       </a>
     </div>
   </section>

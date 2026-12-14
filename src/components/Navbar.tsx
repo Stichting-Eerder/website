@@ -41,10 +41,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate = naviga
                 type="button"
                 onClick={() => handleNav(item.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`whitespace-nowrap shrink-0 text-[15px] font-medium transition-colors py-1 border-b-2 ${
+                className={`whitespace-nowrap shrink-0 text-[15px] transition-colors py-1 border-b-2 ${
                   active
-                    ? 'border-[#5B0117] text-[#3E0110] font-semibold'
-                    : 'border-transparent text-[#5E454C] hover:text-[#3E0110] hover:border-[#5B0117]/30'
+                    ? 'border-[#5B0117] text-[#5B0117] font-bold'
+                    : 'border-transparent font-medium text-[#5E454C] hover:text-[#3E0110] hover:border-[#5B0117]/30'
                 }`}
               >
                 {item.label}
@@ -89,10 +89,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate = naviga
                   type="button"
                   onClick={() => handleNav(item.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`w-full text-left rounded-lg px-4 py-3 text-base font-medium transition-colors min-h-[44px] ${
+                  className={`w-full text-left rounded-lg px-4 py-3 text-base transition-colors min-h-[44px] ${
                     active
-                      ? 'bg-[#ECE0E3] text-[#3E0110] font-semibold'
-                      : 'text-[#4A2A33] hover:bg-[#F5EEF0]'
+                      ? 'bg-[#ECE0E3] text-[#5B0117] font-bold'
+                      : 'font-medium text-[#4A2A33] hover:bg-[#F5EEF0]'
                   }`}
                 >
                   {item.label}
@@ -104,7 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate = naviga
               onClick={() => handleNav('contact')}
               className={`w-full text-left rounded-lg px-4 py-3 text-base font-medium transition-colors min-h-[44px] ${
                 currentPage === 'contact'
-                  ? 'bg-[#ECE0E3] text-[#3E0110] font-semibold'
+                  ? 'bg-[#ECE0E3] text-[#5B0117] font-bold'
                   : 'text-[#4A2A33] hover:bg-[#F5EEF0]'
               }`}
             >
