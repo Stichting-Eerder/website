@@ -230,6 +230,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
                     <input
                       id="contact-name"
                       name="naam"
+                      maxLength={100}
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
@@ -244,6 +245,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
                     <input
                       id="contact-email"
                       name="email"
+                      maxLength={200}
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -259,6 +261,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
                   <textarea
                     id="contact-msg"
                     name="bericht"
+                    maxLength={5000}
                     rows={5}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}

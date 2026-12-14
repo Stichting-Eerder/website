@@ -16,3 +16,13 @@
   from = "/onderzoek"
   to = "/waarom-eerder/#onderzoek"
   status = 301
+
+# Veiligheid: extra beschermingen die de browser meekrijgt bij elke pagina.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000"

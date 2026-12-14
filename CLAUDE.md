@@ -38,6 +38,18 @@ We houden de indeling van de eerste versie aan: Home, Waarom EERDER?, Onderzoek,
 8. Werk in kleine stappen en controleer na elke stap dat `npm run build` slaagt.
 9. **Geen pictogrammen of tekens als versiering** (hartjes, pijltjes, emoji). Mare vindt dat onprofessioneel. Alleen het menu-icoon, het kruisje om te sluiten en het uitklappijltje bij vragen blijven.
 
+## Veiligheid (besluit Mare, 14-12-2026)
+
+Geldt voor deze site en voor alles wat we later bouwen. Controleer dit bij elke wijziging.
+
+1. **Geen geheimen in de code of op GitHub.** Geen `.env`-bestanden, sleutels of wachtwoorden in de repo. Sleutels alleen in de omgevingsvariabelen van Netlify, en nooit in code die in de browser draait.
+2. **Geen beheerpagina op de site.** Beheer gaat via Pages CMS, Netlify en GitHub, allemaal met eigen inlog (zet tweestapsverificatie aan).
+3. **Vertrouw nooit wat uit de browser komt.** Bedragen, prijzen, kortingen en of iets betaald is, controleer je altijd aan de serverkant (bij Mollie via de webhook en de Mollie-API), nooit op basis van de URL of een formulier.
+4. **Toon ingevulde tekst nooit als HTML.** Naam, bericht en dergelijke alleen als gewone tekst. `dangerouslySetInnerHTML` alleen voor nieuws uit `src/content`.
+5. **Formulieren**: verborgen spamveld (`bot-field`), lengte beperken, en Netlify-spamfilter aan laten.
+6. **Geen database, uploads of AI-chat** zonder eerst een apart veiligheidsplan.
+7. Beveiligingskoppen staan in `netlify.toml`. Haal ze niet weg.
+
 ## Huidige stand (13-12-2026)
 
 - Fase 1 en 2 klaar: de export staat op GitHub, zonder geheimen.

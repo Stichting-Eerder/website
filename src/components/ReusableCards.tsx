@@ -456,6 +456,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
           <input
             id="nl-name"
             name="naam"
+            maxLength={100}
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -472,6 +473,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
           <input
             id={compact ? 'nl-email-footer' : 'nl-email'}
             name="email"
+            maxLength={200}
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
