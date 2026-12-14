@@ -20,6 +20,15 @@ const gegevens = [
 const blokken = [
   { titel: 'Doelstelling', tekst: stichting.doelstelling },
   { titel: 'Algemeen nut', tekst: stichting.algemeenNut },
+  {
+    titel: 'Werkzaamheden en planning',
+    tekst: [
+      stichting.planningIntro,
+      ...stichting.planningDoelen.map((d) => `- ${d}`),
+      stichting.planningSlot,
+      stichting.planningOnderzoek,
+    ].join('\n'),
+  },
   { titel: 'Hoofdlijnen van het beleidsplan', tekst: stichting.beleidsplanSamenvatting, link: stichting.beleidsplan },
   { titel: 'Beloningsbeleid', tekst: stichting.beloningsbeleid },
   { titel: 'Verslag van de activiteiten', tekst: stichting.activiteitenverslag },

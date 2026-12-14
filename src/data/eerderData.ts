@@ -179,6 +179,14 @@ export const DONATION_COUNTER_DATA = donatieteller as {
 export const DOELEN: string[] = stichting.doelen;
 export const ALGEMEEN_NUT: string = stichting.algemeenNut;
 
+/** Werkzaamheden en planning (pagina Kom in actie en ANBI). */
+export const PLANNING = {
+  intro: stichting.planningIntro as string,
+  doelen: stichting.planningDoelen as string[],
+  slot: stichting.planningSlot as string,
+  onderzoek: stichting.planningOnderzoek as string,
+};
+
 export const IMAGES = {
   logo: '/images/logo.png',
   heroEgg: '/images/hero-ei.jpg',

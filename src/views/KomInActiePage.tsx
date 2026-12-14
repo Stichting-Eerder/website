@@ -4,6 +4,7 @@ import {
   type ActionSubTab,
   IMAGES,
   type PageRoute,
+  PLANNING,
 } from '../data/eerderData';
 import { ResilientImage, ShareBar } from '../components/ReusableCards';
 
@@ -34,6 +35,35 @@ export const KomInActiePage: React.FC<KomInActiePageProps> = ({
             acties om aandacht te wekken voor eerdere opsporing van eierstokkanker en geld op te
             halen voor wetenschappelijk onderzoek.
           </p>
+        </div>
+      </section>
+
+      {/* Werkzaamheden en planning */}
+      <section className="bg-white py-16 sm:py-24 border-b border-[#5B0117]/10" aria-labelledby="planning-kop">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="lg:col-span-6 space-y-5">
+            <p className="text-sm font-semibold text-[#8E1432]">Werkzaamheden en planning</p>
+            <h2 id="planning-kop" className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] text-balance leading-[1.14]">
+              Wat we in 2027 willen bereiken.
+            </h2>
+            <p className="text-base sm:text-lg leading-relaxed text-[#4A2A33]">{PLANNING.intro}</p>
+          </div>
+          <div className="lg:col-span-6">
+            <ol className="divide-y divide-[#5B0117]/12 border-y border-[#5B0117]/12">
+              {PLANNING.doelen.map((doel, i) => (
+                <li key={i} className="flex gap-5 py-5">
+                  <span className="font-mono-tabular text-sm font-semibold text-[#8E1432] pt-1">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-base sm:text-lg leading-relaxed text-[#3E0110]">{doel}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#4A2A33]">{PLANNING.slot}</p>
+            <p className="mt-4 rounded-2xl bg-[#F5EEF0] p-5 text-base leading-relaxed text-[#3E0110]">
+              {PLANNING.onderzoek}
+            </p>
+          </div>
         </div>
       </section>
 

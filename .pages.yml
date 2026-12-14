@@ -60,7 +60,7 @@ content:
 
   # ---------- Evenementen ----------
   - name: evenementen
-    label: Evenementen
+    label: Evenementen (nu niet zichtbaar op de site)
     type: collection
     path: src/content/evenementen
     format: yaml-frontmatter
@@ -119,6 +119,10 @@ content:
       - { name: doelstelling, label: Doelstelling (ANBI-pagina), type: text }
       - { name: doelen, label: "Onze drie doelen (pagina Waarom EERDER?)", type: text, list: true }
       - { name: algemeenNut, label: "Algemeen nut (Waarom EERDER? en ANBI-pagina)", type: text }
+      - { name: planningIntro, label: "Werkzaamheden en planning: inleiding (Kom in actie en ANBI)", type: text }
+      - { name: planningDoelen, label: "Werkzaamheden en planning: wat we willen bereiken", type: string, list: true }
+      - { name: planningSlot, label: "Werkzaamheden en planning: slotzin", type: text }
+      - { name: planningOnderzoek, label: "Werkzaamheden en planning: stand van het onderzoek", type: text }
       - { name: beleidsplanSamenvatting, label: Hoofdlijnen beleidsplan (ANBI-pagina), type: text }
       - { name: beloningsbeleid, label: Beloningsbeleid (ANBI-pagina), type: text }
       - { name: activiteitenverslag, label: Verslag van de activiteiten (ANBI-pagina), type: text }
