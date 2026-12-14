@@ -29,7 +29,7 @@ const blokken = [
       stichting.planningOnderzoek,
     ].join('\n'),
   },
-  { titel: 'Hoofdlijnen van het beleidsplan', tekst: stichting.beleidsplanSamenvatting, link: stichting.beleidsplan },
+  { titel: 'Hoofdlijnen van het beleidsplan', tekst: stichting.beleidsplanSamenvatting, link: stichting.beleidsplan, linkTekst: 'Lees het volledige beleidsplan (PDF)' },
   { titel: 'Beloningsbeleid', tekst: stichting.beloningsbeleid },
   { titel: 'Verslag van de activiteiten', tekst: stichting.activiteitenverslag },
   { titel: 'Financiële verantwoording', tekst: stichting.financieleVerantwoording, link: stichting.jaarverslag },
@@ -85,7 +85,7 @@ const isLink = (s?: string) => !!s && /^(https?:)?\//.test(s);
             <p class="text-base leading-relaxed text-[#4A2A33] whitespace-pre-line">{b.tekst}</p>
             {b.link && (
               isLink(b.link)
-                ? <a href={b.link} class="mt-3 inline-block text-sm font-semibold text-[#5B0117] underline underline-offset-4">Download het document</a>
+                ? <a href={b.link} class="mt-5 inline-block rounded-full border-2 border-[#5B0117] px-6 py-3 text-sm font-semibold text-[#5B0117] transition hover:bg-[#5B0117] hover:text-white">{b.linkTekst ?? 'Download het document'}</a>
                 : <p class="mt-2 text-sm text-[#5E454C]">{b.link}</p>
             )}
           </div>

@@ -187,7 +187,18 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate = navigate 
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-2 py-4 text-sm">
               <dt className="font-medium text-[#5E454C]">Beleidsplan</dt>
-              <dd className="text-[#3E0110]">{SITE_META.policyPlanPlaceholder}</dd>
+              <dd className="text-[#3E0110]">
+                {SITE_META.policyPlanPlaceholder.startsWith('/') ? (
+                  <a
+                    href={SITE_META.policyPlanPlaceholder}
+                    className="font-semibold text-[#5B0117] underline underline-offset-4"
+                  >
+                    Beleidsplan 2026–2029 (PDF)
+                  </a>
+                ) : (
+                  SITE_META.policyPlanPlaceholder
+                )}
+              </dd>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-2 py-4 text-sm">
               <dt className="font-medium text-[#5E454C]">Financiële verantwoording</dt>
