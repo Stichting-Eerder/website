@@ -469,7 +469,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
         <label htmlFor={compact ? 'nl-email-footer' : 'nl-email'} className="sr-only">
           E-mailadres voor nieuwsbrief
         </label>
-        <div className="flex flex-col sm:flex-row gap-2">
+        <div className={`flex flex-col gap-2 ${compact ? '' : 'sm:flex-row'}`}>
           <input
             id={compact ? 'nl-email-footer' : 'nl-email'}
             name="email"
@@ -478,7 +478,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Je e-mailadres"
-            className="flex-1 rounded-xl border border-[#5B0117]/20 bg-white px-3.5 py-2.5 text-sm text-[#3E0110] min-h-[44px]"
+            className="flex-1 min-w-0 rounded-xl border border-[#5B0117]/20 bg-white px-3.5 py-2.5 text-sm text-[#3E0110] min-h-[44px]"
             required
           />
           <button

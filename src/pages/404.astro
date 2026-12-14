@@ -1,0 +1,22 @@
+---
+// Pagina voor adressen die niet bestaan. Netlify toont deze vanzelf.
+import Basis from '../layouts/Basis.astro';
+---
+
+<Basis page="home" title="Pagina niet gevonden">
+  <section class="mx-auto flex max-w-[720px] flex-col items-center px-6 py-24 text-center sm:py-32">
+    <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]">Pagina niet gevonden</p>
+    <h1 class="mt-6 font-serif-display text-3xl font-medium text-[#3E0110] sm:text-5xl text-balance">
+      Deze pagina bestaat niet (meer).
+    </h1>
+    <p class="mt-6 text-lg leading-relaxed text-[#4A2A33]">
+      Misschien is het adres verkeerd getypt, of is de pagina verplaatst.
+    </p>
+    <a
+      href="/"
+      class="mt-10 inline-block rounded-full bg-[#5B0117] px-8 py-4 text-base font-semibold text-white transition hover:bg-[#3E0110]"
+    >
+      Naar de voorpagina
+    </a>
+  </section>
+</Basis>
