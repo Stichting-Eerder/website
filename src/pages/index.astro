@@ -46,10 +46,10 @@ const label = 'text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]'
       <div class="ring"></div>
     </div>
 
-    <div class="mx-auto grid min-h-[calc(100svh-82px)] max-w-[1240px] grid-cols-1 items-center gap-12 px-6 py-14 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:py-16">
-      <div class="lg:col-span-7">
+    <div class="mx-auto grid max-w-[1240px] lg:min-h-[calc(100svh-82px)] grid-cols-1 items-center gap-12 px-6 py-14 sm:px-8 md:grid-cols-12 md:gap-8 md:py-20 lg:gap-10 lg:py-16">
+      <div class="md:col-span-7">
         <img src="/images/logo-voorpagina.png" alt="Stichting Eerder" width="1200" height="483" class="block h-14 w-auto sm:h-[72px]" />
-        <h1 class="mt-8 font-serif-display text-[2.6rem] font-medium leading-[1.02] tracking-tight text-[#3E0110] sm:text-7xl text-balance">
+        <h1 class="mt-8 font-serif-display text-[2.6rem] font-medium leading-[1.04] tracking-tight text-[#3E0110] sm:text-6xl md:text-5xl lg:text-6xl xl:text-7xl text-balance">
           Eerder eierstokkanker ontdekken, red levens!
         </h1>
         <blockquote class="mt-8 max-w-[560px] border-l-4 border-[#670626] pl-5">
@@ -64,8 +64,8 @@ const label = 'text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]'
           <a href="#mijn-verhaal" class="inline-block rounded-full border-2 border-[#5B0117] bg-white/40 px-8 py-[14px] text-center text-base font-semibold text-[#5B0117] backdrop-blur-sm transition hover:bg-[#5B0117] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B0117] sm:text-lg">Lees mijn verhaal</a>
         </div>
       </div>
-      <div class="lg:col-span-5">
-        <div class="relative mx-auto w-full max-w-[440px]">
+      <div class="md:col-span-5">
+        <div class="relative mx-auto w-full max-w-[300px] sm:max-w-[360px] md:max-w-[440px]">
           <div class="ei-rand absolute -inset-3 sm:-inset-4" aria-hidden="true"></div>
           <div class="ei relative overflow-hidden bg-[#F5E3E7] shadow-[0_40px_80px_-40px_rgba(103,6,38,0.55)]">
             <img
@@ -109,9 +109,11 @@ const label = 'text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]'
           </li>
         ))}
       </ul>
-      <p class="mt-5 rounded-2xl bg-[#F5EEF0] px-7 py-5 text-base font-semibold text-[#3E0110] sm:text-lg">
-        Dat maakt eierstokkanker tot de meest dodelijke gynaecologische kanker.
-      </p>
+      <div class="mt-8 overflow-hidden rounded-[2rem] bg-[linear-gradient(120deg,#670626_0%,#5B0117_55%,#8E1432_100%)] px-8 py-12 text-center shadow-[0_30px_60px_-35px_rgba(103,6,38,0.6)] sm:px-14 sm:py-16">
+        <p class="mx-auto max-w-[760px] font-serif-display text-2xl font-medium leading-snug text-white sm:text-4xl text-balance">
+          Dat maakt eierstokkanker tot de meest dodelijke gynaecologische kanker.
+        </p>
+      </div>
       <p class="mt-10 max-w-[760px] text-base leading-relaxed text-[#4A2A33] sm:text-lg">
         Stichting Eerder wil ervoor zorgen dat er een test of manier komt om eierstokkanker eerder op te sporen.
         Dat redt levens. Hiervoor is aandacht en geld voor onderzoek nodig. Stichting Eerder zet zich hiervoor met
