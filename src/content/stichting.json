@@ -10,7 +10,7 @@
   "anbiStatus": "Stichting Eerder heeft de ANBI-status aangevraagd bij de Belastingdienst. De aanvraag is momenteel in behandeling.",
   "iban": "[IBAN — nog in te vullen]",
   "beleidsplan": "/documenten/beleidsplan-stichting-eerder-2026-2029.pdf",
-  "jaarverslag": "[Jaarverslag & financiële verantwoording — volgen na eerste boekjaar]",
+  "jaarverslag": "",
   "betaalkoppelingActief": false,
   "betaalkoppelingUitleg": "Live betaalkoppeling (zoals iDEAL via Mollie of Stripe) wordt aangesloten vóór livegang. Tot die tijd worden er geen echte of gesimuleerde betalingen verwerkt.",
   "doelstelling": "Artikel 3 van de statuten geeft Stichting Eerder drie doelen:\n1. Wetenschappelijk onderzoek naar de vroegtijdige opsporing en diagnostiek van eierstokkanker bevorderen, ondersteunen en financieren.\n2. De maatschappelijke bekendheid met eierstokkanker vergroten, en de bewustwording van de symptomen en het belang van vroegtijdige herkenning en diagnose.\n3. Samenwerking stimuleren tussen onderzoekers, medische instellingen, maatschappelijke organisaties, bedrijven en particulieren om deze doelen te bereiken.",
@@ -32,5 +32,5 @@
   "beleidsplanSamenvatting": "Ons beleidsplan voor 2026 tot en met 2029 is op 9 december 2026 vastgesteld door het bestuur. Het beschrijft hoe we geld werven, beheren en besteden aan onderzoek naar het eerder opsporen van eierstokkanker. Je leest het volledige plan in de PDF.",
   "beloningsbeleid": "De bestuursleden zijn onbezoldigd: zij ontvangen geen beloning voor hun werkzaamheden.",
   "activiteitenverslag": "[Verslag van de uitgeoefende activiteiten — volgt na het eerste boekjaar]",
-  "financieleVerantwoording": "[Financiële verantwoording — volgt na het eerste boekjaar]"
+  "financieleVerantwoording": "Stichting Eerder is in 2026 opgericht. Na afloop van het eerste boekjaar publiceren we hier het jaarverslag met de financiële verantwoording: wat er is binnengekomen en waaraan het geld is besteed."
 }

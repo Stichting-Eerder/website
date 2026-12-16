@@ -71,7 +71,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
             </h2>
             <p>
               Alleen gegevens die je zelf invult via een contact-, actie- of donatieformulier of
-              waarvoor je expliciet toestemming geeft (zoals bij inschrijving voor de nieuwsbrief).
+              waarvoor je expliciet toestemming geeft.
             </p>
             <h2 className="font-serif-display text-xl font-medium text-[#3E0110]">
               Contactgegevens functionaris gegevensbescherming / bestuur

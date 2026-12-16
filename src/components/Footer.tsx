@@ -5,7 +5,7 @@ import {
   SITE_META,
 } from '../data/eerderData';
 import { EerderLogo } from './EerderLogo';
-import { NewsletterSignup, ShareBar } from './ReusableCards';
+import { ShareBar } from './ReusableCards';
 
 interface FooterProps {
   onNavigate?: (page: PageRoute) => void;
@@ -15,7 +15,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate = navigate }) => {
   return (
     <footer className="bg-[#5B0117] text-[#F2DEE2] pt-16 pb-10 border-t border-[#3E0110]">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
-        <div className="grid grid-cols-1 gap-10 pb-12 border-b border-white/15 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-10 pb-12 border-b border-white/15 md:grid-cols-2 lg:grid-cols-3">
           {/* Brand & Mission */}
           <div className="space-y-4">
             <button
@@ -98,18 +98,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate = navigate }) => {
                 </button>
               </li>
             </ul>
-            <div className="mt-4 pt-3 border-t border-white/10 space-y-1 text-xs text-[#DEC2C8]">
-              <p>Socialmediakanalen: [LinkedIn · Instagram · Facebook links volgen]</p>
-            </div>
-          </div>
-
-          {/* Newsletter */}
-          <div>
-            <h3 className="text-sm font-semibold text-white mb-4">Nieuwsbrief</h3>
-            <p className="text-sm text-[#F2DEE2] leading-relaxed mb-4">
-              Blijf op de hoogte van onderzoeksstappen en nieuwe acties zodra deze worden gelanceerd.
-            </p>
-            <NewsletterSignup compact onOpenPrivacy={onNavigate} />
           </div>
         </div>
 

@@ -131,7 +131,7 @@ export const SITE_META = {
   iban: stichting.iban,
   anbiStatus: stichting.anbiStatus,
   policyPlanPlaceholder: stichting.beleidsplan,
-  annualReportPlaceholder: stichting.jaarverslag,
+  annualReportPlaceholder: stichting.jaarverslag || stichting.financieleVerantwoording,
   paymentProviderConnected: stichting.betaalkoppelingActief,
   paymentIntegrationNote: stichting.betaalkoppelingUitleg,
 };

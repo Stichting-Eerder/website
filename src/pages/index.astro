@@ -9,10 +9,10 @@ const artsFoto = '/images/dr-mignon-van-gent.jpg';
 const heeftArtsFoto = fs.existsSync(`./public${artsFoto}`);
 
 const feiten = [
-  { getal: '1.400+', tekst: 'Elk jaar krijgen meer dan 1400 vrouwen de diagnose eierstokkanker.' },
-  { getal: '3 van 4', tekst: 'Bij driekwart van de diagnoses wordt het te laat ontdekt.' },
-  { getal: '15%', tekst: 'Slechts 15% overleeft het na 5 jaar.' },
-  { getal: '1.000', tekst: 'Per jaar overlijden 1000 vrouwen aan deze sluipmoordenaar.' },
+  { getal: '1.400+', doel: 1400, achter: '+', tekst: 'Elk jaar krijgen meer dan 1400 vrouwen de diagnose eierstokkanker.' },
+  { getal: '3 van 4', doel: 3, achter: ' van 4', tekst: 'Bij driekwart van de diagnoses wordt het te laat ontdekt.' },
+  { getal: '15%', doel: 15, achter: '%', tekst: 'Slechts 15% overleeft het na 5 jaar.' },
+  { getal: '1.000', doel: 1000, achter: '', tekst: 'Per jaar overlijden 1000 vrouwen aan deze sluipmoordenaar.' },
 ];
 
 const manieren = [
@@ -39,9 +39,7 @@ const label = 'text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]'
   <section class="bg-[#FAF8F7]">
     <div class="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 px-6 py-12 sm:px-8 sm:py-16 lg:grid-cols-12 lg:gap-16 lg:py-20">
       <div class="lg:col-span-7">
-        <p class="inline-block rounded-full border border-[#5B0117]/20 bg-white px-4 py-1.5 text-sm font-medium text-[#5B0117]">
-          Stichting Eerder
-        </p>
+        <img src="/images/logo-voorpagina.png" alt="Stichting Eerder" width="1200" height="483" class="block h-11 w-auto sm:h-14" />
         <h1 class="mt-6 font-serif-display text-4xl font-medium leading-[1.05] tracking-tight text-[#3E0110] sm:text-6xl text-balance">
           Eerder eierstokkanker ontdekken, red levens!
         </h1>
@@ -60,11 +58,11 @@ const label = 'text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]'
       <div class="lg:col-span-5">
         <div class="overflow-hidden rounded-[2rem] bg-[#F5EEF0] shadow-[0_30px_60px_-35px_rgba(62,1,16,0.45)]">
           <img
-            src="/images/voorpagina-foto.jpg"
-            alt="Lachende vrouw in een witte eierstoel met rode binnenkant"
-            width="1400"
-            height="1867"
-            class="block aspect-[4/5] w-full object-cover object-[50%_35%]"
+            src="/images/voorpagina-strand.jpg"
+            alt="Vier lachende vrouwen op het strand bij zonsondergang, die met hun handen een hart vormen"
+            width="1600"
+            height="1200"
+            class="block aspect-[4/3] w-full object-cover object-[50%_60%]"
             fetchpriority="high"
           />
         </div>
@@ -91,10 +89,10 @@ const label = 'text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]'
       <h2 id="waarom-kop" class="mt-5 max-w-[820px] font-serif-display text-3xl font-medium leading-tight text-[#3E0110] sm:text-4xl text-balance">
         De overlevingskans bij eierstokkanker is de afgelopen 20 jaar niet of nauwelijks verbeterd.
       </h2>
-      <ul class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {feiten.map((f) => (
-          <li class="rounded-2xl border border-[#5B0117]/12 bg-white p-7">
-            <p class="font-serif-display text-4xl font-medium text-[#5B0117] sm:text-5xl">{f.getal}</p>
+      <ul class="feiten mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {feiten.map((f, i) => (
+          <li class="feit rounded-2xl border border-[#5B0117]/12 bg-white p-7" style={`--vertraging: ${i * 150}ms`}>
+            <p class="font-serif-display text-4xl font-medium tabular-nums text-[#5B0117] sm:text-5xl" data-doel={f.doel} data-achter={f.achter}>{f.getal}</p>
             <p class="mt-4 text-base leading-relaxed text-[#4A2A33]">{f.tekst}</p>
           </li>
         ))}
@@ -184,10 +182,13 @@ const label = 'text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]'
     </div>
   </section>
 
-  <!-- Doe mee! -->
+  <!-- Oproep tot doneren -->
   <section class="bg-[#5B0117] py-20 text-center sm:py-24" aria-labelledby="doemee-kop">
     <div class="mx-auto max-w-[760px] px-6 sm:px-8">
-      <h2 id="doemee-kop" class="font-serif-display text-4xl font-medium text-white sm:text-5xl">Doe mee!</h2>
+      <h2 id="doemee-kop" class="font-serif-display text-4xl font-medium text-white sm:text-5xl text-balance">Sommige dingen wil je EERDER weten.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-white/90 sm:text-xl text-balance">
+        Met jouw gift help je onderzoek mogelijk te maken dat eierstokkanker eerder kan opsporen.
+      </p>
       <a
         href="/doneer/"
         class="mt-10 inline-block rounded-full bg-white px-10 py-5 text-lg font-semibold text-[#5B0117] transition hover:bg-[#F5EEF0] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
@@ -222,3 +223,57 @@ const label = 'text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]'
 
   <DeelKaart />
 </Basis>
+
+<style>
+  /* De feiten schuiven zacht omhoog als ze in beeld komen. */
+  .feiten.beweegt .feit {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    transition-delay: var(--vertraging);
+  }
+  .feiten.beweegt.zichtbaar .feit {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+
+<script>
+  // De getallen tellen op vanaf nul zodra de feiten in beeld komen.
+  // Wie op zijn apparaat minder beweging heeft gekozen, ziet meteen de vaste getallen.
+  const lijst = document.querySelector<HTMLElement>('.feiten');
+  const rustig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (lijst && !rustig && 'IntersectionObserver' in window) {
+    const getallen = Array.from(lijst.querySelectorAll<HTMLElement>('[data-doel]'));
+    const opmaak = new Intl.NumberFormat('nl-NL');
+    const toon = (el: HTMLElement, n: number) => {
+      el.textContent = opmaak.format(n) + (el.dataset.achter ?? '');
+    };
+    lijst.classList.add('beweegt');
+    getallen.forEach((el) => toon(el, 0));
+    const tel = (el: HTMLElement, vertraging: number) => {
+      const doel = Number(el.dataset.doel);
+      const duur = 1600;
+      let start = 0;
+      const stap = (t: number) => {
+        if (!start) start = t;
+        const voortgang = Math.min((t - start) / duur, 1);
+        const zacht = 1 - Math.pow(1 - voortgang, 3);
+        toon(el, Math.round(doel * zacht));
+        if (voortgang < 1) requestAnimationFrame(stap);
+      };
+      setTimeout(() => requestAnimationFrame(stap), vertraging);
+    };
+    const kijker = new IntersectionObserver(
+      (items) => {
+        if (items.some((i) => i.isIntersecting)) {
+          lijst.classList.add('zichtbaar');
+          getallen.forEach((el, i) => tel(el, i * 150));
+          kijker.disconnect();
+        }
+      },
+      { threshold: 0.3 },
+    );
+    kijker.observe(lijst);
+  }
+</script>
