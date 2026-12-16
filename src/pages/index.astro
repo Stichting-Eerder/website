@@ -36,15 +36,24 @@ const label = 'text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]'
 
 <Basis page="home" title="Eerder eierstokkanker ontdekken, red levens!">
   <!-- Welkom -->
-  <section class="bg-[#FAF8F7]">
-    <div class="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 px-6 py-12 sm:px-8 sm:py-16 lg:grid-cols-12 lg:gap-16 lg:py-20">
+  <section class="welkom relative isolate overflow-hidden bg-[#FBF5F3]">
+    <!-- Zachte, langzaam bewegende kleurvlakken in de kleuren van de stichting -->
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="vlek vlek-roze"></div>
+      <div class="vlek vlek-claret"></div>
+      <div class="vlek vlek-perzik"></div>
+      <div class="vlek vlek-licht"></div>
+      <div class="ring"></div>
+    </div>
+
+    <div class="mx-auto grid min-h-[calc(100svh-82px)] max-w-[1240px] grid-cols-1 items-center gap-12 px-6 py-14 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:py-16">
       <div class="lg:col-span-7">
-        <img src="/images/logo-voorpagina.png" alt="Stichting Eerder" width="1200" height="483" class="block h-11 w-auto sm:h-14" />
-        <h1 class="mt-6 font-serif-display text-4xl font-medium leading-[1.05] tracking-tight text-[#3E0110] sm:text-6xl text-balance">
+        <img src="/images/logo-voorpagina.png" alt="Stichting Eerder" width="1200" height="483" class="block h-14 w-auto sm:h-[72px]" />
+        <h1 class="mt-8 font-serif-display text-[2.6rem] font-medium leading-[1.02] tracking-tight text-[#3E0110] sm:text-7xl text-balance">
           Eerder eierstokkanker ontdekken, red levens!
         </h1>
-        <blockquote class="mt-8 max-w-[600px] border-l-4 border-[#5B0117] pl-5">
-          <p class="text-lg leading-relaxed text-[#4A2A33] sm:text-xl">
+        <blockquote class="mt-8 max-w-[560px] border-l-4 border-[#670626] pl-5">
+          <p class="text-lg leading-relaxed text-[#3E0110]/85 sm:text-xl">
             ‘Voor mij is het te laat, maar voor mijn 4 dochters en alle andere vrouwen wil ik dat er een manier
             komt om eierstokkanker eerder op te sporen.’
           </p>
@@ -52,19 +61,22 @@ const label = 'text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]'
         </blockquote>
         <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a href="/doneer/" class={`${knopDonker} text-center`}>Doneer voor onderzoek</a>
-          <a href="#mijn-verhaal" class={`${knopLicht} text-center`}>Lees mijn verhaal</a>
+          <a href="#mijn-verhaal" class="inline-block rounded-full border-2 border-[#5B0117] bg-white/40 px-8 py-[14px] text-center text-base font-semibold text-[#5B0117] backdrop-blur-sm transition hover:bg-[#5B0117] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B0117] sm:text-lg">Lees mijn verhaal</a>
         </div>
       </div>
       <div class="lg:col-span-5">
-        <div class="overflow-hidden rounded-[2rem] bg-[#F5EEF0] shadow-[0_30px_60px_-35px_rgba(62,1,16,0.45)]">
-          <img
-            src="/images/voorpagina-foto.jpg"
-            alt="Lachende vrouw in een witte eierstoel met rode binnenkant"
-            width="1400"
-            height="1867"
-            class="block aspect-[4/5] w-full object-cover object-[50%_35%]"
-            fetchpriority="high"
-          />
+        <div class="relative mx-auto w-full max-w-[440px]">
+          <div class="ei-rand absolute -inset-3 sm:-inset-4" aria-hidden="true"></div>
+          <div class="ei relative overflow-hidden bg-[#F5E3E7] shadow-[0_40px_80px_-40px_rgba(103,6,38,0.55)]">
+            <img
+              src="/images/voorpagina-foto.jpg"
+              alt="Madelijne Kool lachend in een witte eierstoel met rode binnenkant"
+              width="1400"
+              height="1867"
+              class="block aspect-[4/5] w-full object-cover object-[50%_35%]"
+              fetchpriority="high"
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -225,6 +237,56 @@ const label = 'text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]'
 </Basis>
 
 <style>
+  /* Welkomstblok: zachte kleurvlakken (claret, roze, perzik) die langzaam bewegen. */
+  .vlek {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(70px);
+    will-change: transform;
+  }
+  .vlek-roze {
+    width: 60vmax; height: 60vmax; left: -18vmax; top: -10vmax;
+    background: radial-gradient(circle at 50% 50%, #f3b8c6 0%, rgba(243, 184, 198, 0) 70%);
+    animation: drijf-a 22s ease-in-out infinite alternate;
+  }
+  .vlek-claret {
+    width: 42vmax; height: 42vmax; right: -12vmax; bottom: -16vmax;
+    background: radial-gradient(circle at 50% 50%, rgba(103, 6, 38, 0.7) 0%, rgba(103, 6, 38, 0) 70%);
+    animation: drijf-b 26s ease-in-out infinite alternate;
+  }
+  .vlek-perzik {
+    width: 34vmax; height: 34vmax; left: 38%; top: 35%;
+    background: radial-gradient(circle at 50% 50%, rgba(236, 150, 140, 0.6) 0%, rgba(236, 160, 150, 0) 70%);
+    animation: drijf-c 18s ease-in-out infinite alternate;
+  }
+  .vlek-licht {
+    width: 40vmax; height: 40vmax; right: 5%; top: -18vmax;
+    background: radial-gradient(circle at 50% 50%, #ffffff 0%, rgba(255, 255, 255, 0) 70%);
+    animation: drijf-b 30s ease-in-out infinite alternate-reverse;
+  }
+  .ring {
+    position: absolute;
+    width: 70vmax; height: 70vmax; left: -25vmax; top: 30%;
+    border-radius: 9999px;
+    border: 1px solid rgba(103, 6, 38, 0.12);
+    box-shadow: inset 0 0 120px rgba(255, 255, 255, 0.5);
+  }
+  @keyframes drijf-a { to { transform: translate(8vmax, 6vmax) scale(1.08); } }
+  @keyframes drijf-b { to { transform: translate(-7vmax, -5vmax) scale(1.12); } }
+  @keyframes drijf-c { to { transform: translate(-6vmax, 7vmax) scale(0.9); } }
+
+  /* De foto in de vorm van een ei, met een dunne lijn eromheen. */
+  .ei, .ei-rand {
+    border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+  }
+  .ei-rand {
+    border: 1px solid rgba(103, 6, 38, 0.25);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vlek { animation: none; }
+  }
+
   /* De feiten schuiven zacht omhoog als ze in beeld komen. */
   .feiten.beweegt .feit {
     opacity: 0;
