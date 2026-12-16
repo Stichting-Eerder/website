@@ -4,7 +4,6 @@ import { ChevronDown } from 'lucide-react';
 import {
   type ActionCampaign,
   type FaqItem,
-  type NewsItem,
   type PageRoute,
   type ResearchProjectSlot,
   SITE_META,
@@ -163,36 +162,7 @@ export const TeamMemberCard: React.FC<TeamMemberCardProps> = ({ member }) => {
   );
 };
 
-/* === Reusable News Article Card === */
-interface NewsArticleCardProps {
-  item: NewsItem;
-  onReadMore: (item: NewsItem) => void;
-}
-
-export const NewsArticleCard: React.FC<NewsArticleCardProps> = ({ item, onReadMore }) => {
-  return (
-    <article className="flex flex-col rounded-2xl border border-[#5B0117]/12 bg-white p-6">
-      <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium text-[#5E454C]">
-        <span className="text-[#8E1432]">{item.category}</span>
-        <span aria-hidden="true">·</span>
-        <span>{item.dateLabel}</span>
-      </div>
-      <h3 className="font-serif-display text-xl font-medium text-[#3E0110] mb-3 leading-snug">
-        {item.title}
-      </h3>
-      <p className="text-sm leading-relaxed text-[#5E454C] mb-5">{item.excerpt}</p>
-      <button
-        type="button"
-        onClick={() => onReadMore(item)}
-        className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[#5B0117] hover:text-[#8E1432] self-start py-1"
-      >
-        <span>Lees bericht</span>
-      </button>
-    </article>
-  );
-};
-
-/* === Honest Action & Donation Tracker === */
+/* === Donatieteller voor acties === */
 interface ActionDonationTrackerProps {
   onDonateClick: () => void;
 }

@@ -7,58 +7,6 @@ media:
 
 content:
   # ---------- Nieuws ----------
-  - name: nieuws
-    label: Nieuwsberichten
-    type: collection
-    path: src/content/nieuws
-    format: yaml-frontmatter
-    filename: '{primary}.md'
-    view:
-      primary: titel
-      fields: [titel, categorie, datum]
-      default:
-        sort: volgorde
-        order: asc
-    fields:
-      - name: titel
-        label: Titel
-        type: string
-        required: true
-      - name: categorie
-        label: Categorie
-        type: select
-        required: true
-        options:
-          values:
-            - Nieuws over Stichting EERDER
-            - Nieuwe acties en evenementen
-            - Onderzoeksontwikkelingen
-            - Samenwerkingen
-            - Resultaten van fondsenwerving
-            - Verhalen van betrokkenen
-      - name: datum
-        label: Datum (zoals het op de site komt)
-        description: Bijvoorbeeld "14 december 2026" of "In voorbereiding".
-        type: string
-        required: true
-      - name: volgorde
-        label: Volgorde
-        description: Lager getal staat eerder in de lijst.
-        type: number
-        default: 1
-      - name: samenvatting
-        label: Korte samenvatting (op de kaart in het overzicht)
-        type: text
-        required: true
-      - name: voorlopig
-        label: Bevat nog tijdelijke tekst
-        type: boolean
-        default: false
-      - name: body
-        label: Bericht
-        type: rich-text
-
-  # ---------- Evenementen ----------
   - name: evenementen
     label: Evenementen (nu niet zichtbaar op de site)
     type: collection
@@ -110,11 +58,10 @@ content:
       - { name: korteNaam, label: Korte naam, type: string }
       - { name: slogan, label: Slogan, type: string }
       - { name: email, label: E-mailadres, type: string }
-      - { name: telefoon, label: Telefoonnummer, type: string }
-      - { name: adres, label: Correspondentieadres, type: string }
       - { name: zetel, label: Statutaire zetel, type: string }
       - { name: kvk, label: KvK-nummer, type: string }
-      - { name: rsin, label: RSIN / ANBI-status, type: string }
+      - { name: rsin, label: RSIN, type: string }
+      - { name: anbiStatus, label: ANBI-status (tekst), type: text }
       - { name: iban, label: IBAN (voor giften), type: string }
       - { name: doelstelling, label: Doelstelling (ANBI-pagina), type: text }
       - { name: doelen, label: "Onze drie doelen (pagina Waarom EERDER?)", type: text, list: true }
@@ -127,7 +74,6 @@ content:
       - { name: beloningsbeleid, label: Beloningsbeleid (ANBI-pagina), type: text }
       - { name: activiteitenverslag, label: Verslag van de activiteiten (ANBI-pagina), type: text }
       - { name: financieleVerantwoording, label: Financiële verantwoording (ANBI-pagina), type: text }
-      - { name: statuten, label: Statuten (tekst of link naar document), type: string }
       - { name: beleidsplan, label: Beleidsplan (tekst of link naar document), type: string }
       - { name: jaarverslag, label: Jaarverslag (tekst of link naar document), type: string }
       - { name: betaalkoppelingActief, type: boolean, hidden: true }
@@ -162,31 +108,6 @@ content:
           - { name: isPlaceholder, label: Nog tijdelijke tekst, type: boolean }
 
   # ---------- Partners ----------
-  - name: partners
-    label: Partners
-    type: file
-    path: src/content/partners.json
-    format: json
-    fields:
-      - name: items
-        label: Partners
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: '{name}'
-        fields:
-          - { name: id, type: uuid, hidden: true }
-          - name: category
-            label: Soort partner
-            type: select
-            options:
-              values: [Onderzoeksinstellingen, Bedrijven & sponsors, Samenwerkingspartners]
-          - { name: name, label: Naam, type: string }
-          - { name: description, label: Beschrijving, type: text }
-          - { name: isPlaceholder, label: Nog tijdelijke tekst, type: boolean }
-
-  # ---------- Acties ----------
   - name: acties
     label: Acties (Kom in actie)
     type: file

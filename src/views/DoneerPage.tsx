@@ -369,8 +369,8 @@ export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navig
                 </div>
                 <div className="py-3 flex justify-between gap-4">
                   <dt className="text-[#5E454C]">ANBI-status</dt>
-                  <dd className="font-mono-tabular text-xs text-[#3E0110] text-right">
-                    {SITE_META.rsinPlaceholder}
+                  <dd className="text-xs text-[#3E0110] text-right">
+                    Aangevraagd, in behandeling
                   </dd>
                 </div>
                 <div className="py-3 flex justify-between gap-4">

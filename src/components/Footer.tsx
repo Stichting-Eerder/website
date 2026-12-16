@@ -65,11 +65,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate = navigate }) => {
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigate('nieuws')} className="hover:text-white hover:underline underline-offset-4">
-                  Nieuws &amp; updates
-                </button>
-              </li>
-              <li>
                 <button type="button" onClick={() => onNavigate('doneer')} className="font-semibold text-[#F9E8EC] hover:text-white hover:underline underline-offset-4">
                   Doneer
                 </button>
@@ -87,7 +82,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate = navigate }) => {
                 </button>
               </li>
               <li className="text-xs text-[#DEC2C8]">{SITE_META.emailPlaceholder}</li>
-              <li className="text-xs text-[#DEC2C8]">{SITE_META.addressPlaceholder}</li>
               <li className="pt-1">
                 <button type="button" onClick={() => onNavigate('anbi')} className="hover:text-white hover:underline underline-offset-4">
                   ANBI-gegevens

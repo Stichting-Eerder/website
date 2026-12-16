@@ -144,14 +144,6 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
                   <dd className="font-medium text-[#3E0110] mt-0.5">{SITE_META.emailPlaceholder}</dd>
                 </div>
                 <div className="py-3">
-                  <dt className="text-xs text-[#5E454C]">Telefoon</dt>
-                  <dd className="font-medium text-[#3E0110] mt-0.5">{SITE_META.phonePlaceholder}</dd>
-                </div>
-                <div className="py-3">
-                  <dt className="text-xs text-[#5E454C]">Vestigingsadres</dt>
-                  <dd className="font-medium text-[#3E0110] mt-0.5">{SITE_META.addressPlaceholder}</dd>
-                </div>
-                <div className="py-3">
                   <dt className="text-xs text-[#5E454C]">KvK &amp; ANBI</dt>
                   <dd className="font-mono-tabular text-xs text-[#3E0110] mt-0.5 space-y-1">
                     <p>{SITE_META.kvkPlaceholder}</p>

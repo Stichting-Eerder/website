@@ -22,8 +22,11 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate = navigate 
             Achter EERDER staan mensen die iets willen veranderen.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#4A2A33]">
-            Stichting EERDER is ontstaan vanuit de overtuiging dat we ons niet mogen neerleggen bij
-            het feit dat eierstokkanker zo vaak te laat wordt ontdekt.
+            Stichting EERDER is opgericht door Madelijne Kool, cabaretier en moeder van 4 dochters. In
+            de zomer van 2026 kreeg ze totaal onverwacht de diagnose uitgezaaide eierstokkanker. Haar
+            overlevingsverwachting is laag, doordat de diagnose zo laat kwam. Voor haar komt eerdere
+            opsporing te laat, maar niet voor haar dochters, voor jou en alle zussen, vriendinnen en
+            moeders. Dit gaat dus om alle vrouwen!
           </p>
         </div>
       </section>
@@ -115,53 +118,12 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate = navigate 
         </div>
       </section>
 
-      {/* Samenwerking & Onze partners */}
-      <section className="py-16 sm:py-20 border-b border-[#5B0117]/10">
-        <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            <div className="lg:col-span-5">
-              <p className="text-sm font-semibold text-[#8E1432] mb-2">
-                Samenwerking · In voorbereiding
-              </p>
-              <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] leading-tight">
-                Onze partners
-              </h2>
-            </div>
-
-            <div className="lg:col-span-7 rounded-2xl border border-[#5B0117]/12 bg-white p-7 sm:p-9 space-y-5">
-              <p className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#8E1432]">
-                In voorbereiding
-              </p>
-              <p className="text-base sm:text-lg leading-relaxed text-[#4A2A33]">
-                Onze partnerschappen en samenwerkingen zijn op dit moment nog in voorbereiding.
-                Stichting EERDER richt zich bewust op feiten en professionele samenwerkingen die een
-                serieuze en aantoonbare bijdrage kunnen leveren aan het verbeteren van de
-                vooruitzichten en vroegere opsporing van eierstokkanker.
-              </p>
-              <p className="text-sm leading-relaxed text-[#5E454C]">
-                Zodra samenwerkingen met onderzoeksinstellingen, medische professionals en partners
-                definitief zijn vastgelegd, worden deze hier openbaar en transparant gepubliceerd.
-              </p>
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact')}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#5B0117]/25 bg-[#FAF8F7] px-6 py-3 text-sm font-semibold text-[#3E0110] hover:bg-[#F5EEF0] transition-colors min-h-[44px]"
-                >
-                  <span>Samenwerken met Stichting EERDER</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Transparantie */}
       <section className="bg-[#F5EEF0] py-16 sm:py-20">
         <div className="mx-auto max-w-[920px] px-4 sm:px-8">
           <p className="text-sm font-semibold text-[#8E1432] mb-2">Transparantie</p>
           <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] mb-4">
-            Bestuur, statuten, beleidsplan en financiële verantwoording
+            Bestuur, beleidsplan en financiële verantwoording
           </h2>
           <p className="text-base text-[#5E454C] mb-8">
             Betrouwbaarheid staat voorop. Alle officiële registraties en documenten worden hier
@@ -178,12 +140,12 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate = navigate 
               <dd className="font-mono-tabular text-[#3E0110]">{SITE_META.kvkPlaceholder}</dd>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-2 py-4 text-sm">
-              <dt className="font-medium text-[#5E454C]">ANBI-status / RSIN</dt>
-              <dd className="font-mono-tabular text-[#3E0110]">{SITE_META.rsinPlaceholder}</dd>
+              <dt className="font-medium text-[#5E454C]">ANBI-status</dt>
+              <dd className="text-[#3E0110]">{SITE_META.anbiStatus}</dd>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-2 py-4 text-sm">
-              <dt className="font-medium text-[#5E454C]">Statuten</dt>
-              <dd className="text-[#3E0110]">{SITE_META.statutesPlaceholder}</dd>
+              <dt className="font-medium text-[#5E454C]">RSIN</dt>
+              <dd className="font-mono-tabular text-[#3E0110]">{SITE_META.rsinPlaceholder}</dd>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-2 py-4 text-sm">
               <dt className="font-medium text-[#5E454C]">Beleidsplan</dt>
