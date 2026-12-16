@@ -162,7 +162,7 @@ export const IMAGES = {
   founderStory: '/images/verhaal-oprichter.jpg',
   heroDawn: '/images/weide-ochtend.jpg',
   communityWalk: '/images/strand-samen.jpg',
-  researchLab: '/images/onderzoekslab.jpg',
+  arts: '/images/dr-mignon-van-gent.jpg',
   supportConversation: '/images/gesprek.jpg',
   kunstAtelier: '/images/kunstatelier.jpg',
 };

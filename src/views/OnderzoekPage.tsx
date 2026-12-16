@@ -37,14 +37,14 @@ export const OnderzoekPage: React.FC<OnderzoekPageProps> = ({ onNavigate = navig
           <div className="lg:col-span-5">
             <figure>
               <ResilientImage
-                src={IMAGES.researchLab}
-                alt="Onderzoekers bestuderen biomarkers en diagnostiek in een Nederlands laboratorium"
-                aspectClass="aspect-[16/10]"
-                className="rounded-2xl"
+                src={IMAGES.arts}
+                alt="Dr. Mignon van Gent"
+                aspectClass="aspect-[4/5]"
+                className="rounded-[2rem]"
               />
-              <figcaption className="mt-3 font-serif-display italic text-xs text-[#5E454C]">
-                Sfeerimpressie laboratoriumonderzoek naar vroege opsporing (geen specifiek onderzoek
-                geclaimd).
+              <figcaption className="mt-4 text-sm text-[#4A2A33]">
+                <span className="font-semibold text-[#3E0110]">dr. Mignon van Gent</span>
+                <span className="block text-xs text-[#5E454C]">Fotograaf: Laura Ponchel</span>
               </figcaption>
             </figure>
           </div>
