@@ -161,7 +161,7 @@ export const IMAGES = {
   heroEgg: '/images/hero-ei.jpg',
   founderStory: '/images/verhaal-oprichter.jpg',
   heroDawn: '/images/weide-ochtend.jpg',
-  communityWalk: '/images/wandeling-samen.jpg',
+  communityWalk: '/images/strand-samen.jpg',
   researchLab: '/images/onderzoekslab.jpg',
   supportConversation: '/images/gesprek.jpg',
   kunstAtelier: '/images/kunstatelier.jpg',

@@ -157,14 +157,14 @@ export const KomInActiePage: React.FC<KomInActiePageProps> = ({
               <div className="relative">
                 <ResilientImage
                   src={IMAGES.communityWalk}
-                  alt="Mensen wandelen samen in de vroege ochtend voor bewustwording en onderzoek"
+                  alt="Vier lachende vrouwen op het strand bij zonsondergang, die met hun handen een hart vormen"
                   aspectClass="aspect-[16/10]"
                 />
                 <div
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      'linear-gradient(180deg, rgba(62,1,16,0.08) 0%, rgba(91,1,23,0.88) 100%)',
+                      'linear-gradient(180deg, rgba(62,1,16,0) 50%, rgba(91,1,23,0.85) 100%)',
                   }}
                 />
                 <p className="absolute bottom-4 left-6 right-6 text-xs font-semibold text-[#F3D5DC]">
