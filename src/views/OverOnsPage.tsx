@@ -15,7 +15,7 @@ interface OverOnsPageProps {
 export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate = navigate }) => {
   return (
     <div className="bg-[#FAF8F7]">
-      <section className="bg-[#F5EEF0] border-b border-[#5B0117]/10 py-16 sm:py-24">
+      <section className="kop-levendig border-b border-[#5B0117]/10 py-16 sm:py-24">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
           <p className="text-sm font-semibold text-[#8E1432] mb-3">Over ons</p>
           <h1 className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] max-w-3xl text-balance leading-[1.08]">

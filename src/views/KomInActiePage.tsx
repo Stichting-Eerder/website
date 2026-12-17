@@ -22,7 +22,7 @@ export const KomInActiePage: React.FC<KomInActiePageProps> = ({
   return (
     <div className="bg-[#FAF8F7]">
       {/* Page Header */}
-      <section className="bg-[#F5EEF0] border-b border-[#5B0117]/10 py-16 sm:py-24">
+      <section className="kop-levendig border-b border-[#5B0117]/10 py-16 sm:py-24">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
           <p className="text-sm font-semibold text-[#8E1432] mb-3">
             Kom in actie · In ontwikkeling

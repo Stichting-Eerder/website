@@ -95,3 +95,43 @@ body {
     --u: 1px;
   }
 }
+
+
+/* Kop bovenaan elke pagina: dezelfde zachte, langzaam bewegende kleurvlakken
+   als op de voorpagina (roze, perzik, claret). */
+.kop-levendig {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #FBF5F3;
+}
+.kop-levendig::before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  z-index: -2;
+  background:
+    radial-gradient(38% 45% at 18% 25%, rgba(243, 184, 198, 0.95) 0%, rgba(243, 184, 198, 0) 70%),
+    radial-gradient(30% 40% at 62% 70%, rgba(236, 150, 140, 0.45) 0%, rgba(236, 150, 140, 0) 70%),
+    radial-gradient(32% 42% at 92% 95%, rgba(103, 6, 38, 0.55) 0%, rgba(103, 6, 38, 0) 70%),
+    radial-gradient(30% 40% at 80% 10%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 70%);
+  filter: blur(30px);
+  animation: kop-drijf 24s ease-in-out infinite alternate;
+}
+.kop-levendig::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 70vmax;
+  height: 70vmax;
+  left: -30vmax;
+  top: 35%;
+  border-radius: 9999px;
+  border: 1px solid rgba(103, 6, 38, 0.12);
+}
+@keyframes kop-drijf {
+  to { transform: translate(4%, 3%) scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kop-levendig::before { animation: none; }
+}
