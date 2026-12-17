@@ -15,18 +15,6 @@ const feiten = [
   { getal: '1.000', doel: 1000, achter: '', tekst: 'Per jaar overlijden 1000 vrouwen aan deze sluipmoordenaar.' },
 ];
 
-const manieren = [
-  { titel: 'Start een actie', tekst: 'Organiseer zelf iets en haal geld op.', href: '/kom-in-actie/' },
-  { titel: 'Doe mee aan een evenement', tekst: 'Houd onze activiteiten in de gaten.', href: '/kom-in-actie/' },
-  { titel: 'Doneer', tekst: 'Geef eenmalig of steun ons vaker.', href: '/doneer/' },
-  { titel: 'Neem Stichting EERDER op in je testament', tekst: 'Laat je betrokkenheid voortleven.', href: '/contact/' },
-  {
-    titel: 'ANBI-status',
-    tekst: 'Stichting Eerder heeft de ANBI-status aangevraagd bij de Belastingdienst. De aanvraag is momenteel in behandeling.',
-    href: '/anbi/',
-  },
-];
-
 const knopDonker =
   'inline-block rounded-full bg-[#5B0117] px-8 py-4 text-base sm:text-lg font-semibold text-white shadow-[0_12px_30px_-12px_rgba(91,1,23,0.6)] transition hover:bg-[#3E0110] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B0117]';
 const knopLicht =
@@ -209,29 +197,6 @@ const label = 'text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]'
       >
         Doneer direct
       </a>
-    </div>
-  </section>
-
-  <!-- Help mee! -->
-  <section class="bg-[#FAF8F7] py-20 sm:py-28" aria-labelledby="helpmee-kop">
-    <div class="mx-auto max-w-[1180px] px-6 sm:px-8">
-      <p class={label}>Help mee!</p>
-      <h2 id="helpmee-kop" class="mt-5 max-w-[820px] font-serif-display text-3xl font-medium leading-tight text-[#3E0110] sm:text-4xl text-balance">
-        Iedere bijdrage helpt onderzoek naar eerdere opsporing vooruit. Kies hoe jij wilt bijdragen:
-      </h2>
-      <ul class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {manieren.map((m) => (
-          <li>
-            <a
-              href={m.href}
-              class="group flex h-full flex-col rounded-2xl border border-[#5B0117]/12 bg-white p-7 transition hover:border-[#8E1432] hover:shadow-[0_20px_40px_-30px_rgba(91,1,23,0.5)]"
-            >
-              <h3 class="font-serif-display text-xl font-medium text-[#3E0110] group-hover:text-[#5B0117]">{m.titel}</h3>
-              <p class="mt-3 text-base leading-relaxed text-[#4A2A33]">{m.tekst}</p>
-            </a>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 
