@@ -164,6 +164,7 @@ export const IMAGES = {
   communityWalk: '/images/strand-samen.jpg',
   arts: '/images/dr-mignon-van-gent.jpg',
   supportConversation: '/images/gesprek.jpg',
+  madelijneZiekenhuis: '/images/madelijne-ziekenhuis.jpg',
   kunstAtelier: '/images/kunstatelier.jpg',
 };
 

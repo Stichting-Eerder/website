@@ -96,14 +96,12 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
           <div className="lg:col-span-5">
             <figure>
               <ResilientImage
-                src={IMAGES.supportConversation}
-                alt="Twee vrouwen voeren een aandachtig gesprek aan tafel"
-                className="rounded-2xl"
+                src={IMAGES.madelijneZiekenhuis}
+                alt="Madelijne Kool in een ziekenhuisbed, lachend in gesprek met twee zorgverleners"
+                aspectClass="aspect-[4/3]"
+                className="rounded-[2rem]"
               />
-              <figcaption className="mt-3 font-serif-display italic text-sm text-[#5E454C]">
-                Het herkennen van terugkerende buikklachten begint met betrouwbare informatie en een
-                open gesprek met de huisarts.
-              </figcaption>
+              <figcaption className="mt-3 text-sm text-[#5E454C]">Madelijne Kool in het ziekenhuis.</figcaption>
             </figure>
           </div>
         </div>

@@ -43,6 +43,10 @@ export const OnderzoekPage: React.FC<OnderzoekPageProps> = ({ onNavigate = navig
                 className="rounded-[2rem]"
               />
               <figcaption className="mt-4 text-sm text-[#4A2A33]">
+                <blockquote className="mb-4 border-l-4 border-[#670626] pl-4 font-serif-display text-lg italic leading-snug text-[#3E0110]">
+                  “Het is van levensbelang om het in een vroeg stadium te ontdekken zodat we meer kans
+                  maken eierstokkanker te genezen.”
+                </blockquote>
                 <span className="font-semibold text-[#3E0110]">dr. Mignon van Gent</span>
                 <span className="block text-xs text-[#5E454C]">Fotograaf: Laura Ponchel</span>
               </figcaption>
