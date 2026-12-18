@@ -19,7 +19,7 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg-paper);
   color: var(--forest-950);
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -30,7 +30,7 @@ body {
 }
 
 .font-serif-display {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Fraunces Variable", "Fraunces", Georgia, serif;
 }
 
 .font-mono-tabular {
@@ -47,7 +47,7 @@ body {
 }
 
 .dropcap::first-letter {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Fraunces Variable", "Fraunces", Georgia, serif;
   font-size: 3.3rem;
   line-height: 0.85;
   float: left;
