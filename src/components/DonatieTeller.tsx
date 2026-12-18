@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 
 export interface DonatieTellerProps {
   totalAmount: number;
@@ -113,7 +112,7 @@ export const DonatieTeller: React.FC<DonatieTellerProps> = ({
   return (
     <section
       ref={containerRef}
-      aria-label="Donatieteller Stichting EERDER"
+      aria-label="Donatieteller Stichting Eerder"
       className="rounded-2xl border border-[#5B0117]/12 bg-white p-6 sm:p-8"
     >
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#5B0117]/10 pb-6">
@@ -143,7 +142,6 @@ export const DonatieTeller: React.FC<DonatieTellerProps> = ({
             className="inline-flex items-center gap-2 rounded-full bg-[#5B0117] px-5 py-2.5 text-sm font-semibold text-[#FAF8F7] hover:bg-[#730621] transition-colors min-h-[44px] whitespace-nowrap"
           >
             <span>Doneer nu</span>
-            <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       </div>
@@ -184,7 +182,7 @@ export const DonatieTeller: React.FC<DonatieTellerProps> = ({
           </p>
           <p className="mt-3 text-xs leading-relaxed text-[#5E454C]">
             {isLiveConnected
-              ? 'Personen, teams en bedrijven die momenteel in actie zijn voor Stichting EERDER.'
+              ? 'Personen, teams en bedrijven die momenteel in actie zijn voor Stichting Eerder.'
               : 'Aantal deelnemende actievoerders en bedrijven zodra campagnes van start gaan.'}
           </p>
         </div>

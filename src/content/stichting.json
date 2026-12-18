@@ -1,23 +1,36 @@
 {
-  "naam": "Stichting EERDER",
+  "naam": "Stichting Eerder",
   "statutaireNaam": "Stichting Eerder",
   "korteNaam": "EERDER",
   "slogan": "Sommige dingen wil je EERDER weten.",
   "email": "info@stichtingeerder.nl",
-  "telefoon": "[Telefoonnummer — nog in te vullen]",
-  "adres": "Vredelaan 31, 1251 GD Laren",
   "zetel": "Laren (Noord-Holland)",
   "kvk": "42230173",
   "rsin": "870290502",
+  "anbiStatus": "Stichting Eerder heeft de ANBI-status aangevraagd bij de Belastingdienst. De aanvraag is momenteel in behandeling.",
   "iban": "[IBAN — nog in te vullen]",
-  "statuten": "[Statuten — documentlink volgt]",
-  "beleidsplan": "[Beleidsplan — documentlink volgt]",
-  "jaarverslag": "[Jaarverslag & financiële verantwoording — volgen na eerste boekjaar]",
+  "beleidsplan": "/documenten/beleidsplan-stichting-eerder-2026-2029.pdf",
+  "jaarverslag": "",
   "betaalkoppelingActief": false,
   "betaalkoppelingUitleg": "Live betaalkoppeling (zoals iDEAL via Mollie of Stripe) wordt aangesloten vóór livegang. Tot die tijd worden er geen echte of gesimuleerde betalingen verwerkt.",
   "doelstelling": "Artikel 3 van de statuten geeft Stichting Eerder drie doelen:\n1. Wetenschappelijk onderzoek naar de vroegtijdige opsporing en diagnostiek van eierstokkanker bevorderen, ondersteunen en financieren.\n2. De maatschappelijke bekendheid met eierstokkanker vergroten, en de bewustwording van de symptomen en het belang van vroegtijdige herkenning en diagnose.\n3. Samenwerking stimuleren tussen onderzoekers, medische instellingen, maatschappelijke organisaties, bedrijven en particulieren om deze doelen te bereiken.",
-  "beleidsplanSamenvatting": "[Hoofdlijnen van het beleidsplan — nog in te vullen]",
+  "doelen": [
+    "We bevorderen, ondersteunen en financieren wetenschappelijk onderzoek naar de vroegtijdige opsporing en diagnostiek van eierstokkanker.",
+    "We zorgen dat meer mensen eierstokkanker kennen, de symptomen herkennen en weten hoe belangrijk het is om de ziekte vroeg te herkennen en vast te stellen.",
+    "We brengen onderzoekers, medische instellingen, maatschappelijke organisaties, bedrijven en particulieren samen om deze doelen te bereiken."
+  ],
+  "algemeenNut": "Met ons werk dienen we het algemeen nut, op het gebied van gezondheidszorg en wetenschap. Onderzoek en voorlichting komen ten goede aan iedereen, en in het bijzonder aan mensen die eierstokkanker kunnen krijgen. Ten minste 90% van onze activiteiten zetten we in voor het algemeen nut, en we hebben geen winstoogmerk. De netto-opbrengst van onze fondsenwerving gaat naar de doelen uit onze statuten.",
+  "planningIntro": "In 2027 lanceert Stichting Eerder haar eerste fondsenwervingscampagne. Daarmee willen we:",
+  "planningDoelen": [
+    "een herkenbare stichting worden",
+    "een actief netwerk van ambassadeurs vormen",
+    "duurzame relaties opbouwen met donateurs, medici en partners",
+    "een substantiële netto-opbrengst realiseren voor het onderzoek"
+  ],
+  "planningSlot": "Met die opbrengst steunen we onderzoek dat het mogelijk maakt om eierstokkanker eerder op te sporen, en daardoor levens te redden.",
+  "planningOnderzoek": "Het bestuur is op dit moment in gesprek met medisch deskundigen om te bepalen welk onderzoek we gaan steunen.",
+  "beleidsplanSamenvatting": "Ons beleidsplan voor 2026 tot en met 2029 is op 9 december 2026 vastgesteld door het bestuur. Het beschrijft hoe we geld werven, beheren en besteden aan onderzoek naar het eerder opsporen van eierstokkanker. Je leest het volledige plan in de PDF.",
   "beloningsbeleid": "De bestuursleden zijn onbezoldigd: zij ontvangen geen beloning voor hun werkzaamheden.",
-  "activiteitenverslag": "[Verslag van de uitgeoefende activiteiten — volgt na het eerste boekjaar]",
-  "financieleVerantwoording": "[Financiële verantwoording — volgt na het eerste boekjaar]"
+  "activiteitenverslag": "Stichting Eerder is in 2026 opgericht en zet nu de eerste stappen: het bestuur is gevormd, het beleidsplan is vastgesteld en de eerste acties worden voorbereid. Na afloop van het eerste boekjaar publiceren we hier een verslag van onze activiteiten.",
+  "financieleVerantwoording": "Stichting Eerder is in 2026 opgericht. Na afloop van het eerste boekjaar publiceren we hier het jaarverslag met de financiële verantwoording: wat er is binnengekomen en waaraan het geld is besteed."
 }

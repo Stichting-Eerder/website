@@ -1,8 +1,312 @@
 ---
+// Voorpagina. Teksten zijn aangeleverd door de stichting (16-12-2026) en zijn leidend.
+import fs from 'node:fs';
 import Basis from '../layouts/Basis.astro';
-import { HomePage } from '../views/HomePage';
+import DeelKaart from '../components/astro/DeelKaart.astro';
+
+// De foto van de arts verschijnt pas als het bestand in public/images staat.
+const artsFoto = '/images/dr-mignon-van-gent.jpg';
+const heeftArtsFoto = fs.existsSync(`./public${artsFoto}`);
+
+const feiten = [
+  { getal: '1.400+', doel: 1400, achter: '+', tekst: 'Elk jaar krijgen meer dan 1400 vrouwen de diagnose eierstokkanker.' },
+  { getal: '3 van 4', doel: 3, achter: ' van 4', tekst: 'Bij driekwart van de diagnoses wordt het te laat ontdekt.' },
+  { getal: '15%', doel: 15, achter: '%', tekst: 'Slechts 15% overleeft het na 5 jaar.' },
+  { getal: '1.000', doel: 1000, achter: '', tekst: 'Per jaar overlijden 1000 vrouwen aan deze sluipmoordenaar.' },
+];
+
+const knopDonker =
+  'inline-block rounded-full bg-[#5B0117] px-8 py-4 text-base sm:text-lg font-semibold text-white shadow-[0_12px_30px_-12px_rgba(91,1,23,0.6)] transition hover:bg-[#3E0110] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B0117]';
+const knopLicht =
+  'inline-block rounded-full border-2 border-[#5B0117] px-8 py-[14px] text-base sm:text-lg font-semibold text-[#5B0117] transition hover:bg-[#5B0117] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B0117]';
+const label = 'text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]';
 ---
 
-<Basis page="home">
-  <HomePage client:load />
+<Basis page="home" title="Eerder eierstokkanker ontdekken, red levens!">
+  <!-- Welkom -->
+  <section class="welkom relative isolate overflow-hidden bg-[#FBF5F3]">
+    <!-- Zachte, langzaam bewegende kleurvlakken in de kleuren van de stichting -->
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="vlek vlek-roze"></div>
+      <div class="vlek vlek-claret"></div>
+      <div class="vlek vlek-perzik"></div>
+      <div class="vlek vlek-licht"></div>
+      <div class="ring"></div>
+    </div>
+
+    <div class="mx-auto grid max-w-[1240px] lg:min-h-[calc(100svh-82px)] grid-cols-1 items-center gap-12 px-6 py-14 sm:px-8 md:grid-cols-12 md:gap-8 md:py-20 lg:gap-10 lg:py-16">
+      <div class="md:col-span-7">
+        <img src="/images/logo-voorpagina.png" alt="Stichting Eerder" width="1200" height="483" class="block h-14 w-auto sm:h-[72px]" />
+        <h1 class="mt-8 font-serif-display text-[2.6rem] font-medium leading-[1.04] tracking-tight text-[#3E0110] sm:text-6xl md:text-5xl lg:text-6xl xl:text-7xl text-balance">
+          Eerder eierstokkanker ontdekken, red levens!
+        </h1>
+        <blockquote class="mt-8 max-w-[560px] border-l-4 border-[#670626] pl-5">
+          <p class="text-lg leading-relaxed text-[#3E0110]/85 sm:text-xl">
+            ‘Voor mij is het te laat, maar voor mijn 4 dochters en alle andere vrouwen wil ik dat er een manier
+            komt om eierstokkanker eerder op te sporen.’
+          </p>
+          <footer class="mt-3 text-sm text-[#5E454C]"><span class="font-semibold text-[#3E0110]">Madelijne Kool</span>, oprichter</footer>
+        </blockquote>
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href="/doneer/" class={`${knopDonker} text-center`}>Doneer voor onderzoek</a>
+          <a href="#mijn-verhaal" class="inline-block rounded-full border-2 border-[#5B0117] bg-white/40 px-8 py-[14px] text-center text-base font-semibold text-[#5B0117] backdrop-blur-sm transition hover:bg-[#5B0117] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B0117] sm:text-lg">Lees mijn verhaal</a>
+        </div>
+      </div>
+      <div class="md:col-span-5">
+        <div class="relative mx-auto w-full max-w-[300px] sm:max-w-[360px] md:max-w-[440px]">
+          <div class="ei-rand absolute -inset-3 sm:-inset-4" aria-hidden="true"></div>
+          <div class="ei relative overflow-hidden bg-[#F5E3E7] shadow-[0_40px_80px_-40px_rgba(103,6,38,0.55)]">
+            <img
+              src="/images/voorpagina-foto.jpg"
+              alt="Madelijne Kool lachend in een witte eierstoel met rode binnenkant"
+              width="1400"
+              height="1867"
+              class="block aspect-[4/5] w-full object-cover object-[50%_35%]"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote 2 -->
+  <section class="bg-[#5B0117] py-16 sm:py-20">
+    <figure class="mx-auto max-w-[900px] px-6 text-center sm:px-8">
+      <blockquote>
+        <p class="font-serif-display text-2xl font-medium italic leading-snug text-white sm:text-4xl text-balance">
+          “Als ik eerder had geweten wat die vage buikpijn was, had ik een veel grotere kans gehad om te overleven.”
+        </p>
+      </blockquote>
+      <figcaption class="mt-6 text-sm text-white/80">Madelijne Kool</figcaption>
+    </figure>
+  </section>
+
+  <!-- Waarom Eerder? -->
+  <section class="bg-[#FAF8F7] py-20 sm:py-28" aria-labelledby="waarom-kop">
+    <div class="mx-auto max-w-[1180px] px-6 sm:px-8">
+      <p class={label}>Waarom Eerder?</p>
+      <h2 id="waarom-kop" class="mt-5 max-w-[820px] font-serif-display text-3xl font-medium leading-tight text-[#3E0110] sm:text-4xl text-balance">
+        De overlevingskans bij eierstokkanker is de afgelopen 20 jaar niet of nauwelijks verbeterd.
+      </h2>
+      <ul class="feiten mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {feiten.map((f, i) => (
+          <li class="feit rounded-2xl border border-[#5B0117]/12 bg-white p-7" style={`--vertraging: ${i * 150}ms`}>
+            <p class="font-serif-display text-4xl font-medium tabular-nums text-[#5B0117] sm:text-5xl" data-doel={f.doel} data-achter={f.achter}>{f.getal}</p>
+            <p class="mt-4 text-base leading-relaxed text-[#4A2A33]">{f.tekst}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-5 rounded-2xl bg-[linear-gradient(120deg,#670626_0%,#5B0117_60%,#8E1432_100%)] px-6 py-4 text-center sm:px-8 sm:py-5">
+        <p class="font-serif-display text-base font-medium leading-snug text-white sm:text-lg lg:text-xl text-balance">
+          Dat maakt eierstokkanker tot de meest dodelijke gynaecologische kanker.
+        </p>
+      </div>
+      <p class="mt-10 max-w-[760px] text-base leading-relaxed text-[#4A2A33] sm:text-lg">
+        Stichting Eerder wil ervoor zorgen dat er een test of manier komt om eierstokkanker eerder op te sporen.
+        Dat redt levens. Hiervoor is aandacht en geld voor onderzoek nodig. Stichting Eerder zet zich hiervoor met
+        hart en ziel in.
+      </p>
+      <a href="/waarom-eerder/" class={`mt-8 ${knopLicht}`}>Meer over eierstokkanker</a>
+    </div>
+  </section>
+
+  <!-- Onderzoek -->
+  <section class="bg-[#F5EEF0] py-20 sm:py-28" aria-labelledby="onderzoek-kop">
+    <div class={`mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-12 px-6 sm:px-8 ${heeftArtsFoto ? 'lg:grid-cols-12 lg:gap-16' : ''}`}>
+      <div class={heeftArtsFoto ? 'lg:col-span-7' : 'max-w-[820px]'}>
+        <p class={label}>Onderzoek</p>
+        <h2 id="onderzoek-kop" class="mt-5 font-serif-display text-3xl font-medium leading-tight text-[#3E0110] sm:text-4xl text-balance">
+          Help onderzoek naar eerdere opsporing.
+        </h2>
+        <p class="mt-6 text-base leading-relaxed text-[#4A2A33] sm:text-lg">
+          Stichting Eerder ondersteunt belangrijk wetenschappelijk onderzoek om een doorbraak te bereiken zodat
+          eierstokkanker eerder wordt ontdekt. Om dit mogelijk te maken, is veel geld nodig. Dankzij jouw steun komt
+          de dag dichterbij dat we eierstokkanker eerder ontdekken, zodat het overleven van eierstokkanker voor steeds
+          meer vrouwen mogelijk wordt.
+        </p>
+        <a href="/doneer/" class={`mt-8 ${knopDonker}`}>Doneer direct</a>
+      </div>
+      {heeftArtsFoto && (
+        <figure class="lg:col-span-5">
+          <div class="overflow-hidden rounded-[2rem]">
+            <img src={artsFoto} alt="Dr. Mignon van Gent" class="block aspect-[4/5] w-full object-cover" loading="lazy" />
+          </div>
+          <figcaption class="mt-4 text-sm text-[#4A2A33]">
+            <blockquote class="mb-4 border-l-4 border-[#670626] pl-4 font-serif-display text-lg italic leading-snug text-[#3E0110]">
+              “Het is van levensbelang om het in een vroeg stadium te ontdekken zodat we meer kans maken
+              eierstokkanker te genezen.”
+            </blockquote>
+            <span class="font-semibold text-[#3E0110]">dr. Mignon van Gent</span>
+            <span class="block text-xs text-[#5E454C]">Fotograaf: Laura Ponchel</span>
+          </figcaption>
+        </figure>
+      )}
+    </div>
+  </section>
+
+  <!-- Mijn verhaal -->
+  <section id="mijn-verhaal" class="scroll-mt-24 bg-[#FAF8F7] py-20 sm:py-28" aria-labelledby="verhaal-kop">
+    <div class="mx-auto grid max-w-[1180px] grid-cols-1 items-start gap-12 px-6 sm:px-8 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5 lg:sticky lg:top-28">
+        <div class="overflow-hidden rounded-[2rem]">
+          <img
+            src="/images/verhaal-oprichter.jpg"
+            alt="Madelijne Kool voor en tijdens haar behandeling"
+            class="block w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <p class={label}>Mijn verhaal</p>
+        <h2 id="verhaal-kop" class="mt-5 font-serif-display text-3xl font-medium text-[#3E0110] sm:text-4xl">Madelijne Kool</h2>
+        <div class="mt-6 space-y-5 text-base leading-relaxed text-[#4A2A33] sm:text-lg">
+          <p>
+            Ik ben Madelijne Kool. Begin 2026 ging ik naar de huisarts met vage buikpijnklachten, maar na een controle
+            in het ziekenhuis was er niets waar ik mij zorgen over hoefde te maken. Drie maanden later, tijdens mijn
+            vakantie, kreeg ik last van mijn buik en uiteindelijk ook mijn longen.
+          </p>
+          <p>
+            Totaal onverwacht kreeg ik de diagnose uitgezaaide eierstokkanker. De ziekte was al vergevorderd met een
+            erg slechte prognose.
+          </p>
+          <p>
+            Mijn arts vertelde dat dit helaas typisch is voor deze kanker. Bij drie van de vier vrouwen wordt
+            eierstokkanker pas in een laat stadium met uitzaaiingen ontdekt. Vandaar de bijnaam sluipmoordenaar. Een
+            sluipmoordenaar waarvan de overlevingskans in de afgelopen 20 jaar niet of nauwelijks is verbeterd. Als je
+            deze kanker eerder zou ontdekken dan is je overlevingskans veel groter… wisten we maar hoe we het eerder
+            zouden kunnen ontdekken?
+          </p>
+          <p class="font-serif-display text-xl leading-snug text-[#3E0110] sm:text-2xl">
+            Ik wil helpen voorkomen dat anderen pas ontdekken wat er aan de hand is als het te laat is. Daarom heb ik
+            Stichting Eerder opgericht: om onderzoek naar eerdere opsporing mogelijk te maken. Niet alleen voor mijn
+            vier dochters, maar voor alle dochters, zussen en moeders.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Oproep tot doneren -->
+  <section class="bg-[#5B0117] py-20 text-center sm:py-24" aria-labelledby="doemee-kop">
+    <div class="mx-auto max-w-[760px] px-6 sm:px-8">
+      <h2 id="doemee-kop" class="font-serif-display text-4xl font-medium text-white sm:text-5xl text-balance">Sommige dingen wil je EERDER weten.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-white/90 sm:text-xl text-balance">
+        Met jouw gift help je onderzoek mogelijk te maken dat eierstokkanker eerder kan opsporen.
+      </p>
+      <a
+        href="/doneer/"
+        class="mt-10 inline-block rounded-full bg-white px-10 py-5 text-lg font-semibold text-[#5B0117] transition hover:bg-[#F5EEF0] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+      >
+        Doneer direct
+      </a>
+    </div>
+  </section>
+
+  <DeelKaart />
 </Basis>
+
+<style>
+  /* Welkomstblok: zachte kleurvlakken (claret, roze, perzik) die langzaam bewegen. */
+  .vlek {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(70px);
+    will-change: transform;
+  }
+  .vlek-roze {
+    width: 60vmax; height: 60vmax; left: -18vmax; top: -10vmax;
+    background: radial-gradient(circle at 50% 50%, #f3b8c6 0%, rgba(243, 184, 198, 0) 70%);
+    animation: drijf-a 22s ease-in-out infinite alternate;
+  }
+  .vlek-claret {
+    width: 42vmax; height: 42vmax; right: -12vmax; bottom: -16vmax;
+    background: radial-gradient(circle at 50% 50%, rgba(103, 6, 38, 0.7) 0%, rgba(103, 6, 38, 0) 70%);
+    animation: drijf-b 26s ease-in-out infinite alternate;
+  }
+  .vlek-perzik {
+    width: 34vmax; height: 34vmax; left: 38%; top: 35%;
+    background: radial-gradient(circle at 50% 50%, rgba(236, 150, 140, 0.6) 0%, rgba(236, 160, 150, 0) 70%);
+    animation: drijf-c 18s ease-in-out infinite alternate;
+  }
+  .vlek-licht {
+    width: 40vmax; height: 40vmax; right: 5%; top: -18vmax;
+    background: radial-gradient(circle at 50% 50%, #ffffff 0%, rgba(255, 255, 255, 0) 70%);
+    animation: drijf-b 30s ease-in-out infinite alternate-reverse;
+  }
+  .ring {
+    position: absolute;
+    width: 70vmax; height: 70vmax; left: -25vmax; top: 30%;
+    border-radius: 9999px;
+    border: 1px solid rgba(103, 6, 38, 0.12);
+    box-shadow: inset 0 0 120px rgba(255, 255, 255, 0.5);
+  }
+  @keyframes drijf-a { to { transform: translate(8vmax, 6vmax) scale(1.08); } }
+  @keyframes drijf-b { to { transform: translate(-7vmax, -5vmax) scale(1.12); } }
+  @keyframes drijf-c { to { transform: translate(-6vmax, 7vmax) scale(0.9); } }
+
+  /* De foto in de vorm van een ei, met een dunne lijn eromheen. */
+  .ei, .ei-rand {
+    border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+  }
+  .ei-rand {
+    border: 1px solid rgba(103, 6, 38, 0.25);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vlek { animation: none; }
+  }
+
+  /* De feiten schuiven zacht omhoog als ze in beeld komen. */
+  .feiten.beweegt .feit {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    transition-delay: var(--vertraging);
+  }
+  .feiten.beweegt.zichtbaar .feit {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+
+<script>
+  // De getallen tellen op vanaf nul zodra de feiten in beeld komen.
+  // Wie op zijn apparaat minder beweging heeft gekozen, ziet meteen de vaste getallen.
+  const lijst = document.querySelector<HTMLElement>('.feiten');
+  const rustig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (lijst && !rustig && 'IntersectionObserver' in window) {
+    const getallen = Array.from(lijst.querySelectorAll<HTMLElement>('[data-doel]'));
+    const opmaak = new Intl.NumberFormat('nl-NL');
+    const toon = (el: HTMLElement, n: number) => {
+      el.textContent = opmaak.format(n) + (el.dataset.achter ?? '');
+    };
+    lijst.classList.add('beweegt');
+    getallen.forEach((el) => toon(el, 0));
+    const tel = (el: HTMLElement, vertraging: number) => {
+      const doel = Number(el.dataset.doel);
+      const duur = 1600;
+      let start = 0;
+      const stap = (t: number) => {
+        if (!start) start = t;
+        const voortgang = Math.min((t - start) / duur, 1);
+        const zacht = 1 - Math.pow(1 - voortgang, 3);
+        toon(el, Math.round(doel * zacht));
+        if (voortgang < 1) requestAnimationFrame(stap);
+      };
+      setTimeout(() => requestAnimationFrame(stap), vertraging);
+    };
+    const kijker = new IntersectionObserver(
+      (items) => {
+        if (items.some((i) => i.isIntersecting)) {
+          lijst.classList.add('zichtbaar');
+          getallen.forEach((el, i) => tel(el, i * 150));
+          kijker.disconnect();
+        }
+      },
+      { threshold: 0.3 },
+    );
+    kijker.observe(lijst);
+  }
+</script>

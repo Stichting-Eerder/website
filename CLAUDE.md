@@ -24,7 +24,9 @@ De website van Stichting EERDER, die geld inzamelt voor wetenschappelijk onderzo
 
 ## Pagina's (besluit 13-12-2026)
 
-We houden de indeling van de eerste versie aan: Home, Waarom EERDER?, Onderzoek, Kom in actie (met acties: bedrijfseierjacht, eigen actie, kunstactie, eitje tik, zakelijk), Over ons, Nieuws (overzicht en een pagina per bericht), Doneer (met bedankpagina), Contact, Privacy en Cookies. Daarbij komt een aparte pagina ANBI. Evenementen blijven een agenda binnen de site, bewerkbaar via het CMS.
+We houden de indeling van de eerste versie aan: Home, Waarom EERDER?, Onderzoek, Kom in actie (met acties: bedrijfseierjacht, eigen actie, kunstactie, eitje tik, zakelijk), Over ons, Nieuws (overzicht en een pagina per bericht), Doneer (met bedankpagina), Contact, Privacy en Cookies. Daarbij komt een aparte pagina ANBI. Besluit 14-12-2026 (Mare): Onderzoek is samengevoegd met Waarom EERDER? (onderaan, `#onderzoek`; `/onderzoek/` stuurt door). De voorpagina toont alleen logo, foto, één zin, de doneerknop en daaronder het verhaal van Madelijne. De site spreekt bezoekers aan met "je", niet met "u". Besluit 14-12-2026 (Mare): de agenda op Kom in actie is vervangen door "Werkzaamheden en planning" (tekst in `stichting.json`, ook op de ANBI-pagina). De evenementen staan nog in `src/content/evenementen`, maar worden nu niet getoond.
+
+Besluit 16-12-2026 (overleg stichting): Nieuws en partners zijn weg (`/nieuws/` stuurt door naar home). Contact staat in het menu. Geen telefoonnummer, geen statuten, het adres zo min mogelijk op de site (staat in het beleidsplan). De teksten die de stichting aanleverde zijn leidend; de voorpagina volgt die opbouw (titel, citaat, waarom, onderzoek, mijn verhaal, help mee, deelkaart). ANBI-status: aangevraagd, in behandeling.
 
 ## Vaste regels
 
@@ -36,6 +38,19 @@ We houden de indeling van de eerste versie aan: Home, Waarom EERDER?, Onderzoek,
 6. **De oorspronkelijke export** staat op de branch `ai-studio-export`. Pas die nooit aan.
 7. Neem het ontwerp van de eerste versie over: kleuren (bordeaux `#5B0117`, donker `#3E0110`, achtergrond `#FAF8F7`) en lettertypen (Fraunces, Plus Jakarta Sans, IBM Plex Mono). Zet ze als variabelen op één plek.
 8. Werk in kleine stappen en controleer na elke stap dat `npm run build` slaagt.
+9. **Geen pictogrammen of tekens als versiering** (hartjes, pijltjes, emoji). Mare vindt dat onprofessioneel. Alleen het menu-icoon, het kruisje om te sluiten en het uitklappijltje bij vragen blijven.
+
+## Veiligheid (besluit Mare, 14-12-2026)
+
+Geldt voor deze site en voor alles wat we later bouwen. Controleer dit bij elke wijziging.
+
+1. **Geen geheimen in de code of op GitHub.** Geen `.env`-bestanden, sleutels of wachtwoorden in de repo. Sleutels alleen in de omgevingsvariabelen van Netlify, en nooit in code die in de browser draait.
+2. **Geen beheerpagina op de site.** Beheer gaat via Pages CMS, Netlify en GitHub, allemaal met eigen inlog (zet tweestapsverificatie aan).
+3. **Vertrouw nooit wat uit de browser komt.** Bedragen, prijzen, kortingen en of iets betaald is, controleer je altijd aan de serverkant (bij Mollie via de webhook en de Mollie-API), nooit op basis van de URL of een formulier.
+4. **Toon ingevulde tekst nooit als HTML.** Naam, bericht en dergelijke alleen als gewone tekst. `dangerouslySetInnerHTML` alleen voor nieuws uit `src/content`.
+5. **Formulieren**: verborgen spamveld (`bot-field`), lengte beperken, en Netlify-spamfilter aan laten.
+6. **Geen database, uploads of AI-chat** zonder eerst een apart veiligheidsplan.
+7. Beveiligingskoppen staan in `netlify.toml`. Haal ze niet weg.
 
 ## Huidige stand (13-12-2026)
 

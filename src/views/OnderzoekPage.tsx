@@ -1,28 +1,31 @@
 import { navigate } from '../lib/navigate';
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 import {
   IMAGES,
   type PageRoute,
-  RESEARCH_PROJECTS,
   RESEARCH_THEMES,
 } from '../data/eerderData';
-import { ResearchProjectCard, ResilientImage } from '../components/ReusableCards';
+import { ResilientImage } from '../components/ReusableCards';
 
 interface OnderzoekPageProps {
   onNavigate?: (page: PageRoute) => void;
+  /** true als dit deel onderaan de pagina Waarom EERDER? staat. */
+  embedded?: boolean;
 }
 
-export const OnderzoekPage: React.FC<OnderzoekPageProps> = ({ onNavigate = navigate }) => {
+export const OnderzoekPage: React.FC<OnderzoekPageProps> = ({ onNavigate = navigate, embedded = false }) => {
+  const Kop = embedded ? 'h2' : 'h1';
   return (
-    <div className="bg-[#FAF8F7]">
-      <section className="bg-[#F5EEF0] border-b border-[#5B0117]/10 py-16 sm:py-24">
+    <div className="bg-[#FAF8F7]" id={embedded ? 'onderzoek' : undefined}>
+      <section
+        className={`${embedded ? 'bg-[#FAF8F7] border-t' : 'bg-[#F5EEF0]'} border-b border-[#5B0117]/10 py-16 sm:py-24 scroll-mt-24`}
+      >
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7">
             <p className="text-sm font-semibold text-[#8E1432] mb-3">Wetenschappelijk onderzoek</p>
-            <h1 className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] text-balance leading-[1.08]">
+            <Kop className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] text-balance leading-[1.08]">
               Onderzoek vandaag. EERDER ontdekken morgen.
-            </h1>
+            </Kop>
             <p className="mt-6 text-lg leading-relaxed text-[#4A2A33] max-w-2xl">
               Voor echte vooruitgang bij eierstokkanker is gericht wetenschappelijk onderzoek nodig.
               Alleen door te investeren in betere diagnostiek en kennis over het ontstaan van de
@@ -33,14 +36,18 @@ export const OnderzoekPage: React.FC<OnderzoekPageProps> = ({ onNavigate = navig
           <div className="lg:col-span-5">
             <figure>
               <ResilientImage
-                src={IMAGES.researchLab}
-                alt="Onderzoekers bestuderen biomarkers en diagnostiek in een Nederlands laboratorium"
-                aspectClass="aspect-[16/10]"
-                className="rounded-2xl"
+                src={IMAGES.arts}
+                alt="Dr. Mignon van Gent"
+                aspectClass="aspect-[4/5]"
+                className="rounded-[2rem]"
               />
-              <figcaption className="mt-3 font-serif-display italic text-xs text-[#5E454C]">
-                Sfeerimpressie laboratoriumonderzoek naar vroege opsporing (geen specifiek onderzoek
-                geclaimd).
+              <figcaption className="mt-4 text-sm text-[#4A2A33]">
+                <blockquote className="mb-4 border-l-4 border-[#670626] pl-4 font-serif-display text-lg italic leading-snug text-[#3E0110]">
+                  “Het is van levensbelang om het in een vroeg stadium te ontdekken zodat we meer kans
+                  maken eierstokkanker te genezen.”
+                </blockquote>
+                <span className="font-semibold text-[#3E0110]">dr. Mignon van Gent</span>
+                <span className="block text-xs text-[#5E454C]">Fotograaf: Laura Ponchel</span>
               </figcaption>
             </figure>
           </div>
@@ -53,7 +60,7 @@ export const OnderzoekPage: React.FC<OnderzoekPageProps> = ({ onNavigate = navig
           <div className="max-w-2xl mb-12">
             <p className="text-sm font-semibold text-[#8E1432] mb-2">Aandachtsgebieden</p>
             <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] mb-3">
-              Onderzoeksthema’s waarop Stichting EERDER zich richt
+              Onderzoeksthema’s waarop Stichting Eerder zich richt
             </h2>
             <p className="text-base text-[#5E454C] leading-relaxed">
               Wij richten onze fondsenwerving op wetenschappelijk onderzoek binnen vier samenhangende
@@ -84,26 +91,15 @@ export const OnderzoekPage: React.FC<OnderzoekPageProps> = ({ onNavigate = navig
       <section className="bg-[#F5EEF0] py-16 sm:py-20">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
           <div className="max-w-3xl mb-10">
-            <p className="text-sm font-semibold text-[#8E1432] mb-2">Transparant projectregister</p>
+            <p className="text-sm font-semibold text-[#8E1432] mb-2">Onderzoek</p>
             <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] mb-4">
               Welk onderzoek steunen wij?
             </h2>
-            <div className="rounded-2xl border border-[#8E1432]/30 bg-white p-6 sm:p-7">
-              <h3 className="text-lg font-semibold text-[#3E0110] mb-1.5">
-                Onderzoeksprojecten in voorbereiding
-              </h3>
-              <p className="text-sm sm:text-base leading-relaxed text-[#5E454C]">
-                Stichting EERDER publiceert geen verzonnen studies of onbewezen beloftes. Zodra een
-                concreet onderzoeksproject zorgvuldig is geselecteerd en beoordeeld, worden alle
-                onderstaande gegevens hier openbaar ingevuld en bijgehouden.
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-6">
-            {RESEARCH_PROJECTS.map((project) => (
-              <ResearchProjectCard key={project.id} project={project} />
-            ))}
+            <p className="text-base sm:text-lg leading-relaxed text-[#4A2A33]">
+              Het bestuur is op dit moment in gesprek met medisch deskundigen om te bepalen welk
+              onderzoek we gaan steunen. Zodra dat bekend is, lees je hier welk onderzoek het is, wie
+              het uitvoert, hoeveel geld ervoor nodig is en hoe het ervoor staat.
+            </p>
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#5B0117]/12 bg-white p-6 sm:p-8">
@@ -130,7 +126,6 @@ export const OnderzoekPage: React.FC<OnderzoekPageProps> = ({ onNavigate = navig
                 className="inline-flex items-center gap-2 rounded-full bg-[#5B0117] px-5 py-2.5 text-sm font-semibold text-[#FAF8F7] hover:bg-[#730621] min-h-[44px]"
               >
                 <span>Steun het onderzoek</span>
-                <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>

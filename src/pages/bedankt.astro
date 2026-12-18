@@ -1,8 +1,10 @@
 ---
 import Basis from '../layouts/Basis.astro';
 import { DoneerPage } from '../views/DoneerPage';
+import DeelKaart from '../components/astro/DeelKaart.astro';
 ---
 
 <Basis page="bedankt" title="Bedankt">
   <DoneerPage client:load mode="bedankt" />
+  <DeelKaart />
 </Basis>

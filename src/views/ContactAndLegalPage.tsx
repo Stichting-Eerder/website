@@ -24,7 +24,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
-      setError('Vul alstublieft uw naam in.');
+      setError('Vul je naam in.');
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -32,7 +32,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
       return;
     }
     if (!message.trim()) {
-      setError('Vul alstublieft een kort bericht in.');
+      setError('Vul een kort bericht in.');
       return;
     }
     setError('');
@@ -58,11 +58,11 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
         <div className="mx-auto max-w-[820px] px-4 sm:px-8 space-y-6">
           <p className="text-sm font-semibold text-[#8E1432]">Juridisch &amp; AVG</p>
           <h1 className="font-serif-display text-4xl font-medium text-[#3E0110]">
-            Privacyverklaring Stichting EERDER
+            Privacyverklaring Stichting Eerder
           </h1>
           <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-8 space-y-5 text-sm sm:text-base leading-relaxed text-[#4A2A33]">
             <p>
-              Stichting EERDER respecteert de privacy van alle bezoekers, donateurs, actievoerders
+              Stichting Eerder respecteert de privacy van alle bezoekers, donateurs, actievoerders
               en samenwerkingspartners en verwerkt persoonsgegevens zorgvuldig volgens de Algemene
               Verordening Gegevensbescherming (AVG).
             </p>
@@ -70,11 +70,10 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
               Welke gegevens verwerken wij?
             </h2>
             <p>
-              Alleen gegevens die u zelf invult via een contact-, actie- of donatieformulier of
-              waarvoor u expliciet toestemming geeft (zoals bij inschrijving voor de nieuwsbrief).
+              Alleen de gegevens die je zelf invult in het contactformulier: je naam, je e-mailadres en je bericht. We gebruiken die alleen om je bericht te beantwoorden.
             </p>
             <h2 className="font-serif-display text-xl font-medium text-[#3E0110]">
-              Contactgegevens functionaris gegevensbescherming / bestuur
+              Vragen over privacy
             </h2>
             <p className="font-mono-tabular text-xs bg-[#F5EEF0] p-4 rounded-xl border border-[#5B0117]/10">
               {SITE_META.foundationName} · {SITE_META.kvkPlaceholder} · {SITE_META.emailPlaceholder}
@@ -84,7 +83,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
               onClick={() => onNavigate('contact')}
               className="text-sm font-semibold text-[#5B0117] underline underline-offset-4"
             >
-              Vragen over uw privacy? Neem contact op
+              Vragen over je privacy? Neem contact op
             </button>
           </div>
         </div>
@@ -98,7 +97,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
         <div className="mx-auto max-w-[820px] px-4 sm:px-8 space-y-6">
           <p className="text-sm font-semibold text-[#8E1432]">Transparantie</p>
           <h1 className="font-serif-display text-4xl font-medium text-[#3E0110]">
-            Cookiebeleid Stichting EERDER
+            Cookiebeleid Stichting Eerder
           </h1>
           <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-8 space-y-5 text-sm sm:text-base leading-relaxed text-[#4A2A33]">
             <p>
@@ -118,7 +117,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
 
   return (
     <div className="bg-[#FAF8F7]">
-      <section className="bg-[#F5EEF0] border-b border-[#5B0117]/10 py-16 sm:py-20">
+      <section className="kop-levendig border-b border-[#5B0117]/10 py-16 sm:py-20">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
           <p className="text-sm font-semibold text-[#8E1432] mb-3">Contact</p>
           <h1 className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] max-w-3xl text-balance leading-[1.08]">
@@ -136,20 +135,12 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-7 space-y-4">
               <h2 className="font-serif-display text-2xl font-medium text-[#3E0110]">
-                Gegevens Stichting EERDER
+                Gegevens Stichting Eerder
               </h2>
               <dl className="divide-y divide-[#5B0117]/10 text-sm">
                 <div className="py-3">
                   <dt className="text-xs text-[#5E454C]">E-mailadres</dt>
                   <dd className="font-medium text-[#3E0110] mt-0.5">{SITE_META.emailPlaceholder}</dd>
-                </div>
-                <div className="py-3">
-                  <dt className="text-xs text-[#5E454C]">Telefoon</dt>
-                  <dd className="font-medium text-[#3E0110] mt-0.5">{SITE_META.phonePlaceholder}</dd>
-                </div>
-                <div className="py-3">
-                  <dt className="text-xs text-[#5E454C]">Vestigingsadres</dt>
-                  <dd className="font-medium text-[#3E0110] mt-0.5">{SITE_META.addressPlaceholder}</dd>
                 </div>
                 <div className="py-3">
                   <dt className="text-xs text-[#5E454C]">KvK &amp; ANBI</dt>
@@ -170,8 +161,8 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
               <div className="rounded-xl bg-[#F5E9EC] border border-[#8E1432]/25 p-6 text-sm text-[#3E0110]">
                 <p className="font-semibold mb-1">Bericht verstuurd</p>
                 <p className="text-[#4A2A33] mb-4">
-                  Bedankt {name}. We hebben uw bericht over “{topic}” ontvangen en nemen zo snel
-                  mogelijk contact met u op.
+                  Bedankt {name}. We hebben je bericht over “{topic}” ontvangen en nemen zo snel
+                  mogelijk contact met je op.
                 </p>
                 <button
                   type="button"
@@ -230,10 +221,11 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
                     <input
                       id="contact-name"
                       name="naam"
+                      maxLength={100}
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Uw naam"
+                      placeholder="Je naam"
                       className="w-full rounded-xl border border-[#5B0117]/20 px-3.5 py-2.5 text-sm min-h-[44px]"
                     />
                   </div>
@@ -244,6 +236,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
                     <input
                       id="contact-email"
                       name="email"
+                      maxLength={200}
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -259,6 +252,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
                   <textarea
                     id="contact-msg"
                     name="bericht"
+                    maxLength={5000}
                     rows={5}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}

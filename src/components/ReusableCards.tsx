@@ -1,18 +1,8 @@
-import { verstuurFormulier } from '../lib/formulier';
 import React, { useState } from 'react';
-import {
-  ArrowRight,
-  Check,
-  ChevronDown,
-  Copy,
-  ImageIcon,
-  Mail,
-  Share2,
-} from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import {
   type ActionCampaign,
   type FaqItem,
-  type NewsItem,
   type PageRoute,
   type ResearchProjectSlot,
   SITE_META,
@@ -52,7 +42,6 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
       )}
       {errored && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 text-center text-[#5E454C]">
-          <ImageIcon className="h-7 w-7 opacity-50" />
           <span className="text-sm font-medium">{fallbackLabel || alt}</span>
         </div>
       )}
@@ -92,7 +81,6 @@ export const ActionCampaignCard: React.FC<ActionCampaignCardProps> = ({ campaign
             className="inline-flex w-full items-center justify-between gap-2 rounded-xl border border-[#5B0117]/20 bg-[#F5EEF0] px-4 py-3 text-sm font-semibold text-[#3E0110] transition-colors hover:bg-[#5B0117] hover:text-[#FAF8F7] min-h-[44px]"
           >
             <span className="truncate">{campaign.ctaLabel}</span>
-            <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
         </div>
       </div>
@@ -173,37 +161,7 @@ export const TeamMemberCard: React.FC<TeamMemberCardProps> = ({ member }) => {
   );
 };
 
-/* === Reusable News Article Card === */
-interface NewsArticleCardProps {
-  item: NewsItem;
-  onReadMore: (item: NewsItem) => void;
-}
-
-export const NewsArticleCard: React.FC<NewsArticleCardProps> = ({ item, onReadMore }) => {
-  return (
-    <article className="flex flex-col rounded-2xl border border-[#5B0117]/12 bg-white p-6">
-      <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium text-[#5E454C]">
-        <span className="text-[#8E1432]">{item.category}</span>
-        <span aria-hidden="true">·</span>
-        <span>{item.dateLabel}</span>
-      </div>
-      <h3 className="font-serif-display text-xl font-medium text-[#3E0110] mb-3 leading-snug">
-        {item.title}
-      </h3>
-      <p className="text-sm leading-relaxed text-[#5E454C] mb-5">{item.excerpt}</p>
-      <button
-        type="button"
-        onClick={() => onReadMore(item)}
-        className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[#5B0117] hover:text-[#8E1432] self-start py-1"
-      >
-        <span>Lees bericht</span>
-        <ArrowRight className="h-4 w-4" />
-      </button>
-    </article>
-  );
-};
-
-/* === Honest Action & Donation Tracker === */
+/* === Donatieteller voor acties === */
 interface ActionDonationTrackerProps {
   onDonateClick: () => void;
 }
@@ -304,7 +262,7 @@ interface ShareBarProps {
 }
 
 export const ShareBar: React.FC<ShareBarProps> = ({
-  title = 'Stichting EERDER — Sommige dingen wil je EERDER weten',
+  title = 'Stichting Eerder — Sommige dingen wil je EERDER weten',
   description = 'Steun wetenschappelijk onderzoek naar eerdere ontdekking van eierstokkanker.',
 }) => {
   const [copied, setCopied] = useState(false);
@@ -342,7 +300,6 @@ export const ShareBar: React.FC<ShareBarProps> = ({
         onClick={handleNativeShare}
         className="inline-flex items-center gap-2 rounded-lg border border-[#5B0117]/15 bg-white px-3.5 py-2 text-xs font-semibold text-[#3E0110] hover:bg-[#F5EEF0] min-h-[40px]"
       >
-        <Share2 className="h-3.5 w-3.5" />
         <span>Deel pagina</span>
       </button>
       <a
@@ -365,7 +322,6 @@ export const ShareBar: React.FC<ShareBarProps> = ({
         href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodedText}%0A%0A${encodedUrl}`}
         className="inline-flex items-center gap-1.5 rounded-lg border border-[#5B0117]/15 bg-white px-3.5 py-2 text-xs font-medium text-[#3E0110] hover:bg-[#F5EEF0] min-h-[40px]"
       >
-        <Mail className="h-3.5 w-3.5" />
         <span>E-mail</span>
       </a>
       <button
@@ -373,164 +329,8 @@ export const ShareBar: React.FC<ShareBarProps> = ({
         onClick={handleCopy}
         className="inline-flex items-center gap-1.5 rounded-lg border border-[#5B0117]/15 bg-white px-3.5 py-2 text-xs font-medium text-[#3E0110] hover:bg-[#F5EEF0] min-h-[40px]"
       >
-        {copied ? <Check className="h-3.5 w-3.5 text-[#8E1432]" /> : <Copy className="h-3.5 w-3.5" />}
         <span>{copied ? 'Link gekopieerd' : 'Kopieer link'}</span>
       </button>
     </div>
-  );
-};
-
-/* === Newsletter Signup with Explicit Consent === */
-interface NewsletterSignupProps {
-  compact?: boolean;
-  onOpenPrivacy?: (page: PageRoute) => void;
-}
-
-export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
-  compact = false,
-  onOpenPrivacy,
-}) => {
-  const [email, setEmail] = useState('');
-  const [name, setName] = useState('');
-  const [consent, setConsent] = useState(false);
-  const [error, setError] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-  const [botField, setBotField] = useState('');
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('Vul een geldig e-mailadres in.');
-      return;
-    }
-    if (!consent) {
-      setError('Geef expliciet toestemming om berichten van Stichting EERDER te mogen ontvangen.');
-      return;
-    }
-    setError('');
-    const ok = await verstuurFormulier('nieuwsbrief', {
-      naam: name,
-      email,
-      toestemming: 'ja',
-      'bot-field': botField,
-    });
-    if (ok) {
-      setSubmitted(true);
-    } else {
-      setError('Het aanmelden is niet gelukt. Probeer het later opnieuw.');
-    }
-  };
-
-  if (submitted) {
-    return (
-      <div className="rounded-xl border border-[#8E1432]/30 bg-[#F5E9EC] p-5 text-sm text-[#3E0110]">
-        <p className="font-semibold mb-1">Aanmelding ontvangen</p>
-        <p className="text-[#4A2A33] leading-relaxed">
-          Bedankt{name ? `, ${name}` : ''}. We hebben uw aanmelding voor de nieuwsbrief ({email})
-          ontvangen. {SITE_META.foundationName} stuurt alleen berichten als er echt iets te delen valt.
-        </p>
-        <button
-          type="button"
-          onClick={() => {
-            setSubmitted(false);
-            setEmail('');
-            setName('');
-            setConsent(false);
-          }}
-          className="mt-3 text-xs font-semibold underline underline-offset-4 text-[#5B0117]"
-        >
-          Nog een adres invoeren
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <form
-      name="nieuwsbrief"
-      method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
-      onSubmit={handleSubmit}
-      noValidate
-      className="space-y-3"
-    >
-      <input type="hidden" name="form-name" value="nieuwsbrief" />
-      <p hidden>
-        <label>
-          Niet invullen:{' '}
-          <input name="bot-field" value={botField} onChange={(e) => setBotField(e.target.value)} />
-        </label>
-      </p>
-      {!compact && (
-        <div>
-          <label htmlFor="nl-name" className="block text-xs font-medium text-[#5E454C] mb-1">
-            Naam (optioneel)
-          </label>
-          <input
-            id="nl-name"
-            name="naam"
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Voornaam of organisatie"
-            className="w-full rounded-xl border border-[#5B0117]/20 bg-white px-3.5 py-2.5 text-sm text-[#3E0110] min-h-[44px]"
-          />
-        </div>
-      )}
-      <div>
-        <label htmlFor={compact ? 'nl-email-footer' : 'nl-email'} className="sr-only">
-          E-mailadres voor nieuwsbrief
-        </label>
-        <div className="flex flex-col sm:flex-row gap-2">
-          <input
-            id={compact ? 'nl-email-footer' : 'nl-email'}
-            name="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Uw e-mailadres"
-            className="flex-1 rounded-xl border border-[#5B0117]/20 bg-white px-3.5 py-2.5 text-sm text-[#3E0110] min-h-[44px]"
-            required
-          />
-          <button
-            type="submit"
-            className="rounded-xl bg-[#8E1432] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#730621] transition-colors min-h-[44px] whitespace-nowrap"
-          >
-            Inschrijven
-          </button>
-        </div>
-      </div>
-
-      <label className="flex items-start gap-2.5 text-xs leading-relaxed cursor-pointer">
-        <input
-          type="checkbox"
-          name="toestemming"
-          value="ja"
-          checked={consent}
-          onChange={(e) => setConsent(e.target.checked)}
-          className="mt-0.5 h-4 w-4 rounded border-[#5B0117]/30 accent-[#8E1432]"
-        />
-        <span className={compact ? 'text-[#F2DEE2]' : 'text-[#5E454C]'}>
-          Ja, ik geef expliciet toestemming om nieuwsbrieven en updates over acties en onderzoek van
-          Stichting EERDER te ontvangen.{' '}
-          {onOpenPrivacy && (
-            <button
-              type="button"
-              onClick={() => onOpenPrivacy('privacy')}
-              className="underline underline-offset-2 font-medium"
-            >
-              Privacyverklaring
-            </button>
-          )}
-        </span>
-      </label>
-
-      {error && (
-        <p role="alert" className="text-xs font-medium text-red-700 bg-red-50 rounded-lg px-3 py-2 border border-red-200">
-          {error}
-        </p>
-      )}
-    </form>
   );
 };

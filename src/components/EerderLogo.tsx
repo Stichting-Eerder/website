@@ -16,7 +16,7 @@ export const EerderLogo: React.FC<EerderLogoProps> = ({ variant = 'dark', classN
       >
         <img
           src={IMAGES.logo}
-          alt="Stichting EERDER — Voor eerdere opsporing van eierstokkanker."
+          alt="Stichting Eerder — Voor eerdere opsporing van eierstokkanker."
           className="h-11 sm:h-12 w-auto object-contain block"
         />
       </span>
@@ -26,9 +26,9 @@ export const EerderLogo: React.FC<EerderLogoProps> = ({ variant = 'dark', classN
   return (
     <span className={`inline-flex items-center select-none ${className}`}>
       <img
-        src={IMAGES.logo}
-        alt="Stichting EERDER — Voor eerdere opsporing van eierstokkanker."
-        className="h-11 sm:h-[54px] w-auto object-contain block"
+        src="/images/logo-voorpagina.png"
+        alt="Stichting Eerder — Voor eerdere opsporing van eierstokkanker."
+        className="h-[38px] sm:h-[48px] w-auto object-contain block"
       />
     </span>
   );

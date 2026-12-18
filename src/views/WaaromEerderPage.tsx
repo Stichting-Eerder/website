@@ -1,7 +1,8 @@
 import { navigate } from '../lib/navigate';
 import React from 'react';
-import { ArrowRight, ExternalLink } from 'lucide-react';
 import {
+  ALGEMEEN_NUT,
+  DOELEN,
   IMAGES,
   MEDICAL_SOURCES,
   type PageRoute,
@@ -24,7 +25,7 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
   return (
     <div className="bg-[#FAF8F7]">
       {/* Page Header */}
-      <section className="bg-[#F5EEF0] border-b border-[#5B0117]/10 py-16 sm:py-24">
+      <section className="kop-levendig border-b border-[#5B0117]/10 py-16 sm:py-24">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
           <p className="text-sm font-semibold text-[#8E1432] mb-3">Waarom EERDER?</p>
           <h1 className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] max-w-3xl text-balance leading-[1.08]">
@@ -35,6 +36,25 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
             waarom dat gebeurt, maakt direct duidelijk waarom onderzoek naar vroegere opsporing van
             levensbelang is.
           </p>
+        </div>
+      </section>
+
+      {/* Doelstelling en algemeen nut (ANBI) */}
+      <section className="py-16 sm:py-20 border-b border-[#5B0117]/10" aria-labelledby="doelstelling-kop">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
+          <p className="text-sm font-semibold text-[#8E1432] mb-2">Doelstelling en algemeen nut</p>
+          <h2 id="doelstelling-kop" className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] mb-10 max-w-3xl text-balance">
+            Waar Stichting Eerder voor staat
+          </h2>
+          <ol className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {DOELEN.map((doel, i) => (
+              <li key={i} className="rounded-2xl border border-[#5B0117]/12 bg-white p-7">
+                <p className="font-mono-tabular text-sm font-semibold text-[#8E1432] mb-3">Doel {i + 1}</p>
+                <p className="text-base sm:text-lg leading-relaxed text-[#3E0110]">{doel}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-10 max-w-3xl text-base sm:text-lg leading-relaxed text-[#4A2A33]">{ALGEMEEN_NUT}</p>
         </div>
       </section>
 
@@ -76,14 +96,12 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
           <div className="lg:col-span-5">
             <figure>
               <ResilientImage
-                src={IMAGES.supportConversation}
-                alt="Twee vrouwen voeren een aandachtig gesprek aan tafel"
-                className="rounded-2xl"
+                src={IMAGES.madelijneZiekenhuis}
+                alt="Madelijne Kool in een ziekenhuisbed, lachend in gesprek met twee zorgverleners"
+                aspectClass="aspect-[4/3]"
+                className="rounded-[2rem]"
               />
-              <figcaption className="mt-3 font-serif-display italic text-sm text-[#5E454C]">
-                Het herkennen van terugkerende buikklachten begint met betrouwbare informatie en een
-                open gesprek met de huisarts.
-              </figcaption>
+              <figcaption className="mt-3 text-sm text-[#5E454C]">Madelijne Kool in het ziekenhuis.</figcaption>
             </figure>
           </div>
         </div>
@@ -123,7 +141,7 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
               <p className="text-base leading-relaxed text-[#4A2A33] mb-4">
                 Houden bovenstaande klachten — of een combinatie daarvan —{' '}
                 <strong>langer dan 2 tot 3 weken</strong> aan en gaan ze niet vanzelf over? Neem
-                dan contact op met uw huisarts. Bij onverwacht vaginaal bloedverlies (na de
+                dan contact op met je huisarts. Bij onverwacht vaginaal bloedverlies (na de
                 overgang of tussentijds) wordt geadviseerd direct contact op te nemen.
               </p>
               <div className="border-t border-[#5B0117]/10 pt-3.5 space-y-2 text-xs leading-relaxed text-[#5E454C]">
@@ -269,8 +287,7 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
               onClick={() => onNavigate('onderzoek')}
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#5B0117] hover:text-[#8E1432]"
             >
-              <span>Bekijk de onderzoeksthema’s van Stichting EERDER</span>
-              <ArrowRight className="h-4 w-4" />
+              <span>Bekijk de onderzoeksthema’s van Stichting Eerder</span>
             </button>
           </div>
         </div>
@@ -283,7 +300,7 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
             Betrouwbare medische bronnen en organisaties
           </h2>
           <p className="text-sm text-[#5E454C] mb-8 max-w-2xl">
-            Stichting EERDER baseert zich uitsluitend op controleerbare informatie van erkende
+            Stichting Eerder baseert zich uitsluitend op controleerbare informatie van erkende
             Nederlandse medische en patiëntenorganisaties.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -301,7 +318,6 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
                 </div>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#8E1432]">
                   <span>Bezoek website</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
                 </span>
               </a>
             ))}

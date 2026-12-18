@@ -9,17 +9,26 @@ const bestuur = team.items.filter((lid) => lid.group === 'Bestuur');
 const gegevens = [
   { label: 'Statutaire naam', waarde: stichting.statutaireNaam },
   { label: 'Statutaire zetel', waarde: stichting.zetel },
+  { label: 'ANBI-status', waarde: stichting.anbiStatus },
   { label: 'RSIN / fiscaal nummer', waarde: stichting.rsin },
   { label: 'KvK-nummer', waarde: stichting.kvk },
-  { label: 'Correspondentieadres', waarde: stichting.adres },
   { label: 'E-mail', waarde: stichting.email },
-  { label: 'Telefoon', waarde: stichting.telefoon },
-  { label: 'Bankrekening (IBAN)', waarde: stichting.iban },
+  ...(stichting.iban && !stichting.iban.startsWith('[') ? [{ label: 'Bankrekening (IBAN)', waarde: stichting.iban }] : []),
 ];
 
 const blokken = [
   { titel: 'Doelstelling', tekst: stichting.doelstelling },
-  { titel: 'Hoofdlijnen van het beleidsplan', tekst: stichting.beleidsplanSamenvatting, link: stichting.beleidsplan },
+  { titel: 'Algemeen nut', tekst: stichting.algemeenNut },
+  {
+    titel: 'Werkzaamheden en planning',
+    tekst: [
+      stichting.planningIntro,
+      ...stichting.planningDoelen.map((d) => `- ${d}`),
+      stichting.planningSlot,
+      stichting.planningOnderzoek,
+    ].join('\n'),
+  },
+  { titel: 'Hoofdlijnen van het beleidsplan', tekst: stichting.beleidsplanSamenvatting, link: stichting.beleidsplan, linkTekst: 'Lees het volledige beleidsplan (PDF)' },
   { titel: 'Beloningsbeleid', tekst: stichting.beloningsbeleid },
   { titel: 'Verslag van de activiteiten', tekst: stichting.activiteitenverslag },
   { titel: 'Financiële verantwoording', tekst: stichting.financieleVerantwoording, link: stichting.jaarverslag },
@@ -30,14 +39,14 @@ const isLink = (s?: string) => !!s && /^(https?:)?\//.test(s);
 
 <Basis page="anbi" title="ANBI-gegevens">
   <div class="bg-[#FAF8F7]">
-    <section class="bg-[#F5EEF0] border-b border-[#5B0117]/10 py-14 sm:py-20">
+    <section class="kop-levendig border-b border-[#5B0117]/10 py-14 sm:py-20">
       <div class="mx-auto max-w-[1180px] px-4 sm:px-8">
         <p class="text-sm font-semibold text-[#8E1432] mb-3">Transparantie</p>
         <h1 class="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] max-w-3xl text-balance leading-[1.08]">
           ANBI-gegevens
         </h1>
         <p class="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#4A2A33]">
-          Stichting EERDER wil open zijn over wie we zijn en wat we met giften doen. Hier staan de
+          Stichting Eerder wil open zijn over wie we zijn en wat we met giften doen. Hier staan de
           gegevens die een Algemeen Nut Beogende Instelling (ANBI) openbaar maakt.
         </p>
       </div>
@@ -75,7 +84,7 @@ const isLink = (s?: string) => !!s && /^(https?:)?\//.test(s);
             <p class="text-base leading-relaxed text-[#4A2A33] whitespace-pre-line">{b.tekst}</p>
             {b.link && (
               isLink(b.link)
-                ? <a href={b.link} class="mt-3 inline-block text-sm font-semibold text-[#5B0117] underline underline-offset-4">Download het document</a>
+                ? <a href={b.link} class="mt-5 inline-block rounded-full border-2 border-[#5B0117] px-6 py-3 text-sm font-semibold text-[#5B0117] transition hover:bg-[#5B0117] hover:text-white">{b.linkTekst ?? 'Download het document'}</a>
                 : <p class="mt-2 text-sm text-[#5E454C]">{b.link}</p>
             )}
           </div>

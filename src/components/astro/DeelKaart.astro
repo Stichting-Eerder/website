@@ -1,0 +1,40 @@
+---
+// Deelkaart: één kant-en-klare tekst met link die bezoekers kunnen kopiëren en doorsturen.
+const tekst =
+  'Eerder redt levens. Stichting Eerder zet zich in voor onderzoek om eierstokkanker eerder op te sporen. Help je mee?';
+---
+
+<section class="bg-[#FAF8F7] py-16 sm:py-20" aria-labelledby="deel-kop">
+  <div class="mx-auto max-w-[760px] px-6 sm:px-8">
+    <div class="rounded-[2rem] border border-[#5B0117]/15 bg-white p-8 text-center shadow-[0_20px_50px_-30px_rgba(91,1,23,0.35)] sm:p-12">
+      <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]">Deel het verhaal</p>
+      <h2 id="deel-kop" class="mt-5 font-serif-display text-3xl font-medium text-[#3E0110] sm:text-4xl">Eerder redt levens</h2>
+      <p class="mx-auto mt-5 max-w-[520px] text-base leading-relaxed text-[#4A2A33] sm:text-lg" data-deeltekst>{tekst}</p>
+      <button
+        type="button"
+        data-kopieer
+        class="mt-8 inline-block rounded-full bg-[#5B0117] px-8 py-4 text-base font-semibold text-white transition hover:bg-[#3E0110] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B0117]"
+      >
+        Kopieer tekst en link
+      </button>
+      <p class="mt-4 min-h-[1.5rem] text-sm text-[#5E454C]" data-melding aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-kopieer]').forEach((knop) => {
+    knop.addEventListener('click', async () => {
+      const kaart = knop.closest('section');
+      const tekst = kaart?.querySelector('[data-deeltekst]')?.textContent?.trim() ?? '';
+      const melding = kaart?.querySelector('[data-melding]');
+      const volledig = `${tekst} ${window.location.origin}/`;
+      try {
+        await navigator.clipboard.writeText(volledig);
+        if (melding) melding.textContent = 'Gekopieerd. Plak het in een bericht aan wie je wilt.';
+      } catch {
+        if (melding) melding.textContent = volledig;
+      }
+    });
+  });
+</script>
