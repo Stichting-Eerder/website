@@ -262,7 +262,7 @@ interface ShareBarProps {
 }
 
 export const ShareBar: React.FC<ShareBarProps> = ({
-  title = 'Stichting EERDER — Sommige dingen wil je EERDER weten',
+  title = 'Stichting Eerder — Sommige dingen wil je EERDER weten',
   description = 'Steun wetenschappelijk onderzoek naar eerdere ontdekking van eierstokkanker.',
 }) => {
   const [copied, setCopied] = useState(false);

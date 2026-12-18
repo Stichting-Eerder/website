@@ -13,7 +13,7 @@ const gegevens = [
   { label: 'RSIN / fiscaal nummer', waarde: stichting.rsin },
   { label: 'KvK-nummer', waarde: stichting.kvk },
   { label: 'E-mail', waarde: stichting.email },
-  { label: 'Bankrekening (IBAN)', waarde: stichting.iban },
+  ...(stichting.iban && !stichting.iban.startsWith('[') ? [{ label: 'Bankrekening (IBAN)', waarde: stichting.iban }] : []),
 ];
 
 const blokken = [
@@ -46,7 +46,7 @@ const isLink = (s?: string) => !!s && /^(https?:)?\//.test(s);
           ANBI-gegevens
         </h1>
         <p class="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#4A2A33]">
-          Stichting EERDER wil open zijn over wie we zijn en wat we met giften doen. Hier staan de
+          Stichting Eerder wil open zijn over wie we zijn en wat we met giften doen. Hier staan de
           gegevens die een Algemeen Nut Beogende Instelling (ANBI) openbaar maakt.
         </p>
       </div>

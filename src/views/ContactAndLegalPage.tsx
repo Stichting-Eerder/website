@@ -58,11 +58,11 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
         <div className="mx-auto max-w-[820px] px-4 sm:px-8 space-y-6">
           <p className="text-sm font-semibold text-[#8E1432]">Juridisch &amp; AVG</p>
           <h1 className="font-serif-display text-4xl font-medium text-[#3E0110]">
-            Privacyverklaring Stichting EERDER
+            Privacyverklaring Stichting Eerder
           </h1>
           <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-8 space-y-5 text-sm sm:text-base leading-relaxed text-[#4A2A33]">
             <p>
-              Stichting EERDER respecteert de privacy van alle bezoekers, donateurs, actievoerders
+              Stichting Eerder respecteert de privacy van alle bezoekers, donateurs, actievoerders
               en samenwerkingspartners en verwerkt persoonsgegevens zorgvuldig volgens de Algemene
               Verordening Gegevensbescherming (AVG).
             </p>
@@ -70,11 +70,10 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
               Welke gegevens verwerken wij?
             </h2>
             <p>
-              Alleen gegevens die je zelf invult via een contact-, actie- of donatieformulier of
-              waarvoor je expliciet toestemming geeft.
+              Alleen de gegevens die je zelf invult in het contactformulier: je naam, je e-mailadres en je bericht. We gebruiken die alleen om je bericht te beantwoorden.
             </p>
             <h2 className="font-serif-display text-xl font-medium text-[#3E0110]">
-              Contactgegevens functionaris gegevensbescherming / bestuur
+              Vragen over privacy
             </h2>
             <p className="font-mono-tabular text-xs bg-[#F5EEF0] p-4 rounded-xl border border-[#5B0117]/10">
               {SITE_META.foundationName} · {SITE_META.kvkPlaceholder} · {SITE_META.emailPlaceholder}
@@ -98,7 +97,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
         <div className="mx-auto max-w-[820px] px-4 sm:px-8 space-y-6">
           <p className="text-sm font-semibold text-[#8E1432]">Transparantie</p>
           <h1 className="font-serif-display text-4xl font-medium text-[#3E0110]">
-            Cookiebeleid Stichting EERDER
+            Cookiebeleid Stichting Eerder
           </h1>
           <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-8 space-y-5 text-sm sm:text-base leading-relaxed text-[#4A2A33]">
             <p>
@@ -136,7 +135,7 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-7 space-y-4">
               <h2 className="font-serif-display text-2xl font-medium text-[#3E0110]">
-                Gegevens Stichting EERDER
+                Gegevens Stichting Eerder
               </h2>
               <dl className="divide-y divide-[#5B0117]/10 text-sm">
                 <div className="py-3">

@@ -22,7 +22,7 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate = navigate 
             Achter EERDER staan mensen die iets willen veranderen.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#4A2A33]">
-            Stichting EERDER is opgericht door Madelijne Kool, cabaretier en moeder van 4 dochters. In
+            Stichting Eerder is opgericht door Madelijne Kool, cabaretier en moeder van 4 dochters. In
             de zomer van 2026 kreeg ze totaal onverwacht de diagnose uitgezaaide eierstokkanker. Haar
             overlevingsverwachting is laag, doordat de diagnose zo laat kwam. Voor haar komt eerdere
             opsporing te laat, maar niet voor haar dochters, voor jou en alle zussen, vriendinnen en
@@ -31,14 +31,14 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate = navigate 
         </div>
       </section>
 
-      {/* Ons ontstaan: van Het Ei van Kool naar Stichting EERDER */}
+      {/* Ons ontstaan: van Het Ei van Kool naar Stichting Eerder */}
       <section className="py-16 sm:py-20 border-b border-[#5B0117]/10">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-[#5B0117]/12 bg-white shadow-sm">
               <img
                 src={IMAGES.founderStory}
-                alt="Het persoonlijke verhaal achter Stichting EERDER: portret van de oprichter vóór en tijdens de behandeling"
+                alt="Het persoonlijke verhaal achter Stichting Eerder: portret van de oprichter vóór en tijdens de behandeling"
                 className="block w-full h-auto object-cover"
               />
             </div>
@@ -47,7 +47,7 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate = navigate 
           <div className="lg:col-span-7 space-y-5">
             <p className="text-sm font-semibold text-[#8E1432]">Het persoonlijke verhaal van de oprichter</p>
             <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110]">
-              Madelijne Kool: van “Het Ei van Kool” naar Stichting EERDER
+              Madelijne Kool: van “Het Ei van Kool” naar Stichting Eerder
             </h2>
             <div className="space-y-4 text-base sm:text-lg leading-relaxed text-[#4A2A33]">
               <p className="dropcap">
@@ -67,7 +67,7 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate = navigate 
               </p>
               <blockquote className="rounded-xl border-l-4 border-[#5B0117] bg-[#F5EEF0] px-5 py-4 text-base sm:text-lg text-[#3E0110]">
                 “Ik wil helpen voorkomen dat anderen pas ontdekken wat er aan de hand is als het te
-                laat is. Daarom heb ik Stichting EERDER opgericht: om onderzoek naar eerdere opsporing
+                laat is. Daarom heb ik Stichting Eerder opgericht: om onderzoek naar eerdere opsporing
                 mogelijk te maken. Niet alleen voor mijn vier dochters, maar voor alle dochters,
                 zussen en moeders.”
               </blockquote>
@@ -137,7 +137,7 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate = navigate 
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-2 py-4 text-sm">
               <dt className="font-medium text-[#5E454C]">KvK-nummer</dt>
-              <dd className="font-mono-tabular text-[#3E0110]">{SITE_META.kvkPlaceholder}</dd>
+              <dd className="font-mono-tabular text-[#3E0110]">{SITE_META.kvkPlaceholder.replace(/^KvK /, '')}</dd>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-2 py-4 text-sm">
               <dt className="font-medium text-[#5E454C]">ANBI-status</dt>
@@ -145,7 +145,7 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate = navigate 
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-2 py-4 text-sm">
               <dt className="font-medium text-[#5E454C]">RSIN</dt>
-              <dd className="font-mono-tabular text-[#3E0110]">{SITE_META.rsinPlaceholder}</dd>
+              <dd className="font-mono-tabular text-[#3E0110]">{SITE_META.rsinPlaceholder.replace(/^RSIN /, '')}</dd>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-2 py-4 text-sm">
               <dt className="font-medium text-[#5E454C]">Beleidsplan</dt>

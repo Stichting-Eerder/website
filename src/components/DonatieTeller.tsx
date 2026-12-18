@@ -112,7 +112,7 @@ export const DonatieTeller: React.FC<DonatieTellerProps> = ({
   return (
     <section
       ref={containerRef}
-      aria-label="Donatieteller Stichting EERDER"
+      aria-label="Donatieteller Stichting Eerder"
       className="rounded-2xl border border-[#5B0117]/12 bg-white p-6 sm:p-8"
     >
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#5B0117]/10 pb-6">
@@ -182,7 +182,7 @@ export const DonatieTeller: React.FC<DonatieTellerProps> = ({
           </p>
           <p className="mt-3 text-xs leading-relaxed text-[#5E454C]">
             {isLiveConnected
-              ? 'Personen, teams en bedrijven die momenteel in actie zijn voor Stichting EERDER.'
+              ? 'Personen, teams en bedrijven die momenteel in actie zijn voor Stichting Eerder.'
               : 'Aantal deelnemende actievoerders en bedrijven zodra campagnes van start gaan.'}
           </p>
         </div>

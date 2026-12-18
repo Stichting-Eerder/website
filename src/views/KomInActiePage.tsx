@@ -25,13 +25,13 @@ export const KomInActiePage: React.FC<KomInActiePageProps> = ({
       <section className="kop-levendig border-b border-[#5B0117]/10 py-16 sm:py-24">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
           <p className="text-sm font-semibold text-[#8E1432] mb-3">
-            Kom in actie · In ontwikkeling
+            Kom in actie
           </p>
           <h1 className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] max-w-3xl text-balance leading-[1.08]">
             Samen in beweging voor eerdere ontdekking.
           </h1>
           <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-[#4A2A33]">
-            Stichting EERDER is op dit moment achter de schermen hard bezig met het opzetten van
+            Stichting Eerder is op dit moment achter de schermen hard bezig met het opzetten van
             acties om aandacht te wekken voor eerdere opsporing van eierstokkanker en geld op te
             halen voor wetenschappelijk onderzoek.
           </p>
@@ -87,7 +87,7 @@ export const KomInActiePage: React.FC<KomInActiePageProps> = ({
               </p>
               <p className="text-base leading-relaxed text-[#5E454C]">
                 Heb je zelf al een mooi plan om geld in te zamelen of aandacht te vragen voor
-                Stichting EERDER? Wacht dan niet op onze kalender, maar deel je idee vast met ons.
+                Stichting Eerder? Wacht dan niet tot onze eigen acties klaar zijn, maar deel je idee nu al met ons.
               </p>
             </div>
 
@@ -194,12 +194,12 @@ export const KomInActiePage: React.FC<KomInActiePageProps> = ({
 
             <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-6 space-y-3">
               <p className="text-sm font-semibold text-[#3E0110]">
-                Nu al helpen? Deel het verhaal van Stichting EERDER
+                Nu al helpen? Deel het verhaal van Stichting Eerder
               </p>
               <p className="text-xs leading-relaxed text-[#5E454C]">
                 Aandacht vragen begint bij één gesprek. Deel onze pagina met mensen om je heen.
               </p>
-              <ShareBar title="Kom in actie voor Stichting EERDER" />
+              <ShareBar title="Kom in actie voor Stichting Eerder" />
             </div>
           </div>
         </div>

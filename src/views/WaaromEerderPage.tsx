@@ -287,7 +287,7 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
               onClick={() => onNavigate('onderzoek')}
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#5B0117] hover:text-[#8E1432]"
             >
-              <span>Bekijk de onderzoeksthema’s van Stichting EERDER</span>
+              <span>Bekijk de onderzoeksthema’s van Stichting Eerder</span>
             </button>
           </div>
         </div>
@@ -300,7 +300,7 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
             Betrouwbare medische bronnen en organisaties
           </h2>
           <p className="text-sm text-[#5E454C] mb-8 max-w-2xl">
-            Stichting EERDER baseert zich uitsluitend op controleerbare informatie van erkende
+            Stichting Eerder baseert zich uitsluitend op controleerbare informatie van erkende
             Nederlandse medische en patiëntenorganisaties.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

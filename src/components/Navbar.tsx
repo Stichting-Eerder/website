@@ -27,7 +27,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate = naviga
           type="button"
           onClick={() => handleNav('home')}
           className="shrink-0 text-left focus-visible:outline-2 focus-visible:outline-[#5B0117] focus-visible:outline-offset-4 rounded-md"
-          aria-label="Ga naar Stichting EERDER Home"
+          aria-label="Ga naar Stichting Eerder Home"
         >
           <EerderLogo variant="dark" />
         </button>

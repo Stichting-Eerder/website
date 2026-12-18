@@ -3,10 +3,9 @@ import React from 'react';
 import {
   IMAGES,
   type PageRoute,
-  RESEARCH_PROJECTS,
   RESEARCH_THEMES,
 } from '../data/eerderData';
-import { ResearchProjectCard, ResilientImage } from '../components/ReusableCards';
+import { ResilientImage } from '../components/ReusableCards';
 
 interface OnderzoekPageProps {
   onNavigate?: (page: PageRoute) => void;
@@ -61,7 +60,7 @@ export const OnderzoekPage: React.FC<OnderzoekPageProps> = ({ onNavigate = navig
           <div className="max-w-2xl mb-12">
             <p className="text-sm font-semibold text-[#8E1432] mb-2">Aandachtsgebieden</p>
             <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] mb-3">
-              Onderzoeksthema’s waarop Stichting EERDER zich richt
+              Onderzoeksthema’s waarop Stichting Eerder zich richt
             </h2>
             <p className="text-base text-[#5E454C] leading-relaxed">
               Wij richten onze fondsenwerving op wetenschappelijk onderzoek binnen vier samenhangende
@@ -92,26 +91,15 @@ export const OnderzoekPage: React.FC<OnderzoekPageProps> = ({ onNavigate = navig
       <section className="bg-[#F5EEF0] py-16 sm:py-20">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
           <div className="max-w-3xl mb-10">
-            <p className="text-sm font-semibold text-[#8E1432] mb-2">Transparant projectregister</p>
+            <p className="text-sm font-semibold text-[#8E1432] mb-2">Onderzoek</p>
             <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] mb-4">
               Welk onderzoek steunen wij?
             </h2>
-            <div className="rounded-2xl border border-[#8E1432]/30 bg-white p-6 sm:p-7">
-              <h3 className="text-lg font-semibold text-[#3E0110] mb-1.5">
-                Onderzoeksprojecten in voorbereiding
-              </h3>
-              <p className="text-sm sm:text-base leading-relaxed text-[#5E454C]">
-                Stichting EERDER publiceert geen verzonnen studies of onbewezen beloftes. Zodra een
-                concreet onderzoeksproject zorgvuldig is geselecteerd en beoordeeld, worden alle
-                onderstaande gegevens hier openbaar ingevuld en bijgehouden.
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-6">
-            {RESEARCH_PROJECTS.map((project) => (
-              <ResearchProjectCard key={project.id} project={project} />
-            ))}
+            <p className="text-base sm:text-lg leading-relaxed text-[#4A2A33]">
+              Het bestuur is op dit moment in gesprek met medisch deskundigen om te bepalen welk
+              onderzoek we gaan steunen. Zodra dat bekend is, lees je hier welk onderzoek het is, wie
+              het uitvoert, hoeveel geld ervoor nodig is en hoe het ervoor staat.
+            </p>
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#5B0117]/12 bg-white p-6 sm:p-8">
