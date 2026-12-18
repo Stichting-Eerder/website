@@ -212,76 +212,72 @@ content:
     - name: isPlaceholder
       label: Nog tijdelijke tekst
       type: boolean
-- name: anbi-groep
-  label: ANBI
-  type: group
-  items:
-  - name: anbi
-    label: Teksten ANBI-pagina
-    type: file
-    path: src/content/anbi.json
-    format: json
-    fields:
-    - name: doelstelling
-      label: Doelstelling
-      type: text
-    - name: beleidsplanSamenvatting
-      label: Hoofdlijnen beleidsplan
-      type: text
-    - name: beloningsbeleid
-      label: Beloningsbeleid
-      type: text
-    - name: activiteitenverslag
-      label: Verslag van de activiteiten
-      type: text
-    - name: financieleVerantwoording
-      label: Financiële verantwoording
-      type: text
-  - name: stichting
-    label: Gegevens van de stichting
-    type: file
-    path: src/content/stichting.json
-    format: json
-    fields:
-    - name: naam
-      label: Naam van de stichting (zoals op de site)
-      type: string
-    - name: statutaireNaam
-      label: Statutaire naam
-      type: string
-    - name: email
-      label: E-mailadres
-      type: string
-    - name: zetel
-      label: Statutaire zetel
-      type: string
-    - name: kvk
-      label: KvK-nummer
-      type: string
-    - name: rsin
-      label: RSIN
-      type: string
-    - name: anbiStatus
-      label: ANBI-status (tekst)
-      type: text
-    - name: iban
-      label: IBAN (voor giften)
-      type: string
-    - name: beleidsplan
-      label: Beleidsplan (tekst of link naar document)
-      type: string
-    - name: jaarverslag
-      label: Jaarverslag (tekst of link naar document)
-      type: string
-    - name: korteNaam
-      type: string
-      hidden: true
-    - name: slogan
-      type: string
-      hidden: true
-    - name: betaalkoppelingActief
-      type: boolean
-      hidden: true
-    - name: betaalkoppelingUitleg
-      type: text
-      hidden: true
+- name: anbi
+  label: ANBI-pagina (link onderaan elke pagina)
+  type: file
+  path: src/content/anbi.json
+  format: json
+  fields:
+  - name: doelstelling
+    label: Doelstelling
+    type: text
+  - name: beleidsplanSamenvatting
+    label: Hoofdlijnen beleidsplan
+    type: text
+  - name: beloningsbeleid
+    label: Beloningsbeleid
+    type: text
+  - name: activiteitenverslag
+    label: Verslag van de activiteiten
+    type: text
+  - name: financieleVerantwoording
+    label: Financiële verantwoording
+    type: text
+- name: stichting
+  label: Gegevens van de stichting (e-mail, KvK, IBAN)
+  type: file
+  path: src/content/stichting.json
+  format: json
+  fields:
+  - name: naam
+    label: Naam van de stichting (zoals op de site)
+    type: string
+  - name: statutaireNaam
+    label: Statutaire naam
+    type: string
+  - name: email
+    label: E-mailadres
+    type: string
+  - name: zetel
+    label: Statutaire zetel
+    type: string
+  - name: kvk
+    label: KvK-nummer
+    type: string
+  - name: rsin
+    label: RSIN
+    type: string
+  - name: anbiStatus
+    label: ANBI-status (tekst)
+    type: text
+  - name: iban
+    label: IBAN (voor giften)
+    type: string
+  - name: beleidsplan
+    label: Beleidsplan (tekst of link naar document)
+    type: string
+  - name: jaarverslag
+    label: Jaarverslag (tekst of link naar document)
+    type: string
+  - name: korteNaam
+    type: string
+    hidden: true
+  - name: slogan
+    type: string
+    hidden: true
+  - name: betaalkoppelingActief
+    type: boolean
+    hidden: true
+  - name: betaalkoppelingUitleg
+    type: text
+    hidden: true
