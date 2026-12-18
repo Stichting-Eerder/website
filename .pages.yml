@@ -1,132 +1,287 @@
 # Instellingen voor Pages CMS (app.pagescms.org).
-# Hier staat welke inhoud Nijn kan aanpassen. Layout, kleuren en navigatie staan hier bewust niet in.
+# Hier staat welke inhoud Nijn kan aanpassen, ingedeeld zoals het menu van de site.
+# Layout, kleuren en navigatie staan hier bewust niet in.
 
 media:
   input: public/images
   output: /images
-
 content:
-  - name: voorpagina
-    label: Voorpagina
+- name: voorpagina
+  label: Home
+  type: file
+  path: src/content/voorpagina.json
+  format: json
+  fields:
+  - name: titel
+    label: Grote titel bovenaan
+    type: string
+  - name: citaat
+    label: Citaat onder de titel
+    type: text
+  - name: citaatNaam
+    label: Naam bij het citaat
+    type: string
+  - name: citaatRol
+    label: Functie bij het citaat
+    type: string
+  - name: tweedeCitaat
+    label: Citaat in de bordeauxrode band
+    type: text
+  - name: waaromKop
+    label: 'Waarom Eerder?: kop'
+    type: text
+  - name: feiten
+    label: 'Waarom Eerder?: de vier feiten'
+    type: object
+    list:
+      min: 1
+      max: 4
+      collapsible:
+        collapsed: true
+        summary: '{getal}'
+    fields:
+    - name: getal
+      label: Getal (bijv. 15% of 3 van 4)
+      type: string
+    - name: tekst
+      label: Uitleg
+      type: text
+  - name: feitenSlotzin
+    label: 'Waarom Eerder?: zin in het rode kader'
+    type: string
+  - name: waaromTekst
+    label: 'Waarom Eerder?: tekst'
+    type: text
+  - name: onderzoekKop
+    label: 'Onderzoek: kop'
+    type: string
+  - name: onderzoekTekst
+    label: 'Onderzoek: tekst'
+    type: text
+  - name: artsCitaat
+    label: 'Onderzoek: citaat van de arts'
+    type: text
+  - name: artsNaam
+    label: 'Onderzoek: naam van de arts'
+    type: string
+  - name: artsFotograaf
+    label: 'Onderzoek: fotograaf van de foto'
+    type: string
+  - name: verhaalNaam
+    label: 'Mijn verhaal: naam'
+    type: string
+  - name: verhaal
+    label: 'Mijn verhaal: alinea''s'
+    type: text
+    list: true
+  - name: verhaalSlot
+    label: 'Mijn verhaal: slotalinea (groter gedrukt)'
+    type: text
+  - name: oproepKop
+    label: 'Oproep onderaan: kop'
+    type: string
+  - name: oproepTekst
+    label: 'Oproep onderaan: tekst'
+    type: text
+- name: waarom-eerder
+  label: Waarom EERDER?
+  type: group
+  items:
+  - name: waarom-doelen
+    label: Doelen en algemeen nut
     type: file
-    path: src/content/voorpagina.json
+    path: src/content/waarom-eerder.json
     format: json
     fields:
-      - { name: titel, label: Grote titel bovenaan, type: string }
-      - { name: citaat, label: Citaat onder de titel, type: text }
-      - { name: citaatNaam, label: Naam bij het citaat, type: string }
-      - { name: citaatRol, label: Functie bij het citaat, type: string }
-      - { name: tweedeCitaat, label: Citaat in de bordeauxrode band, type: text }
-      - { name: waaromKop, label: "Waarom Eerder?: kop", type: text }
-      - name: feiten
-        label: "Waarom Eerder?: de vier feiten"
-        type: object
-        list: { min: 1, max: 4, collapsible: { collapsed: true, summary: '{getal}' } }
-        fields:
-          - { name: getal, label: "Getal (bijv. 15% of 3 van 4)", type: string }
-          - { name: tekst, label: Uitleg, type: text }
-      - { name: feitenSlotzin, label: "Waarom Eerder?: zin in het rode kader", type: string }
-      - { name: waaromTekst, label: "Waarom Eerder?: tekst", type: text }
-      - { name: onderzoekKop, label: "Onderzoek: kop", type: string }
-      - { name: onderzoekTekst, label: "Onderzoek: tekst", type: text }
-      - { name: artsCitaat, label: "Onderzoek: citaat van de arts", type: text }
-      - { name: artsNaam, label: "Onderzoek: naam van de arts", type: string }
-      - { name: artsFotograaf, label: "Onderzoek: fotograaf van de foto", type: string }
-      - { name: verhaalNaam, label: "Mijn verhaal: naam", type: string }
-      - { name: verhaal, label: "Mijn verhaal: alinea's", type: text, list: true }
-      - { name: verhaalSlot, label: "Mijn verhaal: slotalinea (groter gedrukt)", type: text }
-      - { name: oproepKop, label: "Oproep onderaan: kop", type: string }
-      - { name: oproepTekst, label: "Oproep onderaan: tekst", type: text }
-
-  - name: stichting
-    label: Gegevens van de stichting
-    type: file
-    path: src/content/stichting.json
-    format: json
-    fields:
-      - { name: naam, label: Naam van de stichting (zoals op de site), type: string }
-      - { name: statutaireNaam, label: Statutaire naam, type: string }
-      - { name: email, label: E-mailadres, type: string }
-      - { name: zetel, label: Statutaire zetel, type: string }
-      - { name: kvk, label: KvK-nummer, type: string }
-      - { name: rsin, label: RSIN, type: string }
-      - { name: anbiStatus, label: ANBI-status (tekst), type: text }
-      - { name: iban, label: IBAN (voor giften), type: string }
-      - { name: doelstelling, label: Doelstelling (ANBI-pagina), type: text }
-      - { name: doelen, label: "Onze drie doelen (pagina Waarom EERDER?)", type: text, list: true }
-      - { name: algemeenNut, label: "Algemeen nut (Waarom EERDER? en ANBI-pagina)", type: text }
-      - { name: planningIntro, label: "Werkzaamheden en planning: inleiding (Kom in actie en ANBI)", type: text }
-      - { name: planningDoelen, label: "Werkzaamheden en planning: wat we willen bereiken", type: string, list: true }
-      - { name: planningSlot, label: "Werkzaamheden en planning: slotzin", type: text }
-      - { name: planningOnderzoek, label: "Werkzaamheden en planning: stand van het onderzoek", type: text }
-      - { name: beleidsplanSamenvatting, label: Hoofdlijnen beleidsplan (ANBI-pagina), type: text }
-      - { name: beloningsbeleid, label: Beloningsbeleid (ANBI-pagina), type: text }
-      - { name: activiteitenverslag, label: Verslag van de activiteiten (ANBI-pagina), type: text }
-      - { name: financieleVerantwoording, label: Financiële verantwoording (ANBI-pagina), type: text }
-      - { name: beleidsplan, label: Beleidsplan (tekst of link naar document), type: string }
-      - { name: jaarverslag, label: Jaarverslag (tekst of link naar document), type: string }
-      - { name: betaalkoppelingActief, type: boolean, hidden: true }
-
-  - name: team
-    label: Bestuur en team
-    type: file
-    path: src/content/team.json
-    format: json
-    fields:
-      - name: items
-        label: Personen
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: '{name} ({role})'
-        fields:
-          - { name: id, type: uuid, hidden: true }
-          - name: group
-            label: Groep
-            type: select
-            options:
-              values: [Bestuur, Projectteam, Adviseurs, Ambassadeurs]
-          - { name: name, label: Naam (zoals op de site), type: string }
-          - { name: officieleNaam, label: Volledige naam (ANBI-pagina), type: string }
-          - { name: role, label: Functie, type: string }
-          - { name: bio, label: Korte beschrijving, type: text }
-          - { name: photoUrl, label: Foto, type: image }
-          - { name: isPlaceholder, label: Nog tijdelijke tekst, type: boolean }
-
+    - name: doelen
+      label: Onze drie doelen
+      type: text
+      list: true
+    - name: algemeenNut
+      label: Algemeen nut (ook op de ANBI-pagina)
+      type: text
   - name: onderzoeksthemas
-    label: Onderzoeksthema's
+    label: 'Onderzoek: thema''s'
     type: file
     path: src/content/onderzoeksthemas.json
     format: json
     fields:
-      - name: items
-        label: Thema's
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: '{number} {title}'
-        fields:
-          - { name: id, type: uuid, hidden: true }
-          - { name: number, label: Nummer (bijv. 01.), type: string }
-          - { name: title, label: Titel, type: string }
-          - { name: description, label: Beschrijving, type: text }
-
+    - name: items
+      label: Thema's
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{number} {title}'
+      fields:
+      - name: id
+        type: uuid
+        hidden: true
+      - name: number
+        label: Nummer (bijv. 01.)
+        type: string
+      - name: title
+        label: Titel
+        type: string
+      - name: description
+        label: Beschrijving
+        type: text
   - name: bronnen
     label: Betrouwbare bronnen
     type: file
     path: src/content/bronnen.json
     format: json
     fields:
-      - name: items
-        label: Bronnen
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: '{name}'
-        fields:
-          - { name: name, label: Naam, type: string }
-          - { name: description, label: Beschrijving, type: text }
-          - { name: url, label: Link, type: string }
+    - name: items
+      label: Bronnen
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name}'
+      fields:
+      - name: name
+        label: Naam
+        type: string
+      - name: description
+        label: Beschrijving
+        type: text
+      - name: url
+        label: Link
+        type: string
+- name: kom-in-actie
+  label: 'Kom in actie: werkzaamheden en planning'
+  type: file
+  path: src/content/kom-in-actie.json
+  format: json
+  fields:
+  - name: planningIntro
+    label: Inleiding
+    type: text
+  - name: planningDoelen
+    label: Wat we willen bereiken
+    type: string
+    list: true
+  - name: planningSlot
+    label: Slotzin
+    type: text
+  - name: planningOnderzoek
+    label: Stand van het onderzoek
+    type: text
+- name: team
+  label: 'Over ons: bestuur en team'
+  type: file
+  path: src/content/team.json
+  format: json
+  fields:
+  - name: items
+    label: Personen
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name} ({role})'
+    fields:
+    - name: id
+      type: uuid
+      hidden: true
+    - name: group
+      label: Groep
+      type: select
+      options:
+        values:
+        - Bestuur
+        - Projectteam
+        - Adviseurs
+        - Ambassadeurs
+    - name: name
+      label: Naam (zoals op de site)
+      type: string
+    - name: officieleNaam
+      label: Volledige naam (ANBI-pagina)
+      type: string
+    - name: role
+      label: Functie
+      type: string
+    - name: bio
+      label: Korte beschrijving
+      type: text
+    - name: photoUrl
+      label: Foto
+      type: image
+    - name: isPlaceholder
+      label: Nog tijdelijke tekst
+      type: boolean
+- name: anbi-groep
+  label: ANBI
+  type: group
+  items:
+  - name: anbi
+    label: Teksten ANBI-pagina
+    type: file
+    path: src/content/anbi.json
+    format: json
+    fields:
+    - name: doelstelling
+      label: Doelstelling
+      type: text
+    - name: beleidsplanSamenvatting
+      label: Hoofdlijnen beleidsplan
+      type: text
+    - name: beloningsbeleid
+      label: Beloningsbeleid
+      type: text
+    - name: activiteitenverslag
+      label: Verslag van de activiteiten
+      type: text
+    - name: financieleVerantwoording
+      label: Financiële verantwoording
+      type: text
+  - name: stichting
+    label: Gegevens van de stichting
+    type: file
+    path: src/content/stichting.json
+    format: json
+    fields:
+    - name: naam
+      label: Naam van de stichting (zoals op de site)
+      type: string
+    - name: statutaireNaam
+      label: Statutaire naam
+      type: string
+    - name: email
+      label: E-mailadres
+      type: string
+    - name: zetel
+      label: Statutaire zetel
+      type: string
+    - name: kvk
+      label: KvK-nummer
+      type: string
+    - name: rsin
+      label: RSIN
+      type: string
+    - name: anbiStatus
+      label: ANBI-status (tekst)
+      type: text
+    - name: iban
+      label: IBAN (voor giften)
+      type: string
+    - name: beleidsplan
+      label: Beleidsplan (tekst of link naar document)
+      type: string
+    - name: jaarverslag
+      label: Jaarverslag (tekst of link naar document)
+      type: string
+    - name: korteNaam
+      type: string
+      hidden: true
+    - name: slogan
+      type: string
+      hidden: true
+    - name: betaalkoppelingActief
+      type: boolean
+      hidden: true
+    - name: betaalkoppelingUitleg
+      type: text
+      hidden: true
