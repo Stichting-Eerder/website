@@ -57,7 +57,7 @@ Geldt voor deze site en voor alles wat we later bouwen. Controleer dit bij elke 
 - Fase 1 en 2 klaar: de export staat op GitHub, zonder geheimen.
 - Fase 3 klaar: beoordeling in `docs/beoordeling-fase-3.md`. Besluit 13-12-2026 (Mare): overzetten naar Astro, met de pagina-indeling van de eerste versie.
 - Fase 4: de site draait op Astro. Elke pagina heeft een eigen adres (`src/pages/*.astro`). De React-onderdelen uit de eerste versie staan in `src/views` en `src/components` en worden in de browser actief gemaakt (`client:load`).
-- Inhoud staat in `src/content`: nieuws en evenementen als losse `.md`-bestanden (schema in `src/content.config.ts`), de rest als `.json`-lijsten met een veld `items`. `src/data/eerderData.ts` leest die bestanden in en legt de vorm vast.
+- Inhoud staat in `src/content`. De teksten van de voorpagina staan in `voorpagina.json`. Evenementen (`.md`) en enkele `.json`-lijsten (acties, pakketten, kunstenaars, projecten, feiten, vragen) worden nu niet getoond en staan daarom niet in `.pages.yml`. `src/data/eerderData.ts` leest die bestanden in en legt de vorm vast.
 - `.pages.yml` bepaalt wat Nijn in Pages CMS ziet. Voeg je een veld toe aan de inhoud, zet het dan ook daar in, met een Nederlandse naam.
 - Formulieren (contact, nieuwsbrief) gaan naar Netlify Forms via `src/lib/formulier.ts`, met een verborgen veld `bot-field` tegen spam. Ze posten naar de vaste kopie `public/__forms.html`; voeg je een veld toe, zet het daar ook in.
 - De repo is openbaar (besluit Mare, 13-12-2026), omdat Netlify gratis geen privé-repo van een organisatie bouwt. Er mogen dus nooit geheimen in.
