@@ -6,47 +6,38 @@ media:
   output: /images
 
 content:
-  # ---------- Nieuws ----------
-  - name: evenementen
-    label: Evenementen (nu niet zichtbaar op de site)
-    type: collection
-    path: src/content/evenementen
-    format: yaml-frontmatter
-    filename: '{primary}.md'
-    view:
-      primary: titel
-      fields: [titel, datum, locatie]
-      default:
-        sort: volgorde
-        order: asc
+  - name: voorpagina
+    label: Voorpagina
+    type: file
+    path: src/content/voorpagina.json
+    format: json
     fields:
-      - name: titel
-        label: Naam van het evenement
-        type: string
-        required: true
-      - name: datum
-        label: Datum (zoals het op de site komt)
-        type: string
-        required: true
-      - name: volgorde
-        label: Volgorde
-        type: number
-        default: 1
-      - name: locatie
-        label: Locatie
-        type: string
-      - name: status
-        label: Status
-        description: Bijvoorbeeld "Aanmelden geopend" of "Concept in voorbereiding".
-        type: string
-      - name: beschrijving
-        label: Korte beschrijving
-        type: text
-      - name: actie
-        type: string
-        hidden: true
+      - { name: titel, label: Grote titel bovenaan, type: string }
+      - { name: citaat, label: Citaat onder de titel, type: text }
+      - { name: citaatNaam, label: Naam bij het citaat, type: string }
+      - { name: citaatRol, label: Functie bij het citaat, type: string }
+      - { name: tweedeCitaat, label: Citaat in de bordeauxrode band, type: text }
+      - { name: waaromKop, label: "Waarom Eerder?: kop", type: text }
+      - name: feiten
+        label: "Waarom Eerder?: de vier feiten"
+        type: object
+        list: { min: 1, max: 4, collapsible: { collapsed: true, summary: '{getal}' } }
+        fields:
+          - { name: getal, label: "Getal (bijv. 15% of 3 van 4)", type: string }
+          - { name: tekst, label: Uitleg, type: text }
+      - { name: feitenSlotzin, label: "Waarom Eerder?: zin in het rode kader", type: string }
+      - { name: waaromTekst, label: "Waarom Eerder?: tekst", type: text }
+      - { name: onderzoekKop, label: "Onderzoek: kop", type: string }
+      - { name: onderzoekTekst, label: "Onderzoek: tekst", type: text }
+      - { name: artsCitaat, label: "Onderzoek: citaat van de arts", type: text }
+      - { name: artsNaam, label: "Onderzoek: naam van de arts", type: string }
+      - { name: artsFotograaf, label: "Onderzoek: fotograaf van de foto", type: string }
+      - { name: verhaalNaam, label: "Mijn verhaal: naam", type: string }
+      - { name: verhaal, label: "Mijn verhaal: alinea's", type: text, list: true }
+      - { name: verhaalSlot, label: "Mijn verhaal: slotalinea (groter gedrukt)", type: text }
+      - { name: oproepKop, label: "Oproep onderaan: kop", type: string }
+      - { name: oproepTekst, label: "Oproep onderaan: tekst", type: text }
 
-  # ---------- Gegevens van de stichting ----------
   - name: stichting
     label: Gegevens van de stichting
     type: file
@@ -55,8 +46,6 @@ content:
     fields:
       - { name: naam, label: Naam van de stichting (zoals op de site), type: string }
       - { name: statutaireNaam, label: Statutaire naam, type: string }
-      - { name: korteNaam, label: Korte naam, type: string }
-      - { name: slogan, label: Slogan, type: string }
       - { name: email, label: E-mailadres, type: string }
       - { name: zetel, label: Statutaire zetel, type: string }
       - { name: kvk, label: KvK-nummer, type: string }
@@ -77,9 +66,7 @@ content:
       - { name: beleidsplan, label: Beleidsplan (tekst of link naar document), type: string }
       - { name: jaarverslag, label: Jaarverslag (tekst of link naar document), type: string }
       - { name: betaalkoppelingActief, type: boolean, hidden: true }
-      - { name: betaalkoppelingUitleg, label: Uitleg bij doneren (zolang online betalen nog niet werkt), type: text }
 
-  # ---------- Team ----------
   - name: team
     label: Bestuur en team
     type: file
@@ -107,73 +94,6 @@ content:
           - { name: photoUrl, label: Foto, type: image }
           - { name: isPlaceholder, label: Nog tijdelijke tekst, type: boolean }
 
-  # ---------- Partners ----------
-  - name: acties
-    label: Acties (Kom in actie)
-    type: file
-    path: src/content/acties.json
-    format: json
-    fields:
-      - name: items
-        label: Acties
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: '{letter}. {title}'
-        fields:
-          - { name: id, type: string, hidden: true }
-          - { name: letter, label: Letter, type: string }
-          - { name: title, label: Naam van de actie, type: string }
-          - { name: statusLabel, label: Status, type: string }
-          - { name: summary, label: Beschrijving, type: text }
-          - { name: ctaLabel, label: Tekst op de knop, type: string }
-          - { name: image, label: Foto, type: image }
-          - { name: imageAlt, label: Omschrijving van de foto (voor slechtzienden), type: string }
-
-  - name: bedrijfspakketten
-    label: Pakketten voor bedrijven
-    type: file
-    path: src/content/bedrijfspakketten.json
-    format: json
-    fields:
-      - name: items
-        label: Pakketten
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: '{title}'
-        fields:
-          - { name: tier, type: string, hidden: true }
-          - { name: title, label: Naam, type: string }
-          - { name: pricePlaceholder, label: Prijs, type: string }
-          - { name: targetGroup, label: Voor wie, type: text }
-          - { name: contents, label: Wat zit erin, type: string, list: true }
-          - { name: termsNote, label: Voorwaarden, type: text }
-
-  - name: kunstenaars
-    label: Kunstenaars (Kunst voor EERDER)
-    type: file
-    path: src/content/kunstenaars.json
-    format: json
-    fields:
-      - name: items
-        label: Kunstenaars
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: '{slotNumber}. {name}'
-        fields:
-          - { name: slotNumber, label: Nummer, type: number }
-          - { name: name, label: Naam, type: string }
-          - { name: discipline, label: Discipline of techniek, type: string }
-          - { name: workTitle, label: Titel van het kunstwerk, type: string }
-          - { name: backgroundNote, label: Achtergrond, type: text }
-          - { name: isPlaceholder, label: Nog tijdelijke tekst, type: boolean }
-
-  # ---------- Onderzoek ----------
   - name: onderzoeksthemas
     label: Onderzoeksthema's
     type: file
@@ -193,57 +113,6 @@ content:
           - { name: title, label: Titel, type: string }
           - { name: description, label: Beschrijving, type: text }
 
-  - name: onderzoeksprojecten
-    label: Onderzoeksprojecten
-    type: file
-    path: src/content/onderzoeksprojecten.json
-    format: json
-    fields:
-      - name: items
-        label: Projecten
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: '{name}'
-        fields:
-          - { name: id, type: uuid, hidden: true }
-          - name: status
-            label: Status
-            type: select
-            options:
-              values:
-                - { value: in-voorbereiding, label: In voorbereiding }
-                - { value: actief, label: Actief }
-                - { value: afgerond, label: Afgerond }
-          - { name: name, label: Naam van het onderzoek, type: string }
-          - { name: researchersAndInstitution, label: Onderzoekers en instelling, type: string }
-          - { name: goal, label: Doel, type: text }
-          - { name: requiredAmount, label: Benodigd bedrag, type: string }
-          - { name: committedFunding, label: Toegezegd bedrag, type: string }
-          - { name: progressAndResults, label: Voortgang en resultaten, type: text }
-
-  # ---------- Home en voorlichting ----------
-  - name: feiten
-    label: Feiten (homepage)
-    type: file
-    path: src/content/feiten.json
-    format: json
-    fields:
-      - name: items
-        label: Feiten
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: '{headline}'
-        fields:
-          - { name: id, type: uuid, hidden: true }
-          - { name: headline, label: Kop, type: string }
-          - { name: summary, label: Tekst, type: text }
-          - { name: sourceLabel, label: Bron (tekst), type: string }
-          - { name: sourceUrl, label: Bron (link), type: string }
-
   - name: bronnen
     label: Betrouwbare bronnen
     type: file
@@ -261,21 +130,3 @@ content:
           - { name: name, label: Naam, type: string }
           - { name: description, label: Beschrijving, type: text }
           - { name: url, label: Link, type: string }
-
-  - name: veelgestelde-vragen
-    label: Veelgestelde vragen
-    type: file
-    path: src/content/veelgestelde-vragen.json
-    format: json
-    fields:
-      - name: items
-        label: Vragen
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: '{question}'
-        fields:
-          - { name: id, type: uuid, hidden: true }
-          - { name: question, label: Vraag, type: string }
-          - { name: answer, label: Antwoord, type: text }
