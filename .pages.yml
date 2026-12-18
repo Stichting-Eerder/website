@@ -279,5 +279,5 @@ content:
     type: boolean
     hidden: true
   - name: betaalkoppelingUitleg
+    label: "Doneerpagina: tekst zolang online doneren nog niet werkt"
     type: text
-    hidden: true
