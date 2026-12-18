@@ -1,7 +1,7 @@
 // Teksten en gegevens van de site.
 // De inhoud zelf staat in src/content (aan te passen via Pages CMS).
 // Dit bestand legt alleen de vorm vast en geeft de inhoud door aan de pagina's.
-import stichting from '../content/stichting.json';
+import stichting from './stichting';
 import donatieteller from '../content/donatieteller.json';
 import feiten from '../content/feiten.json';
 import bronnen from '../content/bronnen.json';

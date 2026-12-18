@@ -1,7 +1,7 @@
 ---
 // ANBI-gegevens: de informatie die een ANBI volgens de Belastingdienst op haar website moet tonen.
 import Basis from '../layouts/Basis.astro';
-import stichting from '../content/stichting.json';
+import stichting from '../data/stichting';
 import team from '../content/team.json';
 
 const bestuur = team.items.filter((lid) => lid.group === 'Bestuur');
