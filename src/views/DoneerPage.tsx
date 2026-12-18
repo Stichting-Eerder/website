@@ -74,40 +74,47 @@ export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navig
           <div className="lg:col-span-7 rounded-2xl border border-[#5B0117]/12 bg-white p-6 sm:p-9">
             {/* Online doneren (Mollie) is geparkeerd. Tot die tijd: overboeking. */}
             <div className="space-y-6">
-              <div>
-                <h2 className="font-serif-display text-2xl sm:text-3xl font-medium text-[#3E0110]">
-                  Doneren via een overboeking
-                </h2>
-                <p className="mt-3 text-base leading-relaxed text-[#4A2A33]">
-                  Online doneren met iDEAL komt binnenkort. Tot die tijd kun je een gift overmaken
-                  naar de rekening van de stichting.
-                </p>
-              </div>
               {heeftIban ? (
-                <dl className="divide-y divide-[#5B0117]/10 rounded-xl border border-[#5B0117]/12 text-sm">
-                  <div className="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-[160px_1fr]">
-                    <dt className="text-[#5E454C]">Rekeningnummer</dt>
-                    <dd className="font-mono-tabular text-base font-semibold text-[#3E0110]">{SITE_META.iban}</dd>
+                <>
+                  <div>
+                    <h2 className="font-serif-display text-2xl sm:text-3xl font-medium text-[#3E0110]">
+                      Doneren via een overboeking
+                    </h2>
+                    <p className="mt-3 text-base leading-relaxed text-[#4A2A33]">
+                      {SITE_META.paymentIntegrationNote} Tot die tijd kun je een gift overmaken naar de
+                      rekening van de stichting.
+                    </p>
                   </div>
-                  <div className="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-[160px_1fr]">
-                    <dt className="text-[#5E454C]">Ten name van</dt>
-                    <dd className="text-[#3E0110]">{SITE_META.foundationName}</dd>
-                  </div>
-                  <div className="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-[160px_1fr]">
-                    <dt className="text-[#5E454C]">Omschrijving</dt>
-                    <dd className="text-[#3E0110]">Gift</dd>
-                  </div>
-                </dl>
+                  <dl className="divide-y divide-[#5B0117]/10 rounded-xl border border-[#5B0117]/12 text-sm">
+                    <div className="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-[160px_1fr]">
+                      <dt className="text-[#5E454C]">Rekeningnummer</dt>
+                      <dd className="font-mono-tabular text-base font-semibold text-[#3E0110]">{SITE_META.iban}</dd>
+                    </div>
+                    <div className="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-[160px_1fr]">
+                      <dt className="text-[#5E454C]">Ten name van</dt>
+                      <dd className="text-[#3E0110]">{SITE_META.foundationName}</dd>
+                    </div>
+                    <div className="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-[160px_1fr]">
+                      <dt className="text-[#5E454C]">Omschrijving</dt>
+                      <dd className="text-[#3E0110]">Gift</dd>
+                    </div>
+                  </dl>
+                </>
               ) : (
-                <div className="rounded-xl bg-[#F5EEF0] p-5 text-base leading-relaxed text-[#3E0110]">
-                  Het rekeningnummer van de stichting staat hier binnenkort. Wil je nu al een gift
-                  doen? Neem dan contact met ons op, dan sturen we je de gegevens.
+                <div>
+                  <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]">Binnenkort</p>
+                  <h2 className="mt-3 font-serif-display text-2xl sm:text-3xl font-medium text-[#3E0110] text-balance">
+                    Online doneren komt eraan.
+                  </h2>
+                  <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#4A2A33]">
+                    {SITE_META.paymentIntegrationNote}
+                  </p>
+                  <p className="mt-4 text-base leading-relaxed text-[#4A2A33]">
+                    Fijn dat je Stichting Eerder wilt steunen. Wil je niet wachten? Neem dan contact
+                    met ons op, dan helpen we je verder.
+                  </p>
                 </div>
               )}
-              <p className="text-sm leading-relaxed text-[#5E454C]">
-                Wil je de stichting vaker steunen? Stel dan bij je eigen bank een periodieke
-                overboeking in.
-              </p>
               <div className="flex flex-wrap gap-3">
                 <button
                   type="button"
@@ -115,6 +122,13 @@ export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navig
                   className="rounded-full bg-[#5B0117] px-6 py-3 text-sm font-semibold text-[#FAF8F7] hover:bg-[#730621] min-h-[44px]"
                 >
                   {heeftIban ? 'Vraag over doneren? Neem contact op' : 'Neem contact op'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('waarom-eerder')}
+                  className="rounded-full border border-[#5B0117]/25 px-6 py-3 text-sm font-semibold text-[#3E0110] hover:bg-[#F5EEF0] min-h-[44px]"
+                >
+                  Lees waarom het nodig is
                 </button>
               </div>
             </div>
