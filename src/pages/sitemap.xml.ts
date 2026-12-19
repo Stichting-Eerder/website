@@ -1,7 +1,7 @@
 // Lijst van alle pagina's voor zoekmachines (stichtingeerder.nl/sitemap.xml).
 import type { APIRoute } from 'astro';
 
-const paginas = ['/', '/waarom-eerder/', '/kom-in-actie/', '/over-ons/', '/doneer/', '/contact/', '/anbi/', '/privacy/', '/cookies/'];
+const paginas = ['/', '/waarom-eerder/', '/onderzoek/', '/kom-in-actie/', '/over-ons/', '/doneer/', '/contact/', '/anbi/', '/privacy/', '/cookies/'];
 
 export const GET: APIRoute = ({ site }) => {
   const urls = paginas.map((p) => `  <url><loc>${new URL(p, site).href}</loc></url>`).join('\n');

@@ -100,32 +100,6 @@ content:
     - name: algemeenNut
       label: Algemeen nut (ook op de ANBI-pagina)
       type: text
-  - name: onderzoeksthemas
-    label: 'Onderzoek: thema''s'
-    type: file
-    path: src/content/onderzoeksthemas.json
-    format: json
-    fields:
-    - name: items
-      label: Thema's
-      type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{number} {title}'
-      fields:
-      - name: id
-        type: uuid
-        hidden: true
-      - name: number
-        label: Nummer (bijv. 01.)
-        type: string
-      - name: title
-        label: Titel
-        type: string
-      - name: description
-        label: Beschrijving
-        type: text
   - name: bronnen
     label: Betrouwbare bronnen
     type: file
@@ -149,6 +123,32 @@ content:
       - name: url
         label: Link
         type: string
+- name: onderzoeksthemas
+  label: Onderzoek
+  type: file
+  path: src/content/onderzoeksthemas.json
+  format: json
+  fields:
+  - name: items
+    label: Thema's
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{number} {title}'
+    fields:
+    - name: id
+      type: uuid
+      hidden: true
+    - name: number
+      label: Nummer (bijv. 01.)
+      type: string
+    - name: title
+      label: Titel
+      type: string
+    - name: description
+      label: Beschrijving
+      type: text
 - name: kom-in-actie
   label: 'Kom in actie: werkzaamheden en planning'
   type: file

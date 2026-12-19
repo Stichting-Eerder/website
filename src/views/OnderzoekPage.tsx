@@ -9,23 +9,18 @@ import { ResilientImage } from '../components/ReusableCards';
 
 interface OnderzoekPageProps {
   onNavigate?: (page: PageRoute) => void;
-  /** true als dit deel onderaan de pagina Waarom EERDER? staat. */
-  embedded?: boolean;
 }
 
-export const OnderzoekPage: React.FC<OnderzoekPageProps> = ({ onNavigate = navigate, embedded = false }) => {
-  const Kop = embedded ? 'h2' : 'h1';
+export const OnderzoekPage: React.FC<OnderzoekPageProps> = ({ onNavigate = navigate }) => {
   return (
-    <div className="bg-[#FAF8F7]" id={embedded ? 'onderzoek' : undefined}>
-      <section
-        className={`${embedded ? 'bg-[#FAF8F7] border-t' : 'bg-[#F5EEF0]'} border-b border-[#5B0117]/10 py-16 sm:py-24 scroll-mt-24`}
-      >
+    <div className="bg-[#FAF8F7]">
+      <section className="kop-levendig border-b border-[#5B0117]/10 py-16 sm:py-24">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7">
             <p className="text-sm font-semibold text-[#8E1432] mb-3">Wetenschappelijk onderzoek</p>
-            <Kop className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] text-balance leading-[1.08]">
+            <h1 className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] text-balance leading-[1.08]">
               Onderzoek vandaag. EERDER ontdekken morgen.
-            </Kop>
+            </h1>
             <p className="mt-6 text-lg leading-relaxed text-[#4A2A33] max-w-2xl">
               Voor echte vooruitgang bij eierstokkanker is gericht wetenschappelijk onderzoek nodig.
               Alleen door te investeren in betere diagnostiek en kennis over het ontstaan van de
