@@ -1,4 +1,4 @@
-import { navigate } from '../lib/navigate';
+import { pageUrl } from '../lib/navigate';
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import {
@@ -9,37 +9,29 @@ import { EerderLogo } from './EerderLogo';
 
 interface NavbarProps {
   currentPage: PageRoute;
-  onNavigate?: (page: PageRoute) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate = navigate }) => {
+export const Navbar: React.FC<NavbarProps> = ({ currentPage }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  const handleNav = (page: PageRoute) => {
-    setMobileOpen(false);
-    onNavigate(page);
-  };
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#5B0117]/12 bg-[#FAF8F7]/95 backdrop-blur-md">
       <div className="mx-auto flex h-[76px] sm:h-[82px] max-w-[1240px] items-center justify-between gap-6 px-4 sm:px-8">
-        <button
-          type="button"
-          onClick={() => handleNav('home')}
+        <a
+          href={pageUrl('home')}
           className="shrink-0 text-left focus-visible:outline-2 focus-visible:outline-[#5B0117] focus-visible:outline-offset-4 rounded-md"
           aria-label="Ga naar Stichting Eerder Home"
         >
           <EerderLogo variant="dark" />
-        </button>
+        </a>
 
         <nav className="hidden lg:flex items-center gap-7" aria-label="Hoofdnavigatie">
           {NAV_ITEMS.map((item) => {
             const active = currentPage === item.id;
             return (
-              <button
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => handleNav(item.id)}
+                href={pageUrl(item.id)}
                 aria-current={active ? 'page' : undefined}
                 className={`whitespace-nowrap shrink-0 text-[15px] transition-colors py-1 border-b-2 ${
                   active
@@ -48,15 +40,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate = naviga
                 }`}
               >
                 {item.label}
-              </button>
+              </a>
             );
           })}
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => handleNav('doneer')}
+          <a
+            href={pageUrl('doneer')}
             className={`whitespace-nowrap shrink-0 inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold transition-all min-h-[42px] ${
               currentPage === 'doneer'
                 ? 'bg-[#3E0110] text-[#FAF8F7] ring-2 ring-[#A62444]/40'
@@ -64,7 +55,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate = naviga
             }`}
           >
             Doneer
-          </button>
+          </a>
 
           <button
             type="button"
@@ -84,32 +75,21 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate = naviga
             {NAV_ITEMS.map((item) => {
               const active = currentPage === item.id;
               return (
-                <button
+                <a
                   key={item.id}
-                  type="button"
-                  onClick={() => handleNav(item.id)}
+                  href={pageUrl(item.id)}
+                  onClick={() => setMobileOpen(false)}
                   aria-current={active ? 'page' : undefined}
-                  className={`w-full text-left rounded-lg px-4 py-3 text-base transition-colors min-h-[44px] ${
+                  className={`block w-full text-left rounded-lg px-4 py-3 text-base transition-colors min-h-[44px] ${
                     active
                       ? 'bg-[#ECE0E3] text-[#5B0117] font-bold'
                       : 'font-medium text-[#4A2A33] hover:bg-[#F5EEF0]'
                   }`}
                 >
                   {item.label}
-                </button>
+                </a>
               );
             })}
-            <button
-              type="button"
-              onClick={() => handleNav('contact')}
-              className={`w-full text-left rounded-lg px-4 py-3 text-base font-medium transition-colors min-h-[44px] ${
-                currentPage === 'contact'
-                  ? 'bg-[#ECE0E3] text-[#5B0117] font-bold'
-                  : 'text-[#4A2A33] hover:bg-[#F5EEF0]'
-              }`}
-            >
-              Contact
-            </button>
           </nav>
         </div>
       )}

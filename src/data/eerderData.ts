@@ -171,6 +171,7 @@ export const IMAGES = {
 export const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home' },
   { id: 'waarom-eerder', label: 'Waarom EERDER?' },
+  { id: 'onderzoek', label: 'Onderzoek' },
   { id: 'kom-in-actie', label: 'Kom in actie' },
   { id: 'over-ons', label: 'Over ons' },
   { id: 'contact', label: 'Contact' },
