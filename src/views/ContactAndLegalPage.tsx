@@ -5,6 +5,8 @@ import {
   type PageRoute,
   SITE_META,
 } from '../data/eerderData';
+import T from '../content/contact.json';
+import J from '../content/privacy-cookies.json';
 
 interface ContactAndLegalPageProps {
   mode: 'contact' | 'privacy' | 'cookies';
@@ -57,21 +59,11 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
       <div className="bg-[#FAF8F7] py-16 sm:py-20">
         <div className="mx-auto max-w-[820px] px-4 sm:px-8 space-y-6">
           <p className="text-sm font-semibold text-[#8E1432]">Juridisch &amp; AVG</p>
-          <h1 className="font-serif-display text-4xl font-medium text-[#3E0110]">
-            Privacyverklaring Stichting Eerder
-          </h1>
+          <h1 className="font-serif-display text-4xl font-medium text-[#3E0110]">{J.privacyTitel}</h1>
           <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-8 space-y-5 text-sm sm:text-base leading-relaxed text-[#4A2A33]">
-            <p>
-              Stichting Eerder respecteert de privacy van alle bezoekers, donateurs, actievoerders
-              en samenwerkingspartners en verwerkt persoonsgegevens zorgvuldig volgens de Algemene
-              Verordening Gegevensbescherming (AVG).
-            </p>
-            <h2 className="font-serif-display text-xl font-medium text-[#3E0110]">
-              Welke gegevens verwerken wij?
-            </h2>
-            <p>
-              Alleen de gegevens die je zelf invult in het contactformulier: je naam, je e-mailadres en je bericht. We gebruiken die alleen om je bericht te beantwoorden.
-            </p>
+            <p>{J.privacyTekst}</p>
+            <h2 className="font-serif-display text-xl font-medium text-[#3E0110]">{J.privacyGegevensKop}</h2>
+            <p>{J.privacyGegevensTekst}</p>
             <h2 className="font-serif-display text-xl font-medium text-[#3E0110]">
               Vragen over privacy
             </h2>
@@ -96,19 +88,10 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
       <div className="bg-[#FAF8F7] py-16 sm:py-20">
         <div className="mx-auto max-w-[820px] px-4 sm:px-8 space-y-6">
           <p className="text-sm font-semibold text-[#8E1432]">Transparantie</p>
-          <h1 className="font-serif-display text-4xl font-medium text-[#3E0110]">
-            Cookiebeleid Stichting Eerder
-          </h1>
+          <h1 className="font-serif-display text-4xl font-medium text-[#3E0110]">{J.cookiesTitel}</h1>
           <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-8 space-y-5 text-sm sm:text-base leading-relaxed text-[#4A2A33]">
-            <p>
-              Deze website is ontworpen met maximale aandacht voor privacy. Er worden geen
-              advertentie- of trackingcookies geplaatst zonder voorafgaande toestemming.
-            </p>
-            <p>
-              Indien op een later moment privacyvriendelijke statistieken of externe
-              betaalproviders worden toegevoegd, wordt dit cookiebeleid daarop aangepast en waar
-              wettelijk vereist voorzien van een duidelijke keuze.
-            </p>
+            <p>{J.cookiesTekst1}</p>
+            <p>{J.cookiesTekst2}</p>
           </div>
         </div>
       </div>
@@ -120,13 +103,8 @@ export const ContactAndLegalPage: React.FC<ContactAndLegalPageProps> = ({ mode, 
       <section className="kop-levendig border-b border-[#5B0117]/10 py-16 sm:py-20">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
           <p className="text-sm font-semibold text-[#8E1432] mb-3">Contact</p>
-          <h1 className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] max-w-3xl text-balance leading-[1.08]">
-            Stel een vraag, deel een idee of werk samen.
-          </h1>
-          <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#4A2A33]">
-            Voor algemene vragen, sponsoring, persverzoeken, onderzoeksvoorstellen en deelname aan
-            acties.
-          </p>
+          <h1 className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] max-w-3xl text-balance leading-[1.08]">{T.kopTitel}</h1>
+          <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#4A2A33]">{T.kopTekst}</p>
         </div>
       </section>
 

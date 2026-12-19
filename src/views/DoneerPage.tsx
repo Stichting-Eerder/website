@@ -5,6 +5,7 @@ import {
   SITE_META,
 } from '../data/eerderData';
 import { EerderLogo } from '../components/EerderLogo';
+import T from '../content/doneer.json';
 
 interface DoneerPageProps {
   mode: 'doneer' | 'bedankt';
@@ -34,14 +35,8 @@ export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navig
             <div className="mb-6">
               <EerderLogo variant="dark" />
             </div>
-            <h1 className="font-serif-display text-3xl sm:text-5xl font-medium text-[#3E0110] mb-5 leading-tight">
-              Dank je wel voor je steun aan Stichting Eerder.
-            </h1>
-            <p className="text-base sm:text-lg leading-relaxed text-[#4A2A33] mb-6">
-              Elke bijdrage helpt om wetenschappelijk onderzoek naar eerdere ontdekking van
-              eierstokkanker mogelijk te maken. Samen werken we aan een toekomst waarin minder
-              vrouwen te laat horen wat zij eerder hadden willen weten.
-            </p>
+            <h1 className="font-serif-display text-3xl sm:text-5xl font-medium text-[#3E0110] mb-5 leading-tight">{T.bedanktTitel}</h1>
+            <p className="text-base sm:text-lg leading-relaxed text-[#4A2A33] mb-6">{T.bedanktTekst}</p>
 
             <div className="flex flex-wrap gap-3 pt-4 border-t border-[#5B0117]/10">
               <button
@@ -70,13 +65,8 @@ export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navig
       <section className="kop-levendig border-b border-[#5B0117]/10 py-16 sm:py-20">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
           <p className="text-sm font-semibold text-[#8E1432] mb-3">Doneer</p>
-          <h1 className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] max-w-3xl text-balance leading-[1.08]">
-            Jouw bijdrage kan het verschil maken.
-          </h1>
-          <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#4A2A33]">
-            Elke donatie helpt Stichting Eerder om onderzoek naar eerdere ontdekking van
-            eierstokkanker te ondersteunen.
-          </p>
+          <h1 className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] max-w-3xl text-balance leading-[1.08]">{T.kopTitel}</h1>
+          <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#4A2A33]">{T.kopTekst}</p>
         </div>
       </section>
 
@@ -89,13 +79,8 @@ export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navig
               {heeftIban ? (
                 <>
                   <div>
-                    <h2 className="font-serif-display text-2xl sm:text-3xl font-medium text-[#3E0110]">
-                      Doneren via een overboeking
-                    </h2>
-                    <p className="mt-3 text-base leading-relaxed text-[#4A2A33]">
-                      Online doneren met iDEAL komt binnenkort. Wil je nu al geven? Maak dan je gift over
-                      naar de rekening van de stichting. Elk bedrag helpt.
-                    </p>
+                    <h2 className="font-serif-display text-2xl sm:text-3xl font-medium text-[#3E0110]">{T.overboekingKop}</h2>
+                    <p className="mt-3 text-base leading-relaxed text-[#4A2A33]">{T.overboekingTekst}</p>
                   </div>
                   <dl className="divide-y divide-[#5B0117]/10 rounded-xl border border-[#5B0117]/12 text-sm">
                     <div className="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-[160px_1fr]">
@@ -161,14 +146,8 @@ export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navig
           {/* Right column: Spending transparency & ANBI note */}
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-7 space-y-4">
-              <h2 className="font-serif-display text-2xl font-medium text-[#3E0110]">
-                Besteding van donaties
-              </h2>
-              <p className="text-sm leading-relaxed text-[#5E454C]">
-                Stichting Eerder streeft ernaar om ontvangen donaties zo direct mogelijk ten goede te
-                laten komen aan wetenschappelijk onderzoek naar eerdere ontdekking van
-                eierstokkanker en noodzakelijke bewustwording.
-              </p>
+              <h2 className="font-serif-display text-2xl font-medium text-[#3E0110]">{T.bestedingKop}</h2>
+              <p className="text-sm leading-relaxed text-[#5E454C]">{T.bestedingTekst}</p>
               <dl className="divide-y divide-[#5B0117]/10 border-t border-[#5B0117]/10 text-sm">
                 <div className="py-3 flex justify-between gap-4">
                   <dt className="text-[#5E454C]">Doelbesteding</dt>
@@ -190,13 +169,8 @@ export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navig
             </div>
 
             <div className="rounded-2xl border border-[#5B0117]/12 bg-[#F5EEF0] p-7 space-y-3">
-              <h3 className="font-serif-display text-xl font-medium text-[#3E0110]">
-                Liever als bedrijf bijdragen?
-              </h3>
-              <p className="text-sm leading-relaxed text-[#5E454C]">
-                We werken momenteel aan actiemogelijkheden voor bedrijven en teams. Heb je nu al een
-                idee voor een samenwerking of sponsoractie?
-              </p>
+              <h3 className="font-serif-display text-xl font-medium text-[#3E0110]">{T.bedrijfKop}</h3>
+              <p className="text-sm leading-relaxed text-[#5E454C]">{T.bedrijfTekst}</p>
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}

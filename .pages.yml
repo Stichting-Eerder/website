@@ -1,5 +1,6 @@
 # Instellingen voor Pages CMS (app.pagescms.org).
-# Hier staat welke inhoud Nijn kan aanpassen, ingedeeld zoals het menu van de site.
+# Hier staat welke inhoud Nijn kan aanpassen, ingedeeld zoals het menu van de site, in dezelfde volgorde.
+# Elk veld zegt in de naam waar de tekst op de pagina staat ("Bovenaan: titel", enzovoort).
 # Layout, kleuren en navigatie staan hier bewust niet in.
 
 media:
@@ -87,21 +88,88 @@ content:
   label: Waarom EERDER?
   type: group
   items:
-  - name: waarom-doelen
-    label: Doelen en algemeen nut
+  - name: waarom-teksten
+    label: Teksten van de pagina
     type: file
     path: src/content/waarom-eerder.json
     format: json
     fields:
+    - name: kopTitel
+      label: 'Bovenaan: titel'
+      type: string
+    - name: kopTekst
+      label: 'Bovenaan: tekst onder de titel'
+      type: text
+    - name: doelenKop
+      label: 'Doelstelling: kop'
+      type: string
     - name: doelen
-      label: Onze drie doelen
+      label: 'Doelstelling: de drie doelen'
       type: text
       list: true
     - name: algemeenNut
-      label: Algemeen nut (ook op de ANBI-pagina)
+      label: 'Doelstelling: algemeen nut (staat ook op de ANBI-pagina)'
+      type: text
+    - name: watIsKop
+      label: 'Wat is eierstokkanker?: kop'
+      type: string
+    - name: watIsTekst
+      label: 'Wat is eierstokkanker?: tekst'
+      type: text
+    - name: laatKop
+      label: 'Waarom vaak laat ontdekt?: kop'
+      type: string
+    - name: laatTekst1
+      label: 'Waarom vaak laat ontdekt?: eerste alinea'
+      type: text
+    - name: laatTekst2
+      label: 'Waarom vaak laat ontdekt?: tweede alinea (woorden tussen ** worden vet)'
+      type: text
+    - name: fotoOnderschrift
+      label: Onderschrift bij de ziekenhuisfoto
+      type: string
+    - name: klachtenKop
+      label: 'Klachten: kop'
+      type: string
+    - name: klachtenTekst
+      label: 'Klachten: tekst'
+      type: text
+    - name: klachten
+      label: 'Klachten: de genummerde lijst'
+      type: text
+      list: true
+    - name: huisartsKop
+      label: 'Wanneer naar de huisarts?: kop'
+      type: string
+    - name: huisartsTekst
+      label: 'Wanneer naar de huisarts?: tekst (woorden tussen ** worden vet)'
+      type: text
+    - name: stadiumKop
+      label: 'Vroeg of laat ontdekt: kop'
+      type: string
+    - name: citaat
+      label: Citaat van Madelijne (rode band)
+      type: text
+    - name: diagnoseKop
+      label: 'Waarom is een eerdere diagnose belangrijk?: kop'
+      type: string
+    - name: diagnoseTekst
+      label: 'Waarom is een eerdere diagnose belangrijk?: tekst'
+      type: text
+    - name: onderzoekKop
+      label: 'Waarom is onderzoek nodig?: kop'
+      type: string
+    - name: onderzoekTekst
+      label: 'Waarom is onderzoek nodig?: tekst'
+      type: text
+    - name: bronnenKop
+      label: 'Betrouwbare bronnen: kop'
+      type: string
+    - name: bronnenTekst
+      label: 'Betrouwbare bronnen: tekst'
       type: text
   - name: bronnen
-    label: Betrouwbare bronnen
+    label: Betrouwbare bronnen (de vier kaartjes onderaan)
     type: file
     path: src/content/bronnen.json
     format: json
@@ -123,116 +191,332 @@ content:
       - name: url
         label: Link
         type: string
-- name: onderzoeksthemas
+- name: onderzoek
   label: Onderzoek
-  type: file
-  path: src/content/onderzoeksthemas.json
-  format: json
-  fields:
-  - name: items
-    label: Thema's
-    type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: '{number} {title}'
+  type: group
+  items:
+  - name: onderzoek-teksten
+    label: Teksten van de pagina
+    type: file
+    path: src/content/onderzoek.json
+    format: json
     fields:
-    - name: id
-      type: uuid
-      hidden: true
-    - name: number
-      label: Nummer (bijv. 01.)
+    - name: kopTitel
+      label: 'Bovenaan: titel'
       type: string
-    - name: title
-      label: Titel
-      type: string
-    - name: description
-      label: Beschrijving
+    - name: kopTekst
+      label: 'Bovenaan: tekst onder de titel'
       type: text
+    - name: artsCitaat
+      label: Citaat van de arts
+      type: text
+    - name: artsNaam
+      label: Naam van de arts
+      type: string
+    - name: artsFotograaf
+      label: Fotograaf van de foto
+      type: string
+    - name: themasKop
+      label: 'Onderzoeksthema''s: kop (de thema''s zelf staan onder "Onderzoeksthema''s")'
+      type: string
+    - name: themasTekst
+      label: 'Onderzoeksthema''s: tekst'
+      type: text
+    - name: steunKop
+      label: 'Welk onderzoek steunen wij?: kop'
+      type: string
+    - name: steunTekst
+      label: 'Welk onderzoek steunen wij?: tekst'
+      type: text
+    - name: voorstelKop
+      label: 'Onderzoeksvoorstel: kop'
+      type: string
+    - name: voorstelTekst
+      label: 'Onderzoeksvoorstel: tekst'
+      type: text
+  - name: onderzoeksthemas
+    label: Onderzoeksthema's (de vier kaartjes)
+    type: file
+    path: src/content/onderzoeksthemas.json
+    format: json
+    fields:
+    - name: items
+      label: Thema's
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{number} {title}'
+      fields:
+      - name: id
+        type: uuid
+        hidden: true
+      - name: number
+        label: Nummer (bijv. 01.)
+        type: string
+      - name: title
+        label: Titel
+        type: string
+      - name: description
+        label: Beschrijving
+        type: text
 - name: kom-in-actie
-  label: 'Kom in actie: werkzaamheden en planning'
+  label: Kom in actie
   type: file
   path: src/content/kom-in-actie.json
   format: json
   fields:
+  - name: kopTitel
+    label: 'Bovenaan: titel'
+    type: string
+  - name: kopTekst
+    label: 'Bovenaan: tekst onder de titel'
+    type: text
+  - name: planningKop
+    label: 'Werkzaamheden en planning: kop'
+    type: string
   - name: planningIntro
-    label: Inleiding
+    label: 'Werkzaamheden en planning: inleiding (ook op de ANBI-pagina)'
     type: text
   - name: planningDoelen
-    label: Wat we willen bereiken
+    label: 'Werkzaamheden en planning: wat we willen bereiken'
     type: string
     list: true
   - name: planningSlot
-    label: Slotzin
+    label: 'Werkzaamheden en planning: slotzin'
     type: text
   - name: planningOnderzoek
-    label: Stand van het onderzoek
+    label: 'Werkzaamheden en planning: stand van het onderzoek (roze kader)'
     type: text
-- name: team
-  label: 'Over ons: bestuur en team'
-  type: file
-  path: src/content/team.json
-  format: json
-  fields:
-  - name: items
-    label: Personen
-    type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: '{name} ({role})'
+  - name: actiesKop
+    label: 'Acties: kop'
+    type: string
+  - name: actiesTekst1
+    label: 'Acties: eerste alinea'
+    type: text
+  - name: actiesTekst2
+    label: 'Acties: tweede alinea'
+    type: text
+  - name: ideeenKop
+    label: 'Ideeën: kop boven de drie kaartjes'
+    type: string
+  - name: idee1Titel
+    label: 'Ideeën: kaartje 1, titel'
+    type: string
+  - name: idee1Tekst
+    label: 'Ideeën: kaartje 1, tekst'
+    type: text
+  - name: idee2Titel
+    label: 'Ideeën: kaartje 2, titel'
+    type: string
+  - name: idee2Tekst
+    label: 'Ideeën: kaartje 2, tekst'
+    type: text
+  - name: idee3Titel
+    label: 'Ideeën: kaartje 3, titel'
+    type: string
+  - name: idee3Tekst
+    label: 'Ideeën: kaartje 3, tekst'
+    type: text
+  - name: uitnodigingKop
+    label: 'Rode kaart met strandfoto: kop'
+    type: string
+  - name: uitnodigingTekst
+    label: 'Rode kaart met strandfoto: tekst'
+    type: text
+  - name: delenKop
+    label: 'Delen: kop'
+    type: string
+  - name: delenTekst
+    label: 'Delen: tekst'
+    type: text
+- name: over-ons
+  label: Over ons
+  type: group
+  items:
+  - name: over-ons-teksten
+    label: Teksten van de pagina
+    type: file
+    path: src/content/over-ons.json
+    format: json
     fields:
-    - name: id
-      type: uuid
-      hidden: true
-    - name: group
-      label: Groep
-      type: select
-      options:
-        values:
-        - Bestuur
-        - Projectteam
-        - Adviseurs
-        - Ambassadeurs
-    - name: name
-      label: Naam (zoals op de site)
+    - name: kopTitel
+      label: 'Bovenaan: titel'
       type: string
-    - name: officieleNaam
-      label: Volledige naam (ANBI-pagina)
-      type: string
-    - name: role
-      label: Functie
-      type: string
-    - name: bio
-      label: Korte beschrijving
+    - name: kopTekst
+      label: 'Bovenaan: tekst onder de titel'
       type: text
-    - name: photoUrl
-      label: Foto
-      type: image
-    - name: isPlaceholder
-      label: Nog tijdelijke tekst
-      type: boolean
-- name: anbi
-  label: ANBI-pagina (link onderaan elke pagina)
+    - name: verhaalKop
+      label: 'Verhaal van de oprichter: kop'
+      type: string
+    - name: verhaal1
+      label: 'Verhaal van de oprichter: eerste alinea'
+      type: text
+    - name: verhaal2
+      label: 'Verhaal van de oprichter: tweede alinea'
+      type: text
+    - name: verhaalCitaat
+      label: 'Verhaal van de oprichter: citaat (roze kader)'
+      type: text
+    - name: verhaalSlot
+      label: 'Verhaal van de oprichter: slotzin (woorden tussen ** worden vet)'
+      type: text
+    - name: missie
+      label: Onze missie
+      type: text
+    - name: visie
+      label: Onze visie
+      type: text
+    - name: transparantieKop
+      label: 'Transparantie: kop'
+      type: string
+    - name: transparantieTekst
+      label: 'Transparantie: tekst'
+      type: text
+  - name: team
+    label: Bestuur en team
+    type: file
+    path: src/content/team.json
+    format: json
+    fields:
+    - name: items
+      label: Personen
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name} ({role})'
+      fields:
+      - name: id
+        type: uuid
+        hidden: true
+      - name: group
+        label: Groep
+        type: select
+        options:
+          values:
+          - Bestuur
+          - Projectteam
+          - Adviseurs
+          - Ambassadeurs
+      - name: name
+        label: Naam (zoals op de site)
+        type: string
+      - name: officieleNaam
+        label: Volledige naam (ANBI-pagina)
+        type: string
+      - name: role
+        label: Functie
+        type: string
+      - name: bio
+        label: Korte beschrijving
+        type: text
+      - name: photoUrl
+        label: Foto
+        type: image
+      - name: isPlaceholder
+        label: Nog tijdelijke tekst
+        type: boolean
+- name: contact
+  label: Contact
   type: file
-  path: src/content/anbi.json
+  path: src/content/contact.json
   format: json
   fields:
-  - name: doelstelling
-    label: Doelstelling
+  - name: kopTitel
+    label: 'Bovenaan: titel'
+    type: string
+  - name: kopTekst
+    label: 'Bovenaan: tekst onder de titel'
     type: text
-  - name: beleidsplanSamenvatting
-    label: Hoofdlijnen beleidsplan
+- name: doneer
+  label: Doneer (en de bedankpagina)
+  type: file
+  path: src/content/doneer.json
+  format: json
+  fields:
+  - name: kopTitel
+    label: 'Bovenaan: titel'
+    type: string
+  - name: kopTekst
+    label: 'Bovenaan: tekst onder de titel'
     type: text
-  - name: beloningsbeleid
-    label: Beloningsbeleid
+  - name: overboekingKop
+    label: 'Overboeking: kop'
+    type: string
+  - name: overboekingTekst
+    label: 'Overboeking: tekst boven het rekeningnummer'
     type: text
-  - name: activiteitenverslag
-    label: Verslag van de activiteiten
+  - name: bestedingKop
+    label: 'Besteding van donaties: kop'
+    type: string
+  - name: bestedingTekst
+    label: 'Besteding van donaties: tekst'
     type: text
-  - name: financieleVerantwoording
-    label: Financiële verantwoording
+  - name: bedrijfKop
+    label: 'Liever als bedrijf bijdragen?: kop'
+    type: string
+  - name: bedrijfTekst
+    label: 'Liever als bedrijf bijdragen?: tekst'
     type: text
+  - name: bedanktTitel
+    label: 'Bedankpagina: titel'
+    type: string
+  - name: bedanktTekst
+    label: 'Bedankpagina: tekst'
+    type: text
+- name: onderaan
+  label: 'Onderaan de site: ANBI, privacy en cookies'
+  type: group
+  items:
+  - name: anbi
+    label: ANBI-pagina
+    type: file
+    path: src/content/anbi.json
+    format: json
+    fields:
+    - name: doelstelling
+      label: Doelstelling
+      type: text
+    - name: beleidsplanSamenvatting
+      label: Hoofdlijnen beleidsplan
+      type: text
+    - name: beloningsbeleid
+      label: Beloningsbeleid
+      type: text
+    - name: activiteitenverslag
+      label: Verslag van de activiteiten
+      type: text
+    - name: financieleVerantwoording
+      label: Financiële verantwoording
+      type: text
+  - name: privacy-cookies
+    label: Privacyverklaring en cookiebeleid
+    type: file
+    path: src/content/privacy-cookies.json
+    format: json
+    fields:
+    - name: privacyTitel
+      label: 'Privacyverklaring: titel'
+      type: string
+    - name: privacyTekst
+      label: 'Privacyverklaring: inleiding'
+      type: text
+    - name: privacyGegevensKop
+      label: 'Privacyverklaring: kop "welke gegevens"'
+      type: string
+    - name: privacyGegevensTekst
+      label: 'Privacyverklaring: welke gegevens'
+      type: text
+    - name: cookiesTitel
+      label: 'Cookiebeleid: titel'
+      type: string
+    - name: cookiesTekst1
+      label: 'Cookiebeleid: eerste alinea'
+      type: text
+    - name: cookiesTekst2
+      label: 'Cookiebeleid: tweede alinea'
+      type: text
 - name: stichting
   label: Gegevens van de stichting (e-mail, KvK, IBAN)
   type: file
@@ -279,5 +563,5 @@ content:
     type: boolean
     hidden: true
   - name: betaalkoppelingUitleg
-    label: "Doneerpagina: tekst zolang online doneren nog niet werkt"
+    label: 'Doneerpagina: tekst zolang online doneren nog niet werkt'
     type: text

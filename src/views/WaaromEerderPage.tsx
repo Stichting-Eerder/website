@@ -8,19 +8,15 @@ import {
   type PageRoute,
 } from '../data/eerderData';
 import { ResilientImage } from '../components/ReusableCards';
+import T from '../content/waarom-eerder.json';
+import { Rijk } from '../components/Rijk';
 
 interface WaaromEerderPageProps {
   onNavigate?: (page: PageRoute) => void;
 }
 
 export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate = navigate }) => {
-  const symptoms = [
-    'Een aanhoudend opgeblazen gevoel of een zichtbaar opgezette buik',
-    'Snel een vol gevoel hebben tijdens het eten of minder eetlust',
-    'Aanhoudende pijn of druk in de onderbuik of het bekkengebied',
-    'Vaker moeten plassen of plotselinge aandrang voelen',
-    'Veranderd ontlastingspatroon (zoals verstopping) of onverklaarbare vermoeidheid',
-  ];
+  const symptoms = T.klachten;
 
   return (
     <div className="bg-[#FAF8F7]">
@@ -28,14 +24,8 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
       <section className="kop-levendig border-b border-[#5B0117]/10 py-16 sm:py-24">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
           <p className="text-sm font-semibold text-[#8E1432] mb-3">Waarom EERDER?</p>
-          <h1 className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] max-w-3xl text-balance leading-[1.08]">
-            Waarom eerdere ontdekking van eierstokkanker zo dringend nodig is.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#4A2A33]">
-            Eierstokkanker wordt vaak pas gevonden als de ziekte zich al heeft uitgebreid. Begrijpen
-            waarom dat gebeurt, maakt direct duidelijk waarom onderzoek naar vroegere opsporing van
-            levensbelang is.
-          </p>
+          <h1 className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] max-w-3xl text-balance leading-[1.08]">{T.kopTitel}</h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#4A2A33]">{T.kopTekst}</p>
         </div>
       </section>
 
@@ -43,9 +33,7 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
       <section className="py-16 sm:py-20 border-b border-[#5B0117]/10" aria-labelledby="doelstelling-kop">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
           <p className="text-sm font-semibold text-[#8E1432] mb-2">Doelstelling en algemeen nut</p>
-          <h2 id="doelstelling-kop" className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] mb-10 max-w-3xl text-balance">
-            Waar Stichting Eerder voor staat
-          </h2>
+          <h2 id="doelstelling-kop" className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] mb-10 max-w-3xl text-balance">{T.doelenKop}</h2>
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {DOELEN.map((doel, i) => (
               <li key={i} className="rounded-2xl border border-[#5B0117]/12 bg-white p-7">
@@ -63,33 +51,14 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-7 space-y-10">
             <div>
-              <h2 className="font-serif-display text-2xl sm:text-3xl font-medium text-[#3E0110] mb-4">
-                Wat is eierstokkanker?
-              </h2>
-              <p className="text-base sm:text-lg leading-relaxed text-[#4A2A33]">
-                Bij eierstokkanker ontstaat een kwaadaardige tumor in één of beide eierstokken, of in
-                het uiteinde van de eileider. In Nederland krijgen elk jaar ongeveer 1.400 vrouwen
-                deze diagnose. De ziekte komt vooral voor bij vrouwen boven de vijftig jaar, maar kan
-                ook jongere vrouwen treffen — onder meer bij een erfelijke aanleg zoals een
-                BRCA1- of BRCA2-genmutatie.
-              </p>
+              <h2 className="font-serif-display text-2xl sm:text-3xl font-medium text-[#3E0110] mb-4">{T.watIsKop}</h2>
+              <p className="text-base sm:text-lg leading-relaxed text-[#4A2A33]">{T.watIsTekst}</p>
             </div>
 
             <div>
-              <h2 className="font-serif-display text-2xl sm:text-3xl font-medium text-[#3E0110] mb-4">
-                Waarom wordt eierstokkanker vaak laat ontdekt?
-              </h2>
-              <p className="text-base sm:text-lg leading-relaxed text-[#4A2A33] mb-4">
-                De eierstokken liggen diep in het kleine bekken, waar veel ruimte is. Een beginnende
-                tumor drukt daardoor lange tijd niet tegen andere organen en geeft in het begin
-                meestal geen duidelijke pijnklachten.
-              </p>
-              <p className="text-base sm:text-lg leading-relaxed text-[#4A2A33]">
-                Daar komt bij dat er in Nederland voor eierstokkanker{' '}
-                <strong>geen bewezen effectief bevolkingsonderzoek</strong> bestaat, zoals we dat
-                wel kennen bij borst-, darm- of baarmoederhalskanker. Bestaande testen, zoals een
-                uitstrijkje, sporen eierstokkanker niet op.
-              </p>
+              <h2 className="font-serif-display text-2xl sm:text-3xl font-medium text-[#3E0110] mb-4">{T.laatKop}</h2>
+              <p className="text-base sm:text-lg leading-relaxed text-[#4A2A33] mb-4">{T.laatTekst1}</p>
+              <p className="text-base sm:text-lg leading-relaxed text-[#4A2A33]"><Rijk tekst={T.laatTekst2} /></p>
             </div>
           </div>
 
@@ -101,7 +70,7 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
                 aspectClass="aspect-[4/3]"
                 className="rounded-[2rem]"
               />
-              <figcaption className="mt-3 text-sm text-[#5E454C]">Madelijne Kool in het ziekenhuis.</figcaption>
+              <figcaption className="mt-3 text-sm text-[#5E454C]">{T.fotoOnderschrift}</figcaption>
             </figure>
           </div>
         </div>
@@ -112,15 +81,8 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-6">
             <p className="text-sm font-semibold text-[#8E1432] mb-2">Klachten herkennen</p>
-            <h2 className="font-serif-display text-3xl font-medium text-[#3E0110] mb-4">
-              Welke klachten kunnen voorkomen?
-            </h2>
-            <p className="text-base leading-relaxed text-[#4A2A33] mb-6">
-              De eerste symptomen van eierstokkanker zijn vaak vaag en lijken op alledaagse
-              darm- of blaasklachten. Meestal hebben deze klachten een onschuldige oorzaak. Toch is
-              het belangrijk ze te herkennen wanneer ze nieuw zijn, vaker optreden en niet vanzelf
-              verdwijnen.
-            </p>
+            <h2 className="font-serif-display text-3xl font-medium text-[#3E0110] mb-4">{T.klachtenKop}</h2>
+            <p className="text-base leading-relaxed text-[#4A2A33] mb-6">{T.klachtenTekst}</p>
             <ul className="space-y-3 border-t border-[#5B0117]/12 pt-5">
               {symptoms.map((s, idx) => (
                 <li key={idx} className="flex items-start gap-3 text-base text-[#3E0110]">
@@ -135,15 +97,8 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
 
           <div className="lg:col-span-6 space-y-6">
             <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-7 sm:p-8">
-              <h3 className="font-serif-display text-xl font-medium text-[#5B0117] mb-3">
-                Wanneer naar de huisarts?
-              </h3>
-              <p className="text-base leading-relaxed text-[#4A2A33] mb-4">
-                Houden bovenstaande klachten — of een combinatie daarvan —{' '}
-                <strong>langer dan 2 tot 3 weken</strong> aan en gaan ze niet vanzelf over? Neem
-                dan contact op met je huisarts. Bij onverwacht vaginaal bloedverlies (na de
-                overgang of tussentijds) wordt geadviseerd direct contact op te nemen.
-              </p>
+              <h3 className="font-serif-display text-xl font-medium text-[#5B0117] mb-3">{T.huisartsKop}</h3>
+              <p className="text-base leading-relaxed text-[#4A2A33] mb-4"><Rijk tekst={T.huisartsTekst} /></p>
               <div className="border-t border-[#5B0117]/10 pt-3.5 space-y-2 text-xs leading-relaxed text-[#5E454C]">
                 <p>
                   Bronvermelding: volgens{' '}
@@ -187,9 +142,7 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
               <p className="text-xs font-semibold text-[#8E1432] mb-2">
                 Infographic · Stadium bij diagnose
               </p>
-              <h3 className="font-serif-display text-xl font-medium text-[#3E0110] mb-4">
-                Waarom een eerdere diagnose het verschil maakt
-              </h3>
+              <h3 className="font-serif-display text-xl font-medium text-[#3E0110] mb-4">{T.stadiumKop}</h3>
               <div className="space-y-4">
                 <div>
                   <div className="flex justify-between text-xs font-medium text-[#5E454C] mb-1.5">
@@ -242,10 +195,7 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
             “
           </span>
           <figure>
-            <blockquote className="font-serif-display italic font-normal text-balance text-2xl sm:text-3xl lg:text-[2.25rem] leading-[1.34] text-[#FAF8F7]">
-              Als ik eerder had geweten wat die vage buikpijn was, had ik een veel grotere kans
-              gehad om te overleven.
-            </blockquote>
+            <blockquote className="font-serif-display italic font-normal text-balance text-2xl sm:text-3xl lg:text-[2.25rem] leading-[1.34] text-[#FAF8F7]">{T.citaat}</blockquote>
             <figcaption className="mt-7 flex items-center justify-center gap-3.5">
               <span className="h-px w-8 bg-[#F3D5DC]/55" aria-hidden="true" />
               <cite className="not-italic text-sm sm:text-base font-medium tracking-wide text-[#F3D5DC]">
@@ -261,27 +211,12 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
       <section className="py-16 sm:py-20 border-b border-[#5B0117]/10">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-10">
           <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-8">
-            <h2 className="font-serif-display text-2xl font-medium text-[#3E0110] mb-4">
-              Waarom is een eerdere diagnose belangrijk?
-            </h2>
-            <p className="text-base leading-relaxed text-[#4A2A33]">
-              Wanneer eierstokkanker wordt vastgesteld terwijl de tumor nog niet is uitgezaaid naar
-              de buikholte of elders in het lichaam, is een gerichte operatie vaak beter mogelijk en
-              is de kans op langdurige overleving aanzienlijk groter. Bij ontdekking in een laat
-              stadium is de behandeling zwaarder en is de kans op terugkeer van de ziekte veel
-              groter.
-            </p>
+            <h2 className="font-serif-display text-2xl font-medium text-[#3E0110] mb-4">{T.diagnoseKop}</h2>
+            <p className="text-base leading-relaxed text-[#4A2A33]">{T.diagnoseTekst}</p>
           </div>
           <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-8">
-            <h2 className="font-serif-display text-2xl font-medium text-[#3E0110] mb-4">
-              Waarom is onderzoek nodig?
-            </h2>
-            <p className="text-base leading-relaxed text-[#4A2A33] mb-6">
-              De huidige opsporingsmogelijkheden — zoals een bloedtest naar het eiwit CA-125 of een
-              inwendige echo — zijn als algemene screening helaas nog niet betrouwbaar genoeg om
-              eierstokkanker betrouwbaar en vroeg bij grote groepen vrouwen te vinden. Daarom is
-              nieuw wetenschappelijk onderzoek onmisbaar.
-            </p>
+            <h2 className="font-serif-display text-2xl font-medium text-[#3E0110] mb-4">{T.onderzoekKop}</h2>
+            <p className="text-base leading-relaxed text-[#4A2A33] mb-6">{T.onderzoekTekst}</p>
             <button
               type="button"
               onClick={() => onNavigate('onderzoek')}
@@ -296,13 +231,8 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
       {/* Betrouwbare bronnen */}
       <section className="bg-[#F5EEF0] py-16 sm:py-20">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
-          <h2 className="font-serif-display text-2xl sm:text-3xl font-medium text-[#3E0110] mb-3">
-            Betrouwbare medische bronnen en organisaties
-          </h2>
-          <p className="text-sm text-[#5E454C] mb-8 max-w-2xl">
-            Stichting Eerder baseert zich uitsluitend op controleerbare informatie van erkende
-            Nederlandse medische en patiëntenorganisaties.
-          </p>
+          <h2 className="font-serif-display text-2xl sm:text-3xl font-medium text-[#3E0110] mb-3">{T.bronnenKop}</h2>
+          <p className="text-sm text-[#5E454C] mb-8 max-w-2xl">{T.bronnenTekst}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {MEDICAL_SOURCES.map((src) => (
               <a

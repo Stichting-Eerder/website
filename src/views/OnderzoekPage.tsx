@@ -6,6 +6,7 @@ import {
   RESEARCH_THEMES,
 } from '../data/eerderData';
 import { ResilientImage } from '../components/ReusableCards';
+import T from '../content/onderzoek.json';
 
 interface OnderzoekPageProps {
   onNavigate?: (page: PageRoute) => void;
@@ -18,15 +19,8 @@ export const OnderzoekPage: React.FC<OnderzoekPageProps> = ({ onNavigate = navig
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7">
             <p className="text-sm font-semibold text-[#8E1432] mb-3">Wetenschappelijk onderzoek</p>
-            <h1 className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] text-balance leading-[1.08]">
-              Onderzoek vandaag. EERDER ontdekken morgen.
-            </h1>
-            <p className="mt-6 text-lg leading-relaxed text-[#4A2A33] max-w-2xl">
-              Voor echte vooruitgang bij eierstokkanker is gericht wetenschappelijk onderzoek nodig.
-              Alleen door te investeren in betere diagnostiek en kennis over het ontstaan van de
-              ziekte, kunnen we toe werken naar methoden die eierstokkanker in een vroeger stadium
-              zichtbaar maken.
-            </p>
+            <h1 className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] text-balance leading-[1.08]">{T.kopTitel}</h1>
+            <p className="mt-6 text-lg leading-relaxed text-[#4A2A33] max-w-2xl">{T.kopTekst}</p>
           </div>
           <div className="lg:col-span-5">
             <figure>
@@ -37,12 +31,9 @@ export const OnderzoekPage: React.FC<OnderzoekPageProps> = ({ onNavigate = navig
                 className="rounded-[2rem]"
               />
               <figcaption className="mt-4 text-sm text-[#4A2A33]">
-                <blockquote className="mb-4 border-l-4 border-[#670626] pl-4 font-serif-display text-lg italic leading-snug text-[#3E0110]">
-                  “Het is van levensbelang om het in een vroeg stadium te ontdekken zodat we meer kans
-                  maken eierstokkanker te genezen.”
-                </blockquote>
-                <span className="font-semibold text-[#3E0110]">dr. Mignon van Gent</span>
-                <span className="block text-xs text-[#5E454C]">Fotograaf: Laura Ponchel</span>
+                <blockquote className="mb-4 border-l-4 border-[#670626] pl-4 font-serif-display text-lg italic leading-snug text-[#3E0110]">{T.artsCitaat}</blockquote>
+                <span className="font-semibold text-[#3E0110]">{T.artsNaam}</span>
+                <span className="block text-xs text-[#5E454C]">{T.artsFotograaf}</span>
               </figcaption>
             </figure>
           </div>
@@ -54,13 +45,8 @@ export const OnderzoekPage: React.FC<OnderzoekPageProps> = ({ onNavigate = navig
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
           <div className="max-w-2xl mb-12">
             <p className="text-sm font-semibold text-[#8E1432] mb-2">Aandachtsgebieden</p>
-            <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] mb-3">
-              Onderzoeksthema’s waarop Stichting Eerder zich richt
-            </h2>
-            <p className="text-base text-[#5E454C] leading-relaxed">
-              Wij richten onze fondsenwerving op wetenschappelijk onderzoek binnen vier samenhangende
-              thema’s rond vroege ontdekking.
-            </p>
+            <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] mb-3">{T.themasKop}</h2>
+            <p className="text-base text-[#5E454C] leading-relaxed">{T.themasTekst}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -87,25 +73,14 @@ export const OnderzoekPage: React.FC<OnderzoekPageProps> = ({ onNavigate = navig
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
           <div className="max-w-3xl mb-10">
             <p className="text-sm font-semibold text-[#8E1432] mb-2">Onderzoek</p>
-            <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] mb-4">
-              Welk onderzoek steunen wij?
-            </h2>
-            <p className="text-base sm:text-lg leading-relaxed text-[#4A2A33]">
-              Het bestuur is op dit moment in gesprek met medisch deskundigen om te bepalen welk
-              onderzoek we gaan steunen. Zodra dat bekend is, lees je hier welk onderzoek het is, wie
-              het uitvoert, hoeveel geld ervoor nodig is en hoe het ervoor staat.
-            </p>
+            <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] mb-4">{T.steunKop}</h2>
+            <p className="text-base sm:text-lg leading-relaxed text-[#4A2A33]">{T.steunTekst}</p>
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#5B0117]/12 bg-white p-6 sm:p-8">
             <div>
-              <h3 className="font-serif-display text-xl font-medium text-[#3E0110]">
-                Onderzoeksvoorstel indienen of steunen?
-              </h3>
-              <p className="text-sm text-[#5E454C] mt-1">
-                Onderzoekers kunnen via ons contactformulier in gesprek gaan; donateurs kunnen
-                direct bijdragen aan het onderzoeksfonds.
-              </p>
+              <h3 className="font-serif-display text-xl font-medium text-[#3E0110]">{T.voorstelKop}</h3>
+              <p className="text-sm text-[#5E454C] mt-1">{T.voorstelTekst}</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <button

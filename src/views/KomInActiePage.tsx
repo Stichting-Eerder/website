@@ -7,6 +7,7 @@ import {
   PLANNING,
 } from '../data/eerderData';
 import { ResilientImage, ShareBar } from '../components/ReusableCards';
+import T from '../content/kom-in-actie.json';
 
 interface KomInActiePageProps {
   activeTab?: ActionSubTab;
@@ -27,14 +28,8 @@ export const KomInActiePage: React.FC<KomInActiePageProps> = ({
           <p className="text-sm font-semibold text-[#8E1432] mb-3">
             Kom in actie
           </p>
-          <h1 className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] max-w-3xl text-balance leading-[1.08]">
-            Samen in beweging voor eerdere ontdekking.
-          </h1>
-          <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-[#4A2A33]">
-            Stichting Eerder is op dit moment achter de schermen hard bezig met het opzetten van
-            acties om aandacht te wekken voor eerdere opsporing van eierstokkanker en geld op te
-            halen voor wetenschappelijk onderzoek.
-          </p>
+          <h1 className="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight text-[#3E0110] max-w-3xl text-balance leading-[1.08]">{T.kopTitel}</h1>
+          <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-[#4A2A33]">{T.kopTekst}</p>
         </div>
       </section>
 
@@ -43,9 +38,7 @@ export const KomInActiePage: React.FC<KomInActiePageProps> = ({
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           <div className="lg:col-span-6 space-y-5">
             <p className="text-sm font-semibold text-[#8E1432]">Werkzaamheden en planning</p>
-            <h2 id="planning-kop" className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] text-balance leading-[1.14]">
-              Wat we in 2027 willen bereiken.
-            </h2>
+            <h2 id="planning-kop" className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] text-balance leading-[1.14]">{T.planningKop}</h2>
             <p className="text-base sm:text-lg leading-relaxed text-[#4A2A33]">{PLANNING.intro}</p>
           </div>
           <div className="lg:col-span-6">
@@ -76,58 +69,31 @@ export const KomInActiePage: React.FC<KomInActiePageProps> = ({
               <p className="font-mono-tabular text-xs font-medium uppercase tracking-wider text-[#8E1432]">
                 Actiemogelijkheden · In voorbereiding
               </p>
-              <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] text-balance leading-[1.14]">
-                Onze acties krijgen vorm — en jouw idee is nu al welkom.
-              </h2>
-              <p className="text-base sm:text-lg leading-relaxed text-[#4A2A33]">
-                We willen acties neerzetten die mensen echt verbinden: laagdrempelig, creatief en
-                met directe betekenis voor vrouwen en hun families. Zodra de eerste
-                actiemogelijkheden en campagnes klaar zijn om te starten, vind je ze hier
-                overzichtelijk terug.
-              </p>
-              <p className="text-base leading-relaxed text-[#5E454C]">
-                Heb je zelf al een mooi plan om geld in te zamelen of aandacht te vragen voor
-                Stichting Eerder? Wacht dan niet tot onze eigen acties klaar zijn, maar deel je idee nu al met ons.
-              </p>
+              <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-[#3E0110] text-balance leading-[1.14]">{T.actiesKop}</h2>
+              <p className="text-base sm:text-lg leading-relaxed text-[#4A2A33]">{T.actiesTekst1}</p>
+              <p className="text-base leading-relaxed text-[#5E454C]">{T.actiesTekst2}</p>
             </div>
 
             {/* Three open inspiration directions */}
             <div className="border-t border-[#5B0117]/12 pt-7">
-              <p className="text-sm font-semibold text-[#3E0110] mb-5">
-                Waar kun je bijvoorbeeld aan denken?
-              </p>
+              <p className="text-sm font-semibold text-[#3E0110] mb-5">{T.ideeenKop}</p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-5">
                   <p className="font-mono-tabular text-xs font-semibold text-[#8E1432] mb-2">01.</p>
-                  <h3 className="font-serif-display text-lg font-medium text-[#3E0110] mb-1.5">
-                    Persoonlijk initiatief
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#5E454C]">
-                    Een sportieve uitdaging, benefietdiner, verjaardagscollecte of actie met familie
-                    en vrienden.
-                  </p>
+                  <h3 className="font-serif-display text-lg font-medium text-[#3E0110] mb-1.5">{T.idee1Titel}</h3>
+                  <p className="text-sm leading-relaxed text-[#5E454C]">{T.idee1Tekst}</p>
                 </div>
 
                 <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-5">
                   <p className="font-mono-tabular text-xs font-semibold text-[#8E1432] mb-2">02.</p>
-                  <h3 className="font-serif-display text-lg font-medium text-[#3E0110] mb-1.5">
-                    Bedrijf of team
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#5E454C]">
-                    Samen met collega’s in beweging komen, een interne actie opzetten of bijdragen
-                    als partner.
-                  </p>
+                  <h3 className="font-serif-display text-lg font-medium text-[#3E0110] mb-1.5">{T.idee2Titel}</h3>
+                  <p className="text-sm leading-relaxed text-[#5E454C]">{T.idee2Tekst}</p>
                 </div>
 
                 <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-5">
                   <p className="font-mono-tabular text-xs font-semibold text-[#8E1432] mb-2">03.</p>
-                  <h3 className="font-serif-display text-lg font-medium text-[#3E0110] mb-1.5">
-                    Creatief of lokaal
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#5E454C]">
-                    Een kunst-, school-, buurt- of verenigingsactie om het gesprek over vroegere
-                    opsporing aan te wakkeren.
-                  </p>
+                  <h3 className="font-serif-display text-lg font-medium text-[#3E0110] mb-1.5">{T.idee3Titel}</h3>
+                  <p className="text-sm leading-relaxed text-[#5E454C]">{T.idee3Tekst}</p>
                 </div>
               </div>
             </div>
@@ -173,14 +139,8 @@ export const KomInActiePage: React.FC<KomInActiePageProps> = ({
               </div>
 
               <div className="p-7 sm:p-8 space-y-5">
-                <h3 className="font-serif-display text-2xl sm:text-3xl font-medium leading-snug">
-                  Heb jij een idee voor een actie?
-                </h3>
-                <p className="text-sm sm:text-base leading-relaxed text-[#F2DEE2]">
-                  Of het nu een uitgewerkt plan is of nog een eerste vonkje: vertel het ons via
-                  contact. Samen kijken we hoe we jouw idee kunnen laten landen en zoveel mogelijk
-                  aandacht en steun voor onderzoek kunnen ophalen.
-                </p>
+                <h3 className="font-serif-display text-2xl sm:text-3xl font-medium leading-snug">{T.uitnodigingKop}</h3>
+                <p className="text-sm sm:text-base leading-relaxed text-[#F2DEE2]">{T.uitnodigingTekst}</p>
 
                 <button
                   type="button"
@@ -193,12 +153,8 @@ export const KomInActiePage: React.FC<KomInActiePageProps> = ({
             </div>
 
             <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-6 space-y-3">
-              <p className="text-sm font-semibold text-[#3E0110]">
-                Nu al helpen? Deel het verhaal van Stichting Eerder
-              </p>
-              <p className="text-xs leading-relaxed text-[#5E454C]">
-                Aandacht vragen begint bij één gesprek. Deel onze pagina met mensen om je heen.
-              </p>
+              <p className="text-sm font-semibold text-[#3E0110]">{T.delenKop}</p>
+              <p className="text-xs leading-relaxed text-[#5E454C]">{T.delenTekst}</p>
               <ShareBar title="Kom in actie voor Stichting Eerder" />
             </div>
           </div>
