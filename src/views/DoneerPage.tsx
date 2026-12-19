@@ -1,5 +1,5 @@
 import { navigate } from '../lib/navigate';
-import React from 'react';
+import React, { useState } from 'react';
 import {
   type PageRoute,
   SITE_META,
@@ -13,6 +13,18 @@ interface DoneerPageProps {
 
 export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navigate }) => {
   const heeftIban = !!SITE_META.iban && !SITE_META.iban.startsWith('[');
+  const [gekopieerd, setGekopieerd] = useState(false);
+
+  // Kopieer het rekeningnummer zonder spaties, zodat het in elke bank-app werkt.
+  const kopieerIban = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_META.iban.replace(/\s+/g, ''));
+      setGekopieerd(true);
+      window.setTimeout(() => setGekopieerd(false), 2500);
+    } catch {
+      setGekopieerd(false);
+    }
+  };
 
   if (mode === 'bedankt') {
     return (
@@ -81,14 +93,26 @@ export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navig
                       Doneren via een overboeking
                     </h2>
                     <p className="mt-3 text-base leading-relaxed text-[#4A2A33]">
-                      {SITE_META.paymentIntegrationNote} Tot die tijd kun je een gift overmaken naar de
-                      rekening van de stichting.
+                      Online doneren met iDEAL komt binnenkort. Wil je nu al geven? Maak dan je gift over
+                      naar de rekening van de stichting. Elk bedrag helpt.
                     </p>
                   </div>
                   <dl className="divide-y divide-[#5B0117]/10 rounded-xl border border-[#5B0117]/12 text-sm">
                     <div className="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-[160px_1fr]">
                       <dt className="text-[#5E454C]">Rekeningnummer</dt>
-                      <dd className="font-mono-tabular text-base font-semibold text-[#3E0110]">{SITE_META.iban}</dd>
+                      <dd className="flex flex-wrap items-center gap-3">
+                        <span className="font-mono-tabular text-base sm:text-lg font-semibold text-[#3E0110] select-all">
+                          {SITE_META.iban}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={kopieerIban}
+                          className="rounded-full border border-[#5B0117]/25 px-4 py-2 text-sm font-semibold text-[#5B0117] hover:bg-[#F5EEF0] min-h-[40px]"
+                          aria-live="polite"
+                        >
+                          {gekopieerd ? 'Gekopieerd' : 'Kopieer'}
+                        </button>
+                      </dd>
                     </div>
                     <div className="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-[160px_1fr]">
                       <dt className="text-[#5E454C]">Ten name van</dt>

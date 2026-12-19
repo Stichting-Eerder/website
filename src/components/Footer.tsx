@@ -1,6 +1,7 @@
 import { pageUrl } from '../lib/navigate';
 import React from 'react';
 import {
+  NAV_ITEMS,
   SITE_META,
 } from '../data/eerderData';
 import { EerderLogo } from './EerderLogo';
@@ -30,32 +31,15 @@ export const Footer: React.FC = () => {
           {/* Navigation */}
           <div>
             <h3 className="text-sm font-semibold text-white mb-4">Navigatie</h3>
+            {/* Dezelfde onderdelen als het menu bovenaan (NAV_ITEMS), plus Doneer. */}
             <ul className="space-y-2.5 text-sm text-[#F2DEE2]">
-              <li>
-                <a href={pageUrl('home')} className="hover:text-white hover:underline underline-offset-4">
-                  Home
-                </a>
-              </li>
-              <li>
-                <a href={pageUrl('waarom-eerder')} className="hover:text-white hover:underline underline-offset-4">
-                  Waarom EERDER?
-                </a>
-              </li>
-              <li>
-                <a href={pageUrl('onderzoek')} className="hover:text-white hover:underline underline-offset-4">
-                  Onderzoek
-                </a>
-              </li>
-              <li>
-                <a href={pageUrl('kom-in-actie')} className="hover:text-white hover:underline underline-offset-4">
-                  Kom in actie
-                </a>
-              </li>
-              <li>
-                <a href={pageUrl('over-ons')} className="hover:text-white hover:underline underline-offset-4">
-                  Over ons
-                </a>
-              </li>
+              {NAV_ITEMS.map((item) => (
+                <li key={item.id}>
+                  <a href={pageUrl(item.id)} className="hover:text-white hover:underline underline-offset-4">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
               <li>
                 <a href={pageUrl('doneer')} className="font-semibold text-[#F9E8EC] hover:text-white hover:underline underline-offset-4">
                   Doneer
@@ -68,11 +52,6 @@ export const Footer: React.FC = () => {
           <div>
             <h3 className="text-sm font-semibold text-white mb-4">Contact &amp; Verantwoording</h3>
             <ul className="space-y-2.5 text-sm text-[#F2DEE2]">
-              <li>
-                <a href={pageUrl('contact')} className="hover:text-white hover:underline underline-offset-4">
-                  Contactformulier
-                </a>
-              </li>
               <li className="text-xs text-[#DEC2C8]"><a href={`mailto:${SITE_META.emailPlaceholder}`} className="hover:text-white hover:underline underline-offset-4">{SITE_META.emailPlaceholder}</a></li>
               <li className="pt-1">
                 <a href={pageUrl('anbi')} className="hover:text-white hover:underline underline-offset-4">
