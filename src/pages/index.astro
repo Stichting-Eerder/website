@@ -120,7 +120,10 @@ const label = 'text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]'
         <p class="mt-6 text-base leading-relaxed text-[#4A2A33] sm:text-lg">
           {v.onderzoekTekst}
         </p>
-        <a href="/doneer/" class={`mt-8 ${knopDonker}`}>Doneer direct</a>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/doneer/" class={knopDonker}>Doneer direct</a>
+          <a href="/onderzoek/" class={knopLicht}>Meer over het onderzoek</a>
+        </div>
       </div>
       {heeftArtsFoto && (
         <figure class="lg:col-span-5">
