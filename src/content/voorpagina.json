@@ -1,15 +1,27 @@
 {
-  "titel": "Eerder eierstokkanker ontdekken, red levens!",
+  "titel": "Eerder eierstokkanker ontdekken redt levens!",
   "citaat": "‘Voor mij is het te laat, maar voor mijn 4 dochters en alle andere vrouwen wil ik dat er een manier komt om eierstokkanker eerder op te sporen.’",
   "citaatNaam": "Madelijne Kool",
   "citaatRol": "oprichter",
   "tweedeCitaat": "“Als ik eerder had geweten wat die vage buikpijn was, had ik een veel grotere kans gehad om te overleven.”",
   "waaromKop": "De overlevingskans bij eierstokkanker is de afgelopen 20 jaar niet of nauwelijks verbeterd.",
   "feiten": [
-    { "getal": "1.400+", "tekst": "Elk jaar krijgen meer dan 1400 vrouwen de diagnose eierstokkanker." },
-    { "getal": "3 van 4", "tekst": "Bij driekwart van de diagnoses wordt het te laat ontdekt." },
-    { "getal": "15%", "tekst": "Slechts 15% overleeft het na 5 jaar." },
-    { "getal": "1.000", "tekst": "Per jaar overlijden 1000 vrouwen aan deze sluipmoordenaar." }
+    {
+      "getal": "1.400+",
+      "tekst": "Elk jaar krijgen meer dan 1400 vrouwen de diagnose eierstokkanker."
+    },
+    {
+      "getal": "3 van 4",
+      "tekst": "Bij driekwart van de diagnoses wordt het te laat ontdekt."
+    },
+    {
+      "getal": "15%",
+      "tekst": "Slechts 15% overleeft het na 5 jaar."
+    },
+    {
+      "getal": "1.000",
+      "tekst": "Per jaar overlijden 1000 vrouwen aan deze sluipmoordenaar."
+    }
   ],
   "feitenSlotzin": "Dat maakt eierstokkanker tot de meest dodelijke gynaecologische kanker.",
   "waaromTekst": "Stichting Eerder wil ervoor zorgen dat er een test of manier komt om eierstokkanker eerder op te sporen. Dat redt levens. Hiervoor is aandacht en geld voor onderzoek nodig. Stichting Eerder zet zich hiervoor met hart en ziel in.",
