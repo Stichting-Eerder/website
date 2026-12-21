@@ -100,6 +100,18 @@ content:
     - name: kopTekst
       label: 'Bovenaan: tekst onder de titel'
       type: text
+    - name: diagnoseKop
+      label: 'Waarom is een eerdere diagnose belangrijk?: kop'
+      type: string
+    - name: diagnoseTekst
+      label: 'Waarom is een eerdere diagnose belangrijk?: tekst'
+      type: text
+    - name: onderzoekKop
+      label: 'Waarom is onderzoek nodig?: kop'
+      type: string
+    - name: onderzoekTekst
+      label: 'Waarom is onderzoek nodig?: tekst'
+      type: text
     - name: doelenKop
       label: 'Doelstelling: kop'
       type: string
@@ -149,18 +161,6 @@ content:
       type: string
     - name: citaat
       label: Citaat van Madelijne (rode band)
-      type: text
-    - name: diagnoseKop
-      label: 'Waarom is een eerdere diagnose belangrijk?: kop'
-      type: string
-    - name: diagnoseTekst
-      label: 'Waarom is een eerdere diagnose belangrijk?: tekst'
-      type: text
-    - name: onderzoekKop
-      label: 'Waarom is onderzoek nodig?: kop'
-      type: string
-    - name: onderzoekTekst
-      label: 'Waarom is onderzoek nodig?: tekst'
       type: text
     - name: bronnenKop
       label: 'Betrouwbare bronnen: kop'

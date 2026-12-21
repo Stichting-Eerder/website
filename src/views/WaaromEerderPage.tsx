@@ -29,6 +29,27 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
         </div>
       </section>
 
+      {/* Waarom is eerdere diagnose belangrijk & Waarom onderzoek nodig */}
+      <section className="py-16 sm:py-20 border-b border-[#5B0117]/10">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-8">
+            <h2 className="font-serif-display text-2xl font-medium text-[#3E0110] mb-4">{T.diagnoseKop}</h2>
+            <p className="text-base leading-relaxed text-[#4A2A33]">{T.diagnoseTekst}</p>
+          </div>
+          <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-8">
+            <h2 className="font-serif-display text-2xl font-medium text-[#3E0110] mb-4">{T.onderzoekKop}</h2>
+            <p className="text-base leading-relaxed text-[#4A2A33] mb-6">{T.onderzoekTekst}</p>
+            <button
+              type="button"
+              onClick={() => onNavigate('onderzoek')}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#5B0117] hover:text-[#8E1432]"
+            >
+              <span>Bekijk de onderzoeksthema’s van Stichting Eerder</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* Doelstelling en algemeen nut (ANBI) */}
       <section className="py-16 sm:py-20 border-b border-[#5B0117]/10" aria-labelledby="doelstelling-kop">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
@@ -204,27 +225,6 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
               <span className="h-px w-8 bg-[#F3D5DC]/55" aria-hidden="true" />
             </figcaption>
           </figure>
-        </div>
-      </section>
-
-      {/* Waarom is eerdere diagnose belangrijk & Waarom onderzoek nodig */}
-      <section className="py-16 sm:py-20 border-b border-[#5B0117]/10">
-        <div className="mx-auto max-w-[1180px] px-4 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-10">
-          <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-8">
-            <h2 className="font-serif-display text-2xl font-medium text-[#3E0110] mb-4">{T.diagnoseKop}</h2>
-            <p className="text-base leading-relaxed text-[#4A2A33]">{T.diagnoseTekst}</p>
-          </div>
-          <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-8">
-            <h2 className="font-serif-display text-2xl font-medium text-[#3E0110] mb-4">{T.onderzoekKop}</h2>
-            <p className="text-base leading-relaxed text-[#4A2A33] mb-6">{T.onderzoekTekst}</p>
-            <button
-              type="button"
-              onClick={() => onNavigate('onderzoek')}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#5B0117] hover:text-[#8E1432]"
-            >
-              <span>Bekijk de onderzoeksthema’s van Stichting Eerder</span>
-            </button>
-          </div>
         </div>
       </section>
 
