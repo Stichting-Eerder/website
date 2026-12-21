@@ -20,6 +20,8 @@ const knopDonker =
   'inline-block rounded-full bg-[#5B0117] px-8 py-4 text-base sm:text-lg font-semibold text-white shadow-[0_12px_30px_-12px_rgba(91,1,23,0.6)] transition hover:bg-[#3E0110] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B0117]';
 const knopLicht =
   'inline-block rounded-full border-2 border-[#5B0117] px-8 py-[14px] text-base sm:text-lg font-semibold text-[#5B0117] transition hover:bg-[#5B0117] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B0117]';
+// Een lege regel in Pages CMS begint een nieuwe alinea.
+const alineas = (t: string) => (t || '').split(/\n\s*\n/).map((a) => a.trim()).filter(Boolean);
 const label = 'text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]';
 ---
 
@@ -102,9 +104,9 @@ const label = 'text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]'
           {v.feitenSlotzin}
         </p>
       </div>
-      <p class="mt-10 max-w-[760px] text-base leading-relaxed text-[#4A2A33] sm:text-lg">
-        {v.waaromTekst}
-      </p>
+      {alineas(v.waaromTekst).map((a, i) => (
+        <p class={`${i === 0 ? 'mt-10' : 'mt-4'} max-w-[760px] text-base leading-relaxed text-[#4A2A33] sm:text-lg`}>{a}</p>
+      ))}
       <a href="/waarom-eerder/" class={`mt-8 ${knopLicht}`}>Meer over eierstokkanker</a>
     </div>
   </section>
@@ -117,16 +119,16 @@ const label = 'text-sm font-semibold uppercase tracking-[0.18em] text-[#8E1432]'
         <h2 id="onderzoek-kop" class="mt-5 font-serif-display text-3xl font-medium leading-tight text-[#3E0110] sm:text-4xl text-balance">
           {v.onderzoekKop}
         </h2>
-        <p class="mt-6 text-base leading-relaxed text-[#4A2A33] sm:text-lg">
-          {v.onderzoekTekst}
-        </p>
+        {alineas(v.onderzoekTekst).map((a, i) => (
+          <p class={`${i === 0 ? 'mt-6' : 'mt-4'} text-base leading-relaxed text-[#4A2A33] sm:text-lg`}>{a}</p>
+        ))}
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="/doneer/" class={knopDonker}>Doneer direct</a>
           <a href="/onderzoek/" class={knopLicht}>Meer over het onderzoek</a>
         </div>
       </div>
       {heeftArtsFoto && (
-        <figure class="lg:col-span-5">
+        <figure class="mx-auto w-full max-w-[340px] lg:col-span-5 lg:max-w-[360px]">
           <div class="overflow-hidden rounded-[2rem]">
             <img src={artsFoto} alt={v.artsNaam} class="block aspect-[4/5] w-full object-cover" loading="lazy" />
           </div>

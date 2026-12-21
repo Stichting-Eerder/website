@@ -23,7 +23,7 @@ export const OnderzoekPage: React.FC<OnderzoekPageProps> = ({ onNavigate = navig
             <p className="mt-6 text-lg leading-relaxed text-[#4A2A33] max-w-2xl">{T.kopTekst}</p>
           </div>
           <div className="lg:col-span-5">
-            <figure>
+            <figure className="mx-auto w-full max-w-[340px] lg:max-w-[360px]">
               <ResilientImage
                 src={IMAGES.arts}
                 alt="Dr. Mignon van Gent"
