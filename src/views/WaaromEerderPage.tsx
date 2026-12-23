@@ -192,16 +192,16 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
                 })}
               </ol>
               <p className="mt-4 text-xs leading-relaxed text-[#5E454C]">
-                Bron: IKNL / Nederlandse Kankerregistratie. Raadpleeg{' '}
+                Bron:{' '}
                 <a
-                  href="https://iknl.nl/kankersoorten/eierstokkanker"
+                  href="https://www.kanker.nl/kankersoorten/eierstokkanker"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline font-medium text-[#5B0117]"
                 >
-                  IKNL.nl
-                </a>{' '}
-                voor de actuele tabellen.
+                  Kanker.nl
+                </a>
+                .
               </p>
             </figure>
           </div>
