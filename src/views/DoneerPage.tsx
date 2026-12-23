@@ -80,7 +80,17 @@ export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navig
                 <>
                   <div>
                     <h2 className="font-serif-display text-2xl sm:text-3xl font-medium text-[#3E0110]">{T.overboekingKop}</h2>
-                    <p className="mt-3 text-base leading-relaxed text-[#4A2A33]">{T.overboekingTekst}</p>
+                    <div className="mt-5 grid grid-cols-1 items-center gap-6 sm:grid-cols-[200px_1fr]">
+                      <img
+                        src="/images/qr-doneren.png"
+                        alt="QR-code om met je bank-app een gift over te maken aan Stichting Eerder"
+                        width="400"
+                        height="400"
+                        className="mx-auto block h-[200px] w-[200px] rounded-xl border border-[#5B0117]/12 bg-white p-2"
+                      />
+                      <p className="text-base leading-relaxed text-[#4A2A33]">{T.overboekingTekst}</p>
+                    </div>
+                    <p className="mt-6 text-base font-medium text-[#3E0110]">{T.ibanTekst}</p>
                   </div>
                   <dl className="divide-y divide-[#5B0117]/10 rounded-xl border border-[#5B0117]/12 text-sm">
                     <div className="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-[160px_1fr]">
@@ -108,6 +118,7 @@ export const DoneerPage: React.FC<DoneerPageProps> = ({ mode, onNavigate = navig
                       <dd className="text-[#3E0110]">Gift</dd>
                     </div>
                   </dl>
+                  <p className="text-base leading-relaxed text-[#3E0110]">{T.dankTekst}</p>
                 </>
               ) : (
                 <div>

@@ -28,8 +28,29 @@
   ],
   "huisartsKop": "Wanneer naar de huisarts?",
   "huisartsTekst": "Houden bovenstaande klachten, of een combinatie daarvan, langer dan 2 tot 3 weken aan en gaan ze niet vanzelf over? Neem dan contact op met je huisarts. Bij onverwacht vaginaal bloedverlies (na de overgang of tussentijds) wordt geadviseerd direct contact op te nemen.",
-  "stadiumKop": "Waarom een eerdere diagnose het verschil maakt",
+  "stadiumKop": "Wat is de overleving van eierstokkanker per stadium?",
   "citaat": "Als ik eerder had geweten wat die vage buikpijn was, had ik een veel grotere kans gehad om te overleven.",
   "bronnenKop": "Betrouwbare medische bronnen en organisaties",
-  "bronnenTekst": "Stichting Eerder baseert zich uitsluitend op controleerbare informatie van erkende Nederlandse medische en patiëntenorganisaties."
+  "bronnenTekst": "Stichting Eerder baseert zich uitsluitend op controleerbare informatie van erkende Nederlandse medische en patiëntenorganisaties.",
+  "stadiumOndertitel": "De overleving van eierstokkanker verschilt per stadium.",
+  "stadiumKolomLinks": "Stadium",
+  "stadiumKolomRechts": "Na 5 jaar leeft",
+  "stadia": [
+    {
+      "stadium": "1",
+      "procent": 89
+    },
+    {
+      "stadium": "2",
+      "procent": 74
+    },
+    {
+      "stadium": "3",
+      "procent": 30
+    },
+    {
+      "stadium": "4",
+      "procent": 15
+    }
+  ]
 }

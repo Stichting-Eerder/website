@@ -1,8 +1,10 @@
 {
   "kopTitel": "Jouw bijdrage kan het verschil maken.",
   "kopTekst": "Elke donatie helpt Stichting Eerder om onderzoek naar eerdere ontdekking van eierstokkanker te ondersteunen.",
-  "overboekingKop": "Doneren via een overboeking",
-  "overboekingTekst": "Online doneren met iDEAL komt binnenkort. Wil je nu al geven? Maak dan je gift over naar de rekening van de stichting. Elk bedrag helpt.",
+  "overboekingKop": "Doneer met je bank-app",
+  "overboekingTekst": "Door deze QR-code te scannen met jouw bank-app, kun je gemakkelijk en veilig jouw gift overmaken. Het over te maken bedrag kun je zelf wijzigen in een bedrag tussen 0,01 en 5000 euro.",
+  "ibanTekst": "Lukt het scannen niet? Kopieer dan hier het rekeningnummer.",
+  "dankTekst": "Alvast heel veel dank voor jouw bijdrage aan het onderzoek om eierstokkanker eerder te kunnen opsporen!",
   "bestedingKop": "Besteding van donaties",
   "bestedingTekst": "Stichting Eerder streeft ernaar om ontvangen donaties zo direct mogelijk ten goede te laten komen aan wetenschappelijk onderzoek naar eerdere ontdekking van eierstokkanker en noodzakelijke bewustwording.",
   "bedrijfKop": "Liever als bedrijf bijdragen?",
