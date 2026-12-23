@@ -158,47 +158,52 @@ export const WaaromEerderPage: React.FC<WaaromEerderPageProps> = ({ onNavigate =
               </div>
             </div>
 
-            {/* Clean Visual Infographic: Early vs Late */}
-            <div className="rounded-2xl border border-[#5B0117]/12 bg-white p-7 sm:p-8">
-              <p className="text-xs font-semibold text-[#8E1432] mb-2">
-                Infographic · Stadium bij diagnose
-              </p>
-              <h3 className="font-serif-display text-xl font-medium text-[#3E0110] mb-4">{T.stadiumKop}</h3>
-              <div className="space-y-4">
-                <div>
-                  <div className="flex justify-between text-xs font-medium text-[#5E454C] mb-1.5">
-                    <span>Ontdekking in een vroeg stadium (beperkt tot eierstokken)</span>
-                    <span className="font-mono-tabular text-[#5B0117]">Betere behandelopties</span>
-                  </div>
-                  <div className="h-3 w-full rounded-full bg-[#ECE0E3] overflow-hidden">
-                    <div className="h-full w-4/5 rounded-full bg-[#A62444]" />
-                  </div>
-                </div>
-                <div>
-                  <div className="flex justify-between text-xs font-medium text-[#5E454C] mb-1.5">
-                    <span>Huidige praktijk: vaker pas in gevorderd stadium (III / IV)</span>
-                    <span className="font-mono-tabular text-[#3E0110]">Ingrijpender verloop</span>
-                  </div>
-                  <div className="h-3 w-full rounded-full bg-[#ECE0E3] overflow-hidden">
-                    <div className="h-full w-1/3 rounded-full bg-[#5B0117]" />
-                  </div>
-                </div>
+            {/* Infographic: overleving per stadium (cijfers in waarom-eerder.json) */}
+            <figure className="rounded-2xl border border-[#5B0117]/12 bg-white p-7 sm:p-8">
+              <p className="text-xs font-semibold text-[#8E1432] mb-2">Infographic</p>
+              <h3 className="font-serif-display text-xl sm:text-2xl font-medium text-[#3E0110] text-balance">{T.stadiumKop}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#5E454C]">{T.stadiumOndertitel}</p>
+              <div className="mt-6 flex justify-between text-xs font-medium text-[#5E454C]" aria-hidden="true">
+                <span>{T.stadiumKolomLinks}</span>
+                <span>{T.stadiumKolomRechts}</span>
               </div>
+              <ol className="mt-2 space-y-3">
+                {T.stadia.map((s, i) => {
+                  const kleuren = ['#C2405F', '#8E1432', '#670626', '#3E0110'];
+                  const procent = Math.max(0, Math.min(100, Number(s.procent) || 0));
+                  return (
+                    <li key={i} className="grid grid-cols-[1.5rem_1fr_3rem] items-center gap-3">
+                      <span className="font-mono-tabular text-sm font-semibold text-[#3E0110]">
+                        <span className="sr-only">{T.stadiumKolomLinks} </span>
+                        {s.stadium}
+                      </span>
+                      <span className="block h-8 w-full overflow-hidden rounded-md bg-[#F3E6E9]" aria-hidden="true">
+                        <span
+                          className="block h-full rounded-md"
+                          style={{ width: `${procent}%`, backgroundColor: kleuren[i % kleuren.length] }}
+                        />
+                      </span>
+                      <span className="text-right font-mono-tabular text-sm font-semibold text-[#3E0110]">
+                        <span className="sr-only">{T.stadiumKolomRechts} </span>
+                        {procent}%
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
               <p className="mt-4 text-xs leading-relaxed text-[#5E454C]">
-                Bronvermelding: volgens IKNL / Nederlandse Kankerregistratie liggen de
-                overlevingskansen bij ontdekking in stadium I aanzienlijk hoger dan bij stadium III
-                of IV. Raadpleeg{' '}
+                Bron:{' '}
                 <a
-                  href="https://iknl.nl/kankersoorten/eierstokkanker"
+                  href="https://www.kanker.nl/kankersoorten/eierstokkanker"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline font-medium text-[#5B0117]"
                 >
-                  IKNL.nl
-                </a>{' '}
-                voor de actuele tabellen.
+                  Kanker.nl
+                </a>
+                .
               </p>
-            </div>
+            </figure>
           </div>
         </div>
       </section>

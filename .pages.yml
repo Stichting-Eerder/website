@@ -157,8 +157,31 @@ content:
       label: 'Wanneer naar de huisarts?: tekst (woorden tussen ** worden vet)'
       type: text
     - name: stadiumKop
-      label: 'Vroeg of laat ontdekt: kop'
+      label: 'Infographic overleving: kop'
       type: string
+    - name: stadiumOndertitel
+      label: 'Infographic overleving: zin onder de kop'
+      type: string
+    - name: stadiumKolomLinks
+      label: 'Infographic overleving: kopje links'
+      type: string
+    - name: stadiumKolomRechts
+      label: 'Infographic overleving: kopje rechts'
+      type: string
+    - name: stadia
+      label: 'Infographic overleving: de vier balken'
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: 'Stadium {stadium}: {procent}%'
+      fields:
+      - name: stadium
+        label: Stadium
+        type: string
+      - name: procent
+        label: Percentage dat na 5 jaar leeft (0 tot 100)
+        type: number
     - name: citaat
       label: Citaat van Madelijne (rode band)
       type: text
@@ -442,10 +465,16 @@ content:
     label: 'Bovenaan: tekst onder de titel'
     type: text
   - name: overboekingKop
-    label: 'Overboeking: kop'
+    label: 'Doneren: kop'
     type: string
   - name: overboekingTekst
-    label: 'Overboeking: tekst boven het rekeningnummer'
+    label: 'QR-code: tekst naast de code'
+    type: text
+  - name: ibanTekst
+    label: 'Rekeningnummer: zin erboven'
+    type: string
+  - name: dankTekst
+    label: Bedankzin onder het rekeningnummer
     type: text
   - name: bestedingKop
     label: 'Besteding van donaties: kop'
