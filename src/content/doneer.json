@@ -1,6 +1,9 @@
 {
   "kopTitel": "Jouw bijdrage kan het verschil maken.",
   "kopTekst": "Elke donatie helpt Stichting Eerder om onderzoek naar eerdere ontdekking van eierstokkanker te ondersteunen.",
+  "onlineKop": "Doneer online",
+  "onlineTekst": "Kies een bedrag en rond je gift veilig af via Mollie, met iDEAL of een andere betaalmethode.",
+  "onlineVeilig": "Je betaalt op de beveiligde betaalpagina van Mollie. Wij zien of bewaren geen bankgegevens.",
   "overboekingKop": "Doneer met je bank-app",
   "overboekingTekst": "Scan, kies je eigen bedrag en steun het onderzoek. De € 100 die klaarstaat, kun je zelf aanpassen, tot € 5.000. Elk bedrag helpt.",
   "ibanTekst": "Lukt het scannen niet of wil je een gift doen van meer dan € 5.000? Kopieer dan hier het rekeningnummer.",
@@ -10,5 +13,10 @@
   "bedrijfKop": "Liever als bedrijf bijdragen?",
   "bedrijfTekst": "We werken momenteel aan actiemogelijkheden voor bedrijven en teams. Heb je nu al een idee voor een samenwerking of sponsoractie?",
   "bedanktTitel": "Dank je wel voor je steun aan Stichting Eerder.",
-  "bedanktTekst": "Elke bijdrage helpt om wetenschappelijk onderzoek naar eerdere ontdekking van eierstokkanker mogelijk te maken. Samen werken we aan een toekomst waarin minder vrouwen te laat horen wat zij eerder hadden willen weten."
+  "bedanktTekst": "Elke bijdrage helpt om wetenschappelijk onderzoek naar eerdere ontdekking van eierstokkanker mogelijk te maken. Samen werken we aan een toekomst waarin minder vrouwen te laat horen wat zij eerder hadden willen weten.",
+  "bedanktBezigTitel": "Je betaling wordt nog verwerkt.",
+  "bedanktBezigTekst": "Dat duurt meestal maar even. Je hoeft niets meer te doen. Lukt het toch niet, dan wordt er niets afgeschreven.",
+  "bedanktMisluktTitel": "Je betaling is niet gelukt.",
+  "bedanktMisluktTekst": "Er is niets afgeschreven. Je kunt het opnieuw proberen, of doneren met de QR-code of het rekeningnummer.",
+  "bedanktMaandelijksTekst": "Vanaf volgende maand wordt je gift automatisch afgeschreven. Stoppen kan altijd: stuur ons een berichtje via Contact."
 }

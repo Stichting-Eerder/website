@@ -20,7 +20,7 @@ De website van Stichting EERDER, die geld inzamelt voor wetenschappelijk onderzo
 | Beheer door Nijn | Pages CMS, ingesteld met `.pages.yml` |
 | Hosting | Netlify, publiceert automatisch vanaf `main` (bouwen: `npm run build`, map `dist`) |
 | Contactformulier | Netlify Forms, met een verborgen veld tegen spam |
-| Donaties | Mollie, geparkeerd. Tot die tijd het IBAN op de donatiepagina |
+| Donaties | Mollie via Netlify-functies (`netlify/functions`, sleutel `MOLLIE_API_KEY` alleen in Netlify). Daarnaast QR-code en IBAN op de donatiepagina |
 
 ## Pagina's (besluit 13-12-2026)
 
@@ -62,3 +62,11 @@ Geldt voor deze site en voor alles wat we later bouwen. Controleer dit bij elke 
 - Formulieren (contact, nieuwsbrief) gaan naar Netlify Forms via `src/lib/formulier.ts`, met een verborgen veld `bot-field` tegen spam. Ze posten naar de vaste kopie `public/__forms.html`; voeg je een veld toe, zet het daar ook in.
 - De repo is openbaar (besluit Mare, 13-12-2026), omdat Netlify gratis geen privé-repo van een organisatie bouwt. Er mogen dus nooit geheimen in.
 - Netlify en Pages CMS zijn gekoppeld; de site staat live op stichtingeerder.nl (18-12-2026).
+
+## Online doneren (Mollie, 25-12-2026)
+
+- `netlify/functions/doneer-start.mjs` (`/api/doneer`): controleert bedrag (hele euro's, 5 tot 5000) en maakt de betaling bij Mollie. Max. 10 per minuut per apparaat.
+- `netlify/functions/doneer-status.mjs` (`/api/doneer-status`): de bedankpagina vraagt de echte status op bij Mollie. Het betaal-id staat in een HttpOnly-cookie, nooit in de URL.
+- `netlify/functions/mollie-webhook.mjs` (`/api/mollie-webhook`): haalt de betaling altijd opnieuw op bij Mollie.
+- Maandelijks doneren staat uit. Aanzetten kan pas als SEPA-incasso in Mollie is goedgekeurd: `MAANDELIJKS_DONEREN = true` in `src/views/DoneerPage.tsx` en in Netlify `MOLLIE_MAANDELIJKS=aan`.
+- Omgevingsvariabelen in Netlify (scope Functions, geheim): `MOLLIE_API_KEY` (eerst `test_`, daarna `live_`).
