@@ -464,8 +464,17 @@ content:
   - name: kopTekst
     label: 'Bovenaan: tekst onder de titel'
     type: text
+  - name: onlineKop
+    label: 'Online doneren: kop'
+    type: string
+  - name: onlineTekst
+    label: 'Online doneren: tekst onder de kop'
+    type: text
+  - name: onlineVeilig
+    label: 'Online doneren: zin onder de knop'
+    type: text
   - name: overboekingKop
-    label: 'Doneren: kop'
+    label: 'QR-code en rekeningnummer: kop'
     type: string
   - name: overboekingTekst
     label: 'QR-code: tekst naast de code'
@@ -493,6 +502,21 @@ content:
     type: string
   - name: bedanktTekst
     label: 'Bedankpagina: tekst'
+    type: text
+  - name: bedanktMaandelijksTekst
+    label: 'Bedankpagina: extra zin bij een maandelijkse gift'
+    type: text
+  - name: bedanktBezigTitel
+    label: 'Bedankpagina als de betaling nog loopt: titel'
+    type: string
+  - name: bedanktBezigTekst
+    label: 'Bedankpagina als de betaling nog loopt: tekst'
+    type: text
+  - name: bedanktMisluktTitel
+    label: 'Bedankpagina als de betaling niet lukte: titel'
+    type: string
+  - name: bedanktMisluktTekst
+    label: 'Bedankpagina als de betaling niet lukte: tekst'
     type: text
 - name: onderaan
   label: 'Onderaan de site: ANBI, privacy en cookies'
