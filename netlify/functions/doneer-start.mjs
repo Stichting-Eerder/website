@@ -9,7 +9,7 @@ function tekst(waarde, max) {
   return waarde.replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, max);
 }
 
-export default async (request) => {
+export default async (request, context) => {
   if (request.method !== 'POST') return json({ fout: 'Niet toegestaan.' }, 405);
   if (!sleutel()) return json({ fout: 'Online doneren is nog niet beschikbaar. Je kunt wel doneren met de QR-code of het rekeningnummer hieronder.' }, 503);
 
@@ -43,7 +43,7 @@ export default async (request) => {
   }
   if (email && !EMAIL.test(email)) return json({ fout: 'Vul een geldig e-mailadres in, of laat het leeg.' }, 400);
 
-  const site = siteAdres();
+  const site = siteAdres(request, context);
   const betaling = {
     amount: euro(bedrag),
     description: soort === 'maandelijks' ? 'Eerste maandelijkse gift Stichting Eerder' : 'Gift Stichting Eerder',

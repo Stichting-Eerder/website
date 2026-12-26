@@ -1,5 +1,5 @@
 // De bedankpagina vraagt hier hoe de betaling ervoor staat. Het antwoord komt altijd van Mollie zelf.
-import { COOKIE, geldigBetaalId, json, mollie, sleutel, verwerkBetaling } from '../lib/mollie.mjs';
+import { COOKIE, geldigBetaalId, json, mollie, siteAdres, sleutel, verwerkBetaling } from '../lib/mollie.mjs';
 
 function leesCookie(request) {
   const kop = request.headers.get('cookie') || '';
@@ -7,12 +7,12 @@ function leesCookie(request) {
   return deel ? deel.slice(COOKIE.length + 1) : '';
 }
 
-export default async (request) => {
+export default async (request, context) => {
   const id = leesCookie(request);
   if (!sleutel() || !geldigBetaalId(id)) return json({ status: 'onbekend' });
   try {
     const betaling = await mollie(`/payments/${id}`);
-    await verwerkBetaling(betaling).catch((f) => console.error('abonnement', f.message));
+    await verwerkBetaling(betaling, siteAdres(request, context)).catch((f) => console.error('abonnement', f.message));
     const status = ['paid', 'open', 'pending', 'authorized'].includes(betaling.status)
       ? betaling.status === 'paid' ? 'betaald' : 'bezig'
       : 'mislukt';

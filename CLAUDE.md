@@ -69,4 +69,4 @@ Geldt voor deze site en voor alles wat we later bouwen. Controleer dit bij elke 
 - `netlify/functions/doneer-status.mjs` (`/api/doneer-status`): de bedankpagina vraagt de echte status op bij Mollie. Het betaal-id staat in een HttpOnly-cookie, nooit in de URL.
 - `netlify/functions/mollie-webhook.mjs` (`/api/mollie-webhook`): haalt de betaling altijd opnieuw op bij Mollie.
 - Maandelijks doneren staat uit. Aanzetten kan pas als SEPA-incasso in Mollie is goedgekeurd: `MAANDELIJKS_DONEREN = true` in `src/views/DoneerPage.tsx` en in Netlify `MOLLIE_MAANDELIJKS=aan`.
-- Omgevingsvariabelen in Netlify (scope Functions, geheim): `MOLLIE_API_KEY` (eerst `test_`, daarna `live_`).
+- Omgevingsvariabelen in Netlify (als geheim, "Contains secret values"): `MOLLIE_API_KEY` (eerst `test_`, daarna `live_`). Een nieuwe of gewijzigde variabele werkt pas na een nieuwe build.

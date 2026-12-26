@@ -20,10 +20,19 @@ export function maandelijksAan() {
 }
 
 // Het adres van de site waar deze functie draait (live of testversie).
-export function siteAdres() {
-  const ctx = process.env.CONTEXT;
-  const url = ctx === 'production' ? process.env.URL : process.env.DEPLOY_PRIME_URL || process.env.URL;
-  return (url || 'https://stichtingeerder.nl').replace(/\/$/, '');
+// Functies krijgen tijdens het draaien alleen URL van Netlify mee, niet CONTEXT of DEPLOY_PRIME_URL.
+// Daarom kijken we naar de context van het verzoek. Buiten productie gebruiken we het adres
+// van het verzoek zelf, maar alleen als dat een testversie van deze site is.
+export function siteAdres(request, context) {
+  const live = (process.env.URL || 'https://stichtingeerder.nl').replace(/\/$/, '');
+  if (context?.deploy?.context === 'production' || !request?.url) return live;
+  try {
+    const { origin, hostname, protocol } = new URL(request.url);
+    if (protocol === 'https:' && hostname.endsWith('--website-stichting.netlify.app')) return origin;
+  } catch {
+    // ongeldig adres: val terug op de live site
+  }
+  return live;
 }
 
 export async function mollie(pad, { method = 'GET', body } = {}) {
@@ -55,7 +64,7 @@ export function geldigBetaalId(id) {
 
 // Na een geslaagde eerste maandelijkse betaling: start het maandelijkse abonnement.
 // Dit mag vaker worden aangeroepen (webhook én bedankpagina); er komt nooit een tweede abonnement.
-export async function verwerkBetaling(betaling) {
+export async function verwerkBetaling(betaling, site) {
   if (
     betaling.status !== 'paid' ||
     betaling.sequenceType !== 'first' ||
@@ -82,7 +91,7 @@ export async function verwerkBetaling(betaling) {
       interval: '1 month',
       description: `Maandelijkse gift Stichting Eerder (${betaling.id})`,
       startDate: start.toISOString().slice(0, 10),
-      webhookUrl: `${siteAdres()}/api/mollie-webhook`,
+      webhookUrl: `${site}/api/mollie-webhook`,
       metadata: { eerstebetaling: betaling.id },
     },
   });
