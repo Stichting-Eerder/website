@@ -1,5 +1,5 @@
 // Start een donatie: maakt een betaling aan bij Mollie en stuurt de bezoeker door naar de betaalpagina.
-import { COOKIE, MAX_BEDRAG, MIN_BEDRAG, euro, json, maandelijksAan, mollie, siteAdres, sleutel } from '../lib/mollie.mjs';
+import { COOKIE, MAX_BEDRAG, MIN_BEDRAG, euro, isToken, json, maandelijksAan, mollie, profielId, siteAdres, sleutel } from '../lib/mollie.mjs';
 
 const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 
@@ -53,6 +53,8 @@ export default async (request, context) => {
     locale: 'nl_NL',
     metadata: { soort, ...(bedrijf ? { bedrijf } : {}) },
   };
+  // Bij een toegangstoken wil Mollie weten voor welke website (profiel) de betaling is.
+  if (isToken()) betaling.profileId = profielId();
 
   try {
     if (soort === 'maandelijks') {

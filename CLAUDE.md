@@ -69,4 +69,7 @@ Geldt voor deze site en voor alles wat we later bouwen. Controleer dit bij elke 
 - `netlify/functions/doneer-status.mjs` (`/api/doneer-status`): de bedankpagina vraagt de echte status op bij Mollie. Het betaal-id staat in een HttpOnly-cookie, nooit in de URL.
 - `netlify/functions/mollie-webhook.mjs` (`/api/mollie-webhook`): haalt de betaling altijd opnieuw op bij Mollie.
 - Maandelijks doneren staat uit. Aanzetten kan pas als SEPA-incasso in Mollie is goedgekeurd: `MAANDELIJKS_DONEREN = true` in `src/views/DoneerPage.tsx` en in Netlify `MOLLIE_MAANDELIJKS=aan`.
-- Omgevingsvariabelen in Netlify (als geheim, "Contains secret values"): `MOLLIE_API_KEY` (eerst `test_`, daarna `live_`). Een nieuwe of gewijzigde variabele werkt pas na een nieuwe build.
+- Omgevingsvariabelen in Netlify. Een nieuwe of gewijzigde variabele werkt pas na een nieuwe build.
+  - Testversies (Previews): `MOLLIE_API_KEY` = gewone testsleutel `test_...` (geheim).
+  - Live (Production): `MOLLIE_API_KEY` = geavanceerd toegangstoken `access_...` (geheim), met alleen de rechten `payments.read` en `payments.write`, beperkt tot het websiteprofiel en live. Daarbij `MOLLIE_PROFIEL_ID` = `pfl_...` (niet geheim). Zonder profiel-ID weigert de site een `access_`-token. Testen met een token: `MOLLIE_TESTMODUS=aan`.
+  - Gebruik live nooit een gewone `live_`-sleutel: die mag ook terugbetalen.

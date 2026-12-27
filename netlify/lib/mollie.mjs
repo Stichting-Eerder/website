@@ -10,9 +10,30 @@ export const MIN_BEDRAG = 5;
 export const MAX_BEDRAG = 5000;
 export const COOKIE = 'eerder_betaling';
 
+// Twee soorten sleutels werken:
+// - een gewone API-sleutel (test_... of live_...), voor testen;
+// - een geavanceerd toegangstoken (access_...), met alleen de rechten payments.read en payments.write.
+//   Lekt zo'n token uit, dan kan niemand er geld mee terugboeken. Mollie vereist dan ook
+//   het profiel-ID van de website (MOLLIE_PROFIEL_ID, pfl_...). Testen met zo'n token kan met
+//   MOLLIE_TESTMODUS=aan.
 export function sleutel() {
   const k = process.env.MOLLIE_API_KEY || '';
-  return /^(test|live)_[A-Za-z0-9]{20,}$/.test(k) ? k : '';
+  if (/^(test|live)_[A-Za-z0-9]{20,}$/.test(k)) return k;
+  if (/^access_[A-Za-z0-9_-]{20,}$/.test(k) && profielId()) return k;
+  return '';
+}
+
+export function isToken() {
+  return (process.env.MOLLIE_API_KEY || '').startsWith('access_');
+}
+
+export function profielId() {
+  const id = process.env.MOLLIE_PROFIEL_ID || '';
+  return /^pfl_[A-Za-z0-9]{6,}$/.test(id) ? id : '';
+}
+
+function testmodus() {
+  return isToken() && process.env.MOLLIE_TESTMODUS === 'aan';
 }
 
 export function maandelijksAan() {
@@ -36,6 +57,11 @@ export function siteAdres(request, context) {
 }
 
 export async function mollie(pad, { method = 'GET', body } = {}) {
+  // Met een toegangstoken in testmodus moet elk verzoek dat zelf zeggen.
+  if (testmodus()) {
+    if (method === 'GET') pad += `${pad.includes('?') ? '&' : '?'}testmode=true`;
+    else body = { ...(body || {}), testmode: true };
+  }
   const res = await fetch(`${API}${pad}`, {
     method,
     headers: {
