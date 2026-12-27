@@ -67,6 +67,8 @@ export default async (request, context) => {
     const cookie = `${COOKIE}=${res.id}; Path=/; Max-Age=7200; HttpOnly; Secure; SameSite=Lax`;
     return json({ betaallink: checkout }, 200, { 'Set-Cookie': cookie });
   } catch (fout) {
+    // Bij 401 is de sleutel in Netlify niet goed (bijvoorbeeld een typfout). Dit komt alleen in het logboek.
+    if (fout.status === 401) console.error('doneer-start: Mollie weigert de sleutel (MOLLIE_API_KEY controleren)');
     console.error('doneer-start', fout.message);
     return json({ fout: 'Het lukte niet om de betaling te starten. Probeer het later nog eens, of doneer met de QR-code of het rekeningnummer.' }, 502);
   }
